@@ -1,0 +1,39 @@
+name: FRED daily update
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 22 * * *'
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect FRED observations
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse, datetime
+          now = datetime.datetime.now(datetime.timezone.utc)
+          result = {'updated': now.isoformat(), 'series': {}}
+          for name, sid in [('High Yield OAS (%)','BAMLH0A0HYM2'),('CCC OAS (%)','BAMLH0A3HYC')]:
+              params = urllib.parse.urlencode({'series_id':sid,'api_key':os.environ['FRED_API_KEY'],'file_type':'json','observation_start':str((now-datetime.timedelta(days=400)).date())})
+              try:
+                  with urllib.request.urlopen('https://api.stlouisfed.org/fred/series/observations?'+params, timeout=45) as response:
+                      obs=json.load(response)['observations']
+              except Exception:
+                  raise SystemExit('FRED request failed; check secret and API availability') from None
+              rows=[{'date':r['date'],'value':r['value'],'source':'https://fred.stlouisfed.org/series/'+sid,'status':'미확인'} for r in obs if r['value']!='.']
+              if not rows: raise SystemExit('No observations returned')
+              result['series'][name]=rows
+          with open('fred.json','w') as f: json.dump(result,f,ensure_ascii=False)
+          PY
+      - name: Save data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add fred.json
+          git commit -m 'Update FRED observations' || exit 0
+          git push

@@ -1,66 +1,120 @@
 {
-  "updated_at": "2026-12-11T01:23:25.105537+00:00",
+  "updated_at": "2026-12-11T01:32:56.622611+00:00",
   "source": "Vast.ai",
   "unit": "USD/GPU/hour",
   "latest": {
     "A100": {
-      "min": null,
-      "median": null,
-      "offers": 0,
-      "priced_offers": 0,
-      "limit": 1000
+      "min": 0.3341,
+      "median": 0.7541,
+      "offers": 95,
+      "priced_offers": 95,
+      "limit": 1000,
+      "detected_names": [
+        "A100 PCIE",
+        "A100 SXM4"
+      ],
+      "search_method": "model_aliases",
+      "sample_limited": false,
+      "status": "ok"
     },
     "H100": {
-      "min": null,
-      "median": null,
-      "offers": 0,
-      "priced_offers": 0,
-      "limit": 1000
+      "min": 2.3889,
+      "median": 3.3054,
+      "offers": 28,
+      "priced_offers": 28,
+      "limit": 1000,
+      "detected_names": [
+        "H100 NVL",
+        "H100 PCIE",
+        "H100 SXM"
+      ],
+      "search_method": "model_aliases",
+      "sample_limited": false,
+      "status": "ok"
     },
     "H200": {
-      "min": 4.8048,
-      "median": 5.264,
-      "offers": 12,
-      "priced_offers": 12,
-      "limit": 1000
-    },
-    "B200": {
-      "min": 7.501,
-      "median": 8.7503,
+      "min": 4.8037,
+      "median": 5.2637,
       "offers": 13,
       "priced_offers": 13,
-      "limit": 1000
+      "limit": 1000,
+      "detected_names": [
+        "H200"
+      ],
+      "search_method": "model_aliases",
+      "sample_limited": false,
+      "status": "ok"
+    },
+    "B200": {
+      "min": 7.5021,
+      "median": 8.7505,
+      "offers": 13,
+      "priced_offers": 13,
+      "limit": 1000,
+      "detected_names": [
+        "B200"
+      ],
+      "search_method": "model_aliases",
+      "sample_limited": false,
+      "status": "ok"
     }
   },
   "history": {
     "2026-12-11": {
       "A100": {
-        "min": null,
-        "median": null,
-        "offers": 0,
-        "priced_offers": 0,
-        "limit": 1000
+        "min": 0.3341,
+        "median": 0.7541,
+        "offers": 95,
+        "priced_offers": 95,
+        "limit": 1000,
+        "detected_names": [
+          "A100 PCIE",
+          "A100 SXM4"
+        ],
+        "search_method": "model_aliases",
+        "sample_limited": false,
+        "status": "ok"
       },
       "H100": {
-        "min": null,
-        "median": null,
-        "offers": 0,
-        "priced_offers": 0,
-        "limit": 1000
+        "min": 2.3889,
+        "median": 3.3054,
+        "offers": 28,
+        "priced_offers": 28,
+        "limit": 1000,
+        "detected_names": [
+          "H100 NVL",
+          "H100 PCIE",
+          "H100 SXM"
+        ],
+        "search_method": "model_aliases",
+        "sample_limited": false,
+        "status": "ok"
       },
       "H200": {
-        "min": 4.8048,
-        "median": 5.264,
-        "offers": 12,
-        "priced_offers": 12,
-        "limit": 1000
-      },
-      "B200": {
-        "min": 7.501,
-        "median": 8.7503,
+        "min": 4.8037,
+        "median": 5.2637,
         "offers": 13,
         "priced_offers": 13,
-        "limit": 1000
+        "limit": 1000,
+        "detected_names": [
+          "H200"
+        ],
+        "search_method": "model_aliases",
+        "sample_limited": false,
+        "status": "ok"
+      },
+      "B200": {
+        "min": 7.5021,
+        "median": 8.7505,
+        "offers": 13,
+        "priced_offers": 13,
+        "limit": 1000,
+        "detected_names": [
+          "B200"
+        ],
+        "search_method": "model_aliases",
+        "sample_limited": false,
+        "status": "ok"
       }
     }
   }

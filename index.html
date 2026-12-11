@@ -75,6 +75,29 @@ svg{width:100%;height:auto}
 <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter 원본</a></small></p>
 </section>
 
+<section id="agents">
+<b>AI 에이전트 실질 수요 · OpenRouter</b>
+<p id="agentSync">연결 확인 중</p>
+
+<div class="controls">
+<button onclick="syncAgents()">새로고침</button>
+<select id="agentPeriod" onchange="renderAgents()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+
+<div id="agentPlots"></div>
+
+<p><small>
+OpenRouter 공개 CLI 에이전트 기준입니다.
+전체 AI 에이전트 시장을 의미하지 않습니다.
+API 요청 횟수는 사용자 수나 작업 완료 건수가 아닙니다.
+<a href="https://openrouter.ai/apps" target="_blank" rel="noopener">OpenRouter 원본</a>
+</small></p>
+</section>
+
 <section id="vast">
 <b>GPU 임대가격 자동 데이터 · Vast.ai</b>
 <p id="gpuSync">연결 확인 중</p>
@@ -1335,6 +1358,258 @@ async function syncRevenue(){
 }
 
 syncRevenue();
+
+/* OPENROUTER AGENTS */
+
+let agentData=null;
+let agentHistory=[];
+
+function agentChange(field,days){
+const last=agentHistory.at(-1);
+
+if(!last||!validNum(last[field]))
+return null;
+
+const target=Date.parse(last.date)-days*86400000;
+
+const prev=agentHistory.filter(r=>
+Date.parse(r.date)<=target&&
+validNum(r[field])&&r[field]>0
+).at(-1);
+
+return prev?
+(last[field]/prev[field]-1)*100:null;
+}
+
+function agentChanges(field){
+return '<div class="grid metric">'+
+[1,7,30,90].map((d,i)=>{
+const v=agentChange(field,d);
+const c=!numeric(v)?'unknown':
+v<0?'danger':'normal';
+
+return '<div><small>'+
+['전일','전주','30일','90일'][i]+
+'</small><br><strong class="'+c+'">'+
+pctFmt(v)+'</strong></div>';
+}).join('')+'</div>';
+}
+
+function agentNumber(v){
+return validNum(v)?
+Math.round(v).toLocaleString('ko-KR'):'—';
+}
+
+function renderAgents(){
+const out=$('agentPlots');
+out.innerHTML='';
+
+if(!agentData)return;
+
+const r=agentData.latest;
+const days=Number($('agentPeriod').value);
+
+let html=
+'<p>관측일 · '+esc(agentData.latest_date)+'</p>'+
+
+'<p>CLI 에이전트 일일 토큰 사용량</p>'+
+'<div class="big">'+tokenFmt(r.agent_tokens)+
+' 토큰/일</div>'+
+
+agentChanges('agent_tokens')+
+
+'<p><small>에이전트 토큰 사용량 추이 (조 토큰)</small></p>'+
+trendPlot(agentHistory.map(x=>({
+date:x.date,
+v:validNum(x.agent_tokens)?
+x.agent_tokens/1e12:null
+})),'v',days)+
+
+'<h2>에이전트 토큰 비중</h2>'+
+'<div class="big">'+
+(validNum(r.agent_share_pct)?
+r.agent_share_pct.toFixed(2)+'%':'—')+
+'</div>'+
+
+'<p><small>OpenRouter 전체 토큰 대비 공개 CLI 에이전트 비중</small></p>'+
+
+agentChanges('agent_share_pct')+
+
+trendPlot(agentHistory,'agent_share_pct',days)+
+
+'<h2>에이전트 API 요청 횟수</h2>'+
+'<div class="big">'+
+agentNumber(r.agent_requests)+' 건/일</div>'+
+
+agentChanges('agent_requests')+
+
+'<p><small>일일 요청 횟수 추이 (백만 건)</small></p>'+
+
+trendPlot(agentHistory.map(x=>({
+date:x.date,
+v:validNum(x.agent_requests)?
+x.agent_requests/1e6:null
+})),'v',days)+
+
+'<h2>요청당 평균 토큰 사용량</h2>'+
+
+'<div class="grid metric">'+
+'<div><small>공개 앱 전체</small><br>'+
+agentNumber(r.tokens_per_request)+
+'</div>'+
+'<div><small>CLI 에이전트</small><br>'+
+agentNumber(r.agent_tokens_per_request)+
+'</div></div>';
+
+if(validNum(r.tokens_per_request)&&
+r.tokens_per_request>0&&
+validNum(r.agent_tokens_per_request)){
+
+html+='<p>공개 앱 전체 평균 대비</p>'+
+'<div class="big">'+
+(r.agent_tokens_per_request/
+r.tokens_per_request).toFixed(2)+
+'배</div>';
+}
+
+html+=agentChanges('agent_tokens_per_request')+
+
+'<p><small>에이전트 요청당 평균 토큰 추이</small></p>'+
+
+trendPlot(
+agentHistory,
+'agent_tokens_per_request',
+days,
+{format:v=>Math.round(v).toLocaleString('en-US')}
+)+
+
+'<h2>수집 범위</h2>'+
+
+metrics([
+['공개 앱',agentNumber(r.public_app_count)],
+['CLI 에이전트',agentNumber(r.agent_count)],
+['공개 앱 요청',agentNumber(r.public_app_requests)]
+])+
+
+'<p><small>전체 토큰: '+
+tokenFmt(r.total_tokens)+'</small></p>'+
+
+'<p><small>공개 앱 토큰: '+
+tokenFmt(r.public_app_tokens)+'</small></p>';
+
+if(r.app_sample_limited){
+html+='<p class="caution">공개 앱 표본 상한 도달 · 전체 앱 통계 아님</p>';
+}
+
+if(r.agent_sample_limited){
+html+='<p class="caution">에이전트 표본 상한 도달</p>';
+}
+
+html+='<h2>상위 10개 AI 에이전트</h2>';
+
+const agents=Array.isArray(r.top_agents)?
+r.top_agents.filter(m=>
+m&&validNum(m.share_pct)
+).sort((a,b)=>b.share_pct-a.share_pct)
+.slice(0,10):[];
+
+if(!agents.length){
+html+='<p>에이전트 순위 미확인</p>';
+}
+
+agents.forEach((m,i)=>{
+html+='<div class="model"><span>'+
+(i+1)+'. '+esc(m.name)+
+'</span><b>'+
+m.share_pct.toFixed(2)+'%</b></div>'+
+
+'<small>'+tokenFmt(m.tokens)+
+' 토큰/일</small>'+
+
+'<div class="bar"><i style="width:'+
+Math.max(0,Math.min(100,m.share_pct))+
+'%"></i></div>'+
+
+'<p><small>API 요청: '+
+agentNumber(m.requests)+'건 · 요청당 '+
+agentNumber(m.tokens_per_request)+
+' 토큰</small></p>';
+});
+
+html+='<p><small>점유율은 수집된 CLI 에이전트 토큰 내 비중입니다.</small></p>'+
+
+'<p><small>변화율은 상대 변화율이며 비중의 %p 변화와 다릅니다.</small></p>'+
+
+'<p><small>누적 관측일: '+
+agentHistory.length+'일</small></p>'+
+
+'<p><small>출처: OpenRouter · '+
+esc(agentData.attribution||'')+
+'</small></p>';
+
+out.innerHTML=html;
+}
+
+async function syncAgents(){
+const s=$('agentSync');
+s.textContent='연결 확인 중';
+
+try{
+const data=await fetchJSON(
+'./data/openrouter_agents.json'
+);
+
+if(!data.latest||
+!validDate(data.latest_date)||
+!validNum(data.latest.agent_tokens)||
+!data.history)
+throw Error('Invalid data');
+
+agentData=data;
+
+agentHistory=Object.entries(data.history)
+.filter(([date,r])=>
+validDate(date)&&r&&
+validNum(r.agent_tokens))
+.map(([date,r])=>({...r,date}))
+.sort((a,b)=>a.date.localeCompare(b.date));
+
+remote['AI 에이전트 비중']=agentHistory
+.filter(r=>validNum(r.agent_share_pct))
+.map(r=>({
+date:r.date,
+value:String(r.agent_share_pct),
+source:'OpenRouter CLI agents (%)',
+status:'미확인'
+}));
+
+remote['요청당 토큰 수']=agentHistory
+.filter(r=>validNum(r.tokens_per_request))
+.map(r=>({
+date:r.date,
+value:String(r.tokens_per_request),
+source:'OpenRouter public app sample',
+status:'미확인'
+}));
+
+renderAgents();
+render();
+
+s.textContent='수집 시각 (KST): '+
+kst(data.updated_at)+
+' · 관측일 기준 UTC';
+
+}catch(e){
+s.textContent='자동 데이터 미수신 — '+
+(agentData?
+'이전 수신 데이터 표시 중':
+'Actions 실행 및 배포 확인');
+}
+}
+
+syncAgents();
+
+
 </script>
 </body>
 </html>

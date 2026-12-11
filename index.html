@@ -1,14 +1,858 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101722"><title>AI Risk Monitor</title><style>*{box-sizing:border-box}body{background:#101722;color:#e7edf5;font:15px -apple-system,sans-serif;margin:auto;padding:18px;max-width:760px}h1{font-size:25px}h2{font-size:18px}small,p{color:#a5b4c7;line-height:1.5}section,details{background:#1a2635;border:1px solid #304052;border-radius:12px;padding:13px;margin:10px 0}summary{cursor:pointer;font-weight:700}button,input,select{font:inherit;color:inherit;background:#24364b;border:1px solid #40566f;border-radius:7px;padding:9px;min-width:0}input,select{width:100%}button{cursor:pointer}label{display:block;font-size:12px;color:#a5b4c7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}article{border-top:1px solid #304052;padding:12px 0}a{color:#8ec5ff}nav{display:flex;gap:6px;flex-wrap:wrap}strong{color:#75d5ac}svg{width:100%;height:auto}.normal{color:#75d5ac}.caution{color:#f1d17a}.alert{color:#ffad66}.danger{color:#ff8585}.unknown{color:#a5b4c7}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.metrics div{background:#101722;padding:8px;border-radius:7px}</style><h1>AI Risk Monitor <small>v0.5 Beta</small></h1><p>5대 영역 · FRED / Vast.ai 자동 수집 + 수동 기록</p><section id="fred"><b>FRED 자동 데이터</b><p id="sync">연결 확인 중</p><button onclick="syncFred()">새로고침</button><select id="period" onchange="charts()"><option value="30">30일</option><option value="90">90일</option><option value="365">1년</option></select><div id="plots"></div></section><section id="vast"><b>GPU 임대가격 자동 데이터 · Vast.ai</b><p id="gpuSync">연결 확인 중</p><button onclick="syncVast()">새로고침</button><select id="gpuPeriod" onchange="renderGpu()"><option value="30">30일</option><option value="90">90일</option><option value="365">1년</option></select><div id="gpuPlots"></div><p><small>가격은 GPU 1개당 시간당 USD. 변화율은 기준일 이전 가장 가까운 유효 중앙값 대비. 매물 수는 검색 조건에 맞는 등록 건수이며 GPU 대수나 가동률이 아닙니다. 가격은 실제 체결가가 아니며 표본 구성에 따라 변동합니다. <a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai 원본</a></small></p></section><section id="overview"></section><nav id="nav"></nav><section><h2>위험 기준 (HY OAS)</h2><div class="grid"><label>경계선 (%)<input id="high" type="number" step=".01" value="3.76"></label><label>안정선 (%)<input id="low" type="number" step=".01" value="3.18"></label></div><button onclick="settings()">기준 저장</button><p>사용자 정의 기준 · 금융위기 공식 기준 아님</p></section><main id="main"></main><section><button onclick="download()">기록 JSON 내보내기</button> <label>기록 가져오기<input type="file" accept=".json" onchange="restore(this)"></label><p>기록은 현재 브라우저에만 저장됩니다. 공개 저장소에 개인 금융정보를 올리지 마세요.</p></section><script>const groups={"AI 실질 수요": ["AI 토큰 사용량", "100만 입력 토큰 가격", "100만 출력 토큰 가격", "추정 토큰 매출", "AI 에이전트 비중", "요청당 토큰 수", "GPU 가동률", "GPU 시간당 임대가격"], "AI 인프라 공급": ["글로벌 AI 가동 용량 (GW)", "네오클라우드 가동 용량 (GW)", "확보·계약 전력 (GW)", "신규 가동 용량 (MW)", "건설 지연·취소 용량 (MW)", "GPU 중고가격", "GPU 신규 주문", "가동·확보 GW — CoreWeave", "가동·확보 GW — Crusoe", "가동·확보 GW — IREN", "가동·확보 GW — Nebius", "가동·확보 GW — Nscale", "가동·확보 GW — TensorWave", "가동·확보 GW — Firmus", "가동·확보 GW — Together AI", "가동·확보 GW — Lambda", "가동·확보 GW — Fluidstack"], "신용시장": ["High Yield OAS (%)", "CCC OAS (%)", "Oracle CDS (bp)", "CoreWeave CDS (bp)", "신용등급", "신규 채권 발행", "조달금리", "차환 위험", "GPU 담보가치", "고객 선급금"], "빅테크 CAPEX": ["Microsoft — CAPEX", "Microsoft — 매출·현금흐름", "Microsoft — 계약·수주잔고", "Amazon — CAPEX", "Amazon — 매출·현금흐름", "Amazon — 계약·수주잔고", "Google — CAPEX", "Google — 매출·현금흐름", "Google — 계약·수주잔고", "Meta — CAPEX", "Meta — 매출·현금흐름", "Meta — 계약·수주잔고", "Oracle — CAPEX", "Oracle — 매출·현금흐름", "Oracle — 계약·수주잔고", "CoreWeave — CAPEX", "CoreWeave — 매출·현금흐름", "CoreWeave — 계약·수주잔고", "OpenAI — CAPEX", "OpenAI — 매출·현금흐름", "OpenAI — 계약·수주잔고", "Anthropic — CAPEX", "Anthropic — 매출·현금흐름", "Anthropic — 계약·수주잔고"], "반도체 업황": ["한국 반도체 수출", "HBM ASP", "DRAM ASP", "NAND ASP", "서버 DRAM 수요", "메모리 재고", "HBM LTA", "CoWoS 생산능력", "서버 MLCC 수요", "FC-BGA 수요"]};let db=JSON.parse(localStorage.getItem('airisk2')||'{}');let cfg=JSON.parse(localStorage.getItem('airiskcfg')||'{"high":3.76,"low":3.18}');high.value=cfg.high;low.value=cfg.low;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});const all=Object.values(groups).flat();let remote={};function rows(k){return [...new Map([...(db[k]||[]),...(remote[k]||[])].map(r=>[r.date,r])).values()].sort((a,b)=>a.date.localeCompare(b.date))}function latest(k){return rows(k).at(-1)}function status(k,r){if(!r)return '미확인';if(k===all.find(x=>x.startsWith('High Yield'))&&r.value.trim()!==''&&Number.isFinite(+r.value))return +r.value>=cfg.high?'경계':+r.value<cfg.low?'정상':'주의';if(k.startsWith('CCC OAS')&&r.value.trim()!==''&&Number.isFinite(+r.value)){let old=rows(k).filter(x=>x.date<r.date&&Date.parse(x.date)>=Date.parse(r.date)-90*86400000&&x.value.trim()!==''&&Number.isFinite(+x.value));if(old.length&&+r.value>Math.max(...old.map(x=>+x.value)))return '경계'}return r.status}function tone(s){return ({정상:'normal',주의:'caution',경계:'alert',위험:'danger',미확인:'unknown'})[s]||'unknown'}function delta(k,r,d){if(!r||r.value.trim()===''||!Number.isFinite(+r.value))return '—';let t=Date.parse(r.date)-d*86400000;let p=rows(k).filter(x=>Date.parse(x.date)<=t&&x.value.trim()!==''&&Number.isFinite(+x.value)).at(-1);return p?((+r.value-+p.value)>0?'+':'')+(+r.value-+p.value).toFixed(2):'—'}function render(){overview.innerHTML='<b>전체 '+all.length+'개 지표</b><p>기록 '+all.filter(k=>latest(k)).length+'개 · 경계/위험 '+all.filter(k=>['경계','위험'].includes(status(k,latest(k)))).length+'개 · 미확인 '+all.filter(k=>status(k,latest(k))==='미확인').length+'개</p>';nav.innerHTML='';main.innerHTML='';Object.entries(groups).forEach(([g,ks],i)=>{let b=document.createElement('button');b.textContent=(i+1)+' '+g;b.onclick=()=>{let el=document.getElementById('g'+i);el.open=true;el.scrollIntoView()};nav.append(b);let sec=document.createElement('details');sec.id='g'+i;sec.open=i===0;sec.innerHTML='<summary>'+ (i+1)+' '+g+' · '+ks.length+'개</summary>';ks.forEach(k=>{let id=all.indexOf(k),r=latest(k),a=document.createElement('article');a.innerHTML='<b>'+esc(k)+'</b><p><strong class="'+tone(status(k,r))+'">'+esc(r?.value||'미확인')+'</strong> · '+esc(status(k,r))+' · '+esc(r?.date||'기준일 없음')+'</p><small>전일 / 전주 / 전월 변화: '+[1,7,30].map(d=>delta(k,r,d)).join(' / ')+' (입력 단위)</small><details><summary>기록 입력 / 이력</summary><div class="grid"><label>관측일<input id="d'+id+'" type="date" value="'+today()+'"></label><label>수치 또는 내용<input id="v'+id+'" placeholder="값 입력"></label><label>위험 상태<select id="s'+id+'">'+['미확인','정상','주의','경계','위험'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>출처 URL 또는 이름<input id="u'+id+'" placeholder="출처"></label></div><button onclick="save('+id+')">기록 저장</button><p>'+rows(k).slice(-10).reverse().map(x=>esc(x.date+' | '+x.value+' | '+x.source)).join('<br>')+'</p></details>';sec.append(a)});main.append(sec)})}function save(i){let k=all[i],date=document.getElementById('d'+i).value,value=document.getElementById('v'+i).value.trim(),source=document.getElementById('u'+i).value.trim(),status=document.getElementById('s'+i).value;if(!date||!value||!source){alert('관측일, 값, 출처를 입력하세요');return}db[k]=(db[k]||[]).filter(x=>x.date!==date);db[k].push({date,value,source,status});localStorage.setItem('airisk2',JSON.stringify(db));render();document.getElementById('g'+Object.values(groups).findIndex(a=>a.includes(k))).open=true}function settings(){if(!Number.isFinite(+high.value)||!Number.isFinite(+low.value)||!high.value||!low.value||+high.value<=+low.value){alert('기준을 확인하세요');return}cfg={high:+high.value,low:+low.value};localStorage.setItem('airiskcfg',JSON.stringify(cfg));render();charts()}function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='ai-risk-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!x||typeof x!=='object'||Array.isArray(x)||Object.entries(x).some(([k,v])=>!all.includes(k)||!Array.isArray(v)||v.some(r=>!r||typeof r.date!=='string'||typeof r.value!=='string'||typeof r.source!=='string'||!['미확인','정상','주의','경계','위험'].includes(r.status))))throw Error();if(confirm('기존 기록을 가져온 파일로 교체할까요?')){db=x;localStorage.setItem('airisk2',JSON.stringify(db));render()}}catch(e){alert('올바른 기록 파일이 아닙니다')}}render();async function syncFred(){try{let res=await fetch('./fred.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error();let data=await res.json();remote=data.series;document.getElementById('sync').textContent='수집 시각 (KST): '+new Date(data.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' · 관측일은 각 지표 참조';render();charts()}catch(e){document.getElementById('sync').textContent='자동 데이터 미수신 — Actions 실행 및 배포 확인';}}function charts(){let out=document.getElementById('plots');out.innerHTML='';for(let k of ['High Yield OAS (%)','CCC OAS (%)']){let full=rows(k).filter(r=>Number.isFinite(+r.value)&&r.value.trim()!==''),last=full.at(-1);if(!last)continue;let a=full.filter(r=>Date.parse(r.date)>=Date.parse(last.date)-Number(document.getElementById('period').value)*86400000),vals=a.map(r=>+r.value),lines=k.startsWith('High')?[cfg.high,cfg.low]:[],lo=Math.min(...vals,...lines),hi=Math.max(...vals,...lines);if(hi===lo){hi+=.1;lo-=.1}let y=v=>110-85*(v-lo)/(hi-lo),x=i=>42+238*(Date.parse(a[i].date)-Date.parse(a[0].date))/Math.max(1,Date.parse(last.date)-Date.parse(a[0].date));let el=document.createElement('article'),st=status(k,last);let ticks=[lo,(lo+hi)/2,hi];el.innerHTML='<p>'+esc(k)+' · <strong class="'+tone(st)+'">'+esc(last.value)+'% · '+esc(st)+'</strong> · '+esc(last.date)+'</p><div class="metrics">'+[1,7,30].map((d,i)=>'<div><small>'+['전일','전주','전월'][i]+'</small><br>'+delta(k,last,d)+(delta(k,last,d)==='—'?'':'%p')+'</div>').join('')+'</div><svg viewBox="0 0 320 145" role="img" aria-label="OAS 추이">'+ticks.map(v=>'<text x="2" y="'+(y(v)+3)+'" fill="#a5b4c7" font-size="9">'+v.toFixed(2)+'</text><line x1="42" x2="280" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#304052"/>').join('')+lines.map(v=>'<line x1="42" x2="280" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6ae62" stroke-dasharray="4 3"/><text x="282" y="'+(y(v)+3)+'" fill="#e6ae62" font-size="9">'+v.toFixed(2)+'</text>').join('')+'<polyline fill="none" stroke="#75d5ac" stroke-width="2" points="'+vals.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/><circle cx="'+x(a.length-1)+'" cy="'+y(+last.value)+'" r="3" fill="#75d5ac"/><text x="42" y="130" fill="#a5b4c7" font-size="10">'+a[0].date.slice(5)+'</text><text x="280" y="130" text-anchor="end" fill="#a5b4c7" font-size="10">'+last.date.slice(5)+'</text></svg><small>실제 관측 범위 '+Math.min(...vals).toFixed(2)+'–'+Math.max(...vals).toFixed(2)+'% · <a href="https://fred.stlouisfed.org/series/'+(k.startsWith('High')?'BAMLH0A0HYM2':'BAMLH0A3HYC')+'" target="_blank" rel="noopener">FRED 원본</a></small><p><small>변화: 기준일 이전 가장 가까운 관측값 대비. CCC는 최근 90일 신고점일 때 경계, 그 외 별도 판정 없음.</small></p>';out.append(el)}}syncFred();
-let vastData=null;
-const gpuModels=['A100','H100','H200','B200'];
-const gpuEl=id=>document.getElementById(id);
+ 
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101722">
+<title>AI Risk Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101722;color:#e7edf5;font:15px -apple-system,sans-serif;margin:auto;padding:18px;max-width:760px}
+h1{font-size:25px}
+h2{font-size:18px}
+small,p{color:#a5b4c7;line-height:1.5}
+section,details{background:#1a2635;border:1px solid #304052;border-radius:12px;padding:13px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+button,input,select{font:inherit;color:inherit;background:#24364b;border:1px solid #40566f;border-radius:7px;padding:9px;min-width:0}
+input,select{width:100%}
+button{cursor:pointer}
+label{display:block;font-size:12px;color:#a5b4c7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+article{border-top:1px solid #304052;padding:12px 0}
+a{color:#8ec5ff}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+strong{color:#75d5ac}
+svg{width:100%;height:auto}
+.normal{color:#75d5ac}
+.caution{color:#f1d17a}
+.alert{color:#ffad66}
+.danger{color:#ff8585}
+.unknown{color:#a5b4c7}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.metrics div,.grid.metric div{background:#101722;padding:8px;border-radius:7px;overflow-wrap:anywhere}
+.big{font-size:28px;font-weight:700;color:#75d5ac}
+.bar{height:8px;background:#101722;border-radius:5px;overflow:hidden;margin:5px 0 12px}
+.bar i{display:block;height:100%;background:#75d5ac}
+.model{display:flex;justify-content:space-between;gap:10px;font-size:12px;overflow-wrap:anywhere}
+.controls{display:flex;gap:8px;margin:10px 0}
+.controls select{flex:1}
+</style>
+</head>
+<body>
+
+<h1>AI Risk Monitor <small>v0.6 Beta</small></h1>
+<p>5대 영역 · FRED / Vast.ai / OpenRouter 자동 수집 + 수동 기록</p>
+
+<section id="fred">
+<b>FRED 자동 데이터</b>
+<p id="sync">연결 확인 중</p>
+<div class="controls">
+<button onclick="syncFred()">새로고침</button>
+<select id="period" onchange="charts()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+<div id="plots"></div>
+</section>
+
+<section id="openrouter">
+<b>AI 토큰 실질 수요 · OpenRouter</b>
+<p id="orSync">연결 확인 중</p>
+<div class="controls">
+<button onclick="syncOpenRouter()">새로고침</button>
+<select id="orPeriod" onchange="renderOpenRouter()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+<div id="orPlots"></div>
+<p><small>OpenRouter 플랫폼 내 토큰 사용량입니다. 전체 AI 시장 사용량이나 실제 매출을 의미하지 않습니다. 무료 모델 사용량도 포함될 수 있습니다.
+<a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter 원본</a></small></p>
+</section>
+
+<section id="vast">
+<b>GPU 임대가격 자동 데이터 · Vast.ai</b>
+<p id="gpuSync">연결 확인 중</p>
+<div class="controls">
+<button onclick="syncVast()">새로고침</button>
+<select id="gpuPeriod" onchange="renderGpu()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+<div id="gpuPlots"></div>
+<p><small>가격은 GPU 1개당 시간당 USD. 변화율은 기준일 이전 가장 가까운 유효 중앙값 대비. 매물 수는 검색 조건에 맞는 등록 건수이며 GPU 대수나 가동률이 아닙니다. 실제 체결가가 아니며 표본 구성에 따라 변동합니다.
+<a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai 원본</a></small></p>
+</section>
+
+<section id="overview"></section>
+<nav id="nav"></nav>
+
+<section>
+<h2>위험 기준 (HY OAS)</h2>
+<div class="grid">
+<label>경계선 (%)<input id="high" type="number" step=".01" value="3.76"></label>
+<label>안정선 (%)<input id="low" type="number" step=".01" value="3.18"></label>
+</div>
+<button onclick="settings()">기준 저장</button>
+<p>사용자 정의 기준 · 금융위기 공식 기준 아님</p>
+</section>
+
+<main id="main"></main>
+
+<section>
+<button onclick="download()">기록 JSON 내보내기</button>
+<label>기록 가져오기<input type="file" accept=".json" onchange="restore(this)"></label>
+<p>기록은 현재 브라우저에만 저장됩니다. 공개 저장소에 개인 금융정보를 올리지 마세요.</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const groups={
+"AI 실질 수요":[
+"AI 토큰 사용량",
+"100만 입력 토큰 가격",
+"100만 출력 토큰 가격",
+"추정 토큰 매출",
+"AI 에이전트 비중",
+"요청당 토큰 수",
+"GPU 가동률",
+"GPU 시간당 임대가격"
+],
+"AI 인프라 공급":[
+"글로벌 AI 가동 용량 (GW)",
+"네오클라우드 가동 용량 (GW)",
+"확보·계약 전력 (GW)",
+"신규 가동 용량 (MW)",
+"건설 지연·취소 용량 (MW)",
+"GPU 중고가격",
+"GPU 신규 주문",
+"가동·확보 GW — CoreWeave",
+"가동·확보 GW — Crusoe",
+"가동·확보 GW — IREN",
+"가동·확보 GW — Nebius",
+"가동·확보 GW — Nscale",
+"가동·확보 GW — TensorWave",
+"가동·확보 GW — Firmus",
+"가동·확보 GW — Together AI",
+"가동·확보 GW — Lambda",
+"가동·확보 GW — Fluidstack"
+],
+"신용시장":[
+"High Yield OAS (%)",
+"CCC OAS (%)",
+"Oracle CDS (bp)",
+"CoreWeave CDS (bp)",
+"신용등급",
+"신규 채권 발행",
+"조달금리",
+"차환 위험",
+"GPU 담보가치",
+"고객 선급금"
+],
+"빅테크 CAPEX":[
+"Microsoft — CAPEX",
+"Microsoft — 매출·현금흐름",
+"Microsoft — 계약·수주잔고",
+"Amazon — CAPEX",
+"Amazon — 매출·현금흐름",
+"Amazon — 계약·수주잔고",
+"Google — CAPEX",
+"Google — 매출·현금흐름",
+"Google — 계약·수주잔고",
+"Meta — CAPEX",
+"Meta — 매출·현금흐름",
+"Meta — 계약·수주잔고",
+"Oracle — CAPEX",
+"Oracle — 매출·현금흐름",
+"Oracle — 계약·수주잔고",
+"CoreWeave — CAPEX",
+"CoreWeave — 매출·현금흐름",
+"CoreWeave — 계약·수주잔고",
+"OpenAI — CAPEX",
+"OpenAI — 매출·현금흐름",
+"OpenAI — 계약·수주잔고",
+"Anthropic — CAPEX",
+"Anthropic — 매출·현금흐름",
+"Anthropic — 계약·수주잔고"
+],
+"반도체 업황":[
+"한국 반도체 수출",
+"HBM ASP",
+"DRAM ASP",
+"NAND ASP",
+"서버 DRAM 수요",
+"메모리 재고",
+"HBM LTA",
+"CoWoS 생산능력",
+"서버 MLCC 수요",
+"FC-BGA 수요"
+]
+};
+
+function loadLocal(key,fallback){
+try{
+return JSON.parse(localStorage.getItem(key)||'null')??fallback;
+}catch(e){return fallback;}
+}
+
+let db=loadLocal('airisk2',{});
+let cfg=loadLocal('airiskcfg',{high:3.76,low:3.18});
+
+$('high').value=cfg.high;
+$('low').value=cfg.low;
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+const all=Object.values(groups).flat();
+
 const validNum=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+const numeric=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d));
+
 const priceFmt=v=>validNum(v)?'$'+v.toFixed(4):'—';
 const countFmt=v=>validNum(v)?String(v):'—';
-function gpuHistory(model){return Object.entries(vastData?.history||{}).filter(([date,r])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&r?.[model]).map(([date,r])=>({date,...r[model]})).sort((a,b)=>a.date.localeCompare(b.date));}
-function gpuChange(history,last,days){if(!validNum(last?.median)||last.median<=0)return '—';const target=Date.parse(last.date)-days*86400000;const prev=history.filter(r=>Date.parse(r.date)<=target&&validNum(r.median)&&r.median>0).at(-1);if(!prev)return '—';const v=(last.median/prev.median-1)*100;return (v>0?'+':'')+v.toFixed(2)+'%';}
-function gpuPlot(history,field,days){const last=history.at(-1);if(!last)return '<p><small>관측 데이터 없음</small></p>';const start=Date.parse(last.date)-days*86400000;const a=history.filter(r=>Date.parse(r.date)>=start);const good=a.filter(r=>validNum(r[field]));if(!good.length)return '<p><small>유효 데이터 없음</small></p>';let lo=Math.min(...good.map(r=>r[field])),hi=Math.max(...good.map(r=>r[field]));if(lo===hi){const pad=field==='offers'?1:Math.max(.01,hi*.05);lo=Math.max(0,lo-pad);hi+=pad;}const t0=Date.parse(a[0].date),t1=Date.parse(last.date);const x=r=>t0===t1?161:42+238*(Date.parse(r.date)-t0)/(t1-t0);const y=v=>105-80*(v-lo)/(hi-lo);const color=field==='offers'?'#8ec5ff':'#75d5ac';let segments=[],segment=[];for(const r of a){if(validNum(r[field]))segment.push(r);else if(segment.length){segments.push(segment);segment=[];}}if(segment.length)segments.push(segment);const fmt=v=>field==='offers'?v.toFixed(1):v.toFixed(2);return '<svg viewBox="0 0 320 138" role="img" aria-label="'+(field==='offers'?'매물 수':'중앙값 가격')+' 추이">'+[lo,(lo+hi)/2,hi].map(v=>'<text x="2" y="'+(y(v)+3)+'" fill="#a5b4c7" font-size="9">'+fmt(v)+'</text><line x1="42" x2="280" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#304052"/>').join('')+segments.map(s=>'<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+s.map(r=>x(r)+','+y(r[field])).join(' ')+'"/>').join('')+good.map(r=>'<circle cx="'+x(r)+'" cy="'+y(r[field])+'" r="2.5" fill="'+color+'"/>').join('')+'<text x="42" y="125" fill="#a5b4c7" font-size="10">'+esc(a[0].date.slice(5))+'</text><text x="280" y="125" text-anchor="end" fill="#a5b4c7" font-size="10">'+esc(last.date.slice(5))+'</text></svg>'+(good.length===1?'<small>첫 관측값 · 추세는 추가 수집 후 표시</small>':'');}
-function renderGpu(){const out=gpuEl('gpuPlots');out.innerHTML='';if(!vastData)return;const days=Number(gpuEl('gpuPeriod').value);for(const model of gpuModels){const r=vastData.latest?.[model]||{};const hist=gpuHistory(model);const last=hist.at(-1);const ok=r.status==='ok'&&validNum(r.median)&&r.median>0;const el=document.createElement('article');el.innerHTML='<p><b>'+model+'</b> · <strong class="'+(ok?'normal':'unknown')+'">'+(ok?'수집 정상':'미확인')+'</strong> · '+esc(last?.date||'기준일 없음')+'</p><div class="metrics"><div><small>최저가</small><br>'+priceFmt(r.min)+'</div><div><small>중앙값</small><br>'+priceFmt(r.median)+'</div><div><small>매물 수</small><br>'+countFmt(r.offers)+'</div></div><p><small>중앙값 변화율</small></p><div class="metrics">'+[1,7,30].map((d,i)=>'<div><small>'+['전일','전주','전월'][i]+'</small><br>'+gpuChange(hist,last,d)+'</div>').join('')+'</div><p><small>임대가격 중앙값 (USD/GPU/hour)</small></p>'+gpuPlot(hist,'median',days)+'<p><small>검색된 매물 수 (건)</small></p>'+gpuPlot(hist,'offers',days)+'<p><small>유효 가격 매물: '+countFmt(r.priced_offers)+' · 검색 상한: '+countFmt(r.limit)+(r.sample_limited?' · 표본 제한 가능':'')+' · '+esc((Array.isArray(r.detected_names)?r.detected_names:[]).join(', '))+'</small></p>';out.append(el);}}
-async function syncVast(){const s=gpuEl('gpuSync');s.textContent='연결 확인 중';try{const res=await fetch('./data/vast.json?ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!data.latest||!data.history||!Number.isFinite(Date.parse(data.updated_at)))throw Error('Invalid data');vastData=data;renderGpu();s.textContent='수집 시각 (KST): '+new Date(data.updated_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' · 이력 날짜는 수집 파일 기준 (UTC)';}catch(e){s.textContent='자동 데이터 미수신 — '+(vastData?'이전 수신 데이터 표시 중':'Actions 실행 및 배포 확인');}}
-syncVast();
-</script></html>
+
+const pctFmt=v=>numeric(v)?
+(Number(v)>0?'+':'')+Number(v).toFixed(2)+'%':'—';
+
+const kst=v=>Number.isFinite(Date.parse(v))?
+new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'미확인';
+
+let remote={};
+let vastData=null;
+let orData=null;
+let orHistory=[];
+
+function rows(k){
+return [...new Map([
+...(db[k]||[]),
+...(remote[k]||[])
+].map(r=>[r.date,r])).values()]
+.sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function latest(k){return rows(k).at(-1);}
+
+function status(k,r){
+if(!r)return '미확인';
+
+if(k==='High Yield OAS (%)'&&numeric(r.value)){
+return +r.value>=cfg.high?'경계':
++r.value<cfg.low?'정상':'주의';
+}
+
+if(k==='CCC OAS (%)'&&numeric(r.value)){
+let old=rows(k).filter(x=>
+x.date<r.date&&
+Date.parse(x.date)>=Date.parse(r.date)-90*86400000&&
+numeric(x.value));
+
+if(old.length&&+r.value>Math.max(...old.map(x=>+x.value)))
+return '경계';
+}
+
+return r.status||'미확인';
+}
+
+function tone(s){
+return ({
+정상:'normal',
+주의:'caution',
+경계:'alert',
+위험:'danger',
+미확인:'unknown'
+})[s]||'unknown';
+}
+
+function delta(k,r,d){
+if(!r||!numeric(r.value))return '—';
+
+let t=Date.parse(r.date)-d*86400000;
+
+let p=rows(k).filter(x=>
+Date.parse(x.date)<=t&&numeric(x.value)).at(-1);
+
+if(!p)return '—';
+
+let v=+r.value-+p.value;
+return (v>0?'+':'')+v.toFixed(2);
+}
+
+function render(){
+$('overview').innerHTML=
+'<b>전체 '+all.length+'개 지표</b>'+
+'<p>기록 '+all.filter(k=>latest(k)).length+
+'개 · 경계/위험 '+all.filter(k=>
+['경계','위험'].includes(status(k,latest(k)))).length+
+'개 · 미확인 '+all.filter(k=>
+status(k,latest(k))==='미확인').length+'개</p>';
+
+$('nav').innerHTML='';
+$('main').innerHTML='';
+
+Object.entries(groups).forEach(([g,ks],i)=>{
+let b=document.createElement('button');
+b.textContent=(i+1)+' '+g;
+b.onclick=()=>{
+let el=$('g'+i);
+el.open=true;
+el.scrollIntoView();
+};
+$('nav').append(b);
+
+let sec=document.createElement('details');
+sec.id='g'+i;
+sec.open=i===0;
+sec.innerHTML='<summary>'+(i+1)+' '+g+' · '+ks.length+'개</summary>';
+
+ks.forEach(k=>{
+let id=all.indexOf(k);
+let r=latest(k);
+let a=document.createElement('article');
+
+a.innerHTML=
+'<b>'+esc(k)+'</b>'+
+'<p><strong class="'+tone(status(k,r))+'">'+
+esc(r?.value??'미확인')+'</strong> · '+
+esc(status(k,r))+' · '+esc(r?.date||'기준일 없음')+'</p>'+
+'<small>전일 / 전주 / 전월 변화: '+
+[1,7,30].map(d=>delta(k,r,d)).join(' / ')+
+' (입력 단위)</small>'+
+'<details><summary>기록 입력 / 이력</summary>'+
+'<div class="grid">'+
+'<label>관측일<input id="d'+id+'" type="date" value="'+today()+'"></label>'+
+'<label>수치 또는 내용<input id="v'+id+'" placeholder="값 입력"></label>'+
+'<label>위험 상태<select id="s'+id+'">'+
+['미확인','정상','주의','경계','위험'].map(x=>'<option>'+x+'</option>').join('')+
+'</select></label>'+
+'<label>출처 URL 또는 이름<input id="u'+id+'" placeholder="출처"></label>'+
+'</div><button onclick="save('+id+')">기록 저장</button>'+
+'<p>'+rows(k).slice(-10).reverse().map(x=>
+esc(x.date+' | '+x.value+' | '+x.source)).join('<br>')+
+'</p></details>';
+
+sec.append(a);
+});
+
+$('main').append(sec);
+});
+}
+
+function save(i){
+let k=all[i];
+let date=$('d'+i).value;
+let value=$('v'+i).value.trim();
+let source=$('u'+i).value.trim();
+let st=$('s'+i).value;
+
+if(!date||!value||!source){
+alert('관측일, 값, 출처를 입력하세요');
+return;
+}
+
+db[k]=(db[k]||[]).filter(x=>x.date!==date);
+db[k].push({date,value,source,status:st});
+
+localStorage.setItem('airisk2',JSON.stringify(db));
+
+render();
+charts();
+$('g'+Object.values(groups).findIndex(a=>a.includes(k))).open=true;
+}
+
+function settings(){
+let h=$('high').value;
+let l=$('low').value;
+
+if(!numeric(h)||!numeric(l)||+h<=+l){
+alert('기준을 확인하세요');
+return;
+}
+
+cfg={high:+h,low:+l};
+localStorage.setItem('airiskcfg',JSON.stringify(cfg));
+render();
+charts();
+}
+
+function download(){
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(
+[JSON.stringify(db,null,2)],
+{type:'application/json'}));
+a.download='ai-risk-records.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+async function restore(el){
+try{
+let x=JSON.parse(await el.files[0].text());
+
+if(!x||typeof x!=='object'||Array.isArray(x)||
+Object.entries(x).some(([k,v])=>
+!all.includes(k)||!Array.isArray(v)||
+v.some(r=>!r||
+typeof r.date!=='string'||
+typeof r.value!=='string'||
+typeof r.source!=='string'||
+!['미확인','정상','주의','경계','위험'].includes(r.status))))
+throw Error();
+
+if(confirm('기존 기록을 가져온 파일로 교체할까요?')){
+db=x;
+localStorage.setItem('airisk2',JSON.stringify(db));
+render();
+charts();
+}
+}catch(e){
+alert('올바른 기록 파일이 아닙니다');
+}
+el.value='';
+}
+
+async function fetchJSON(path){
+const res=await fetch(path+'?ts='+Date.now(),{cache:'no-store'});
+if(!res.ok)throw Error('HTTP '+res.status);
+return await res.json();
+}
+
+function metrics(items){
+return '<div class="metrics">'+items.map(([label,value])=>
+'<div><small>'+esc(label)+'</small><br>'+esc(value)+'</div>'
+).join('')+'</div>';
+}
+
+function trendPlot(history,field,days,opt={}){
+const last=history.at(-1);
+
+if(!last)return '<p><small>관측 데이터 없음</small></p>';
+
+const start=Date.parse(last.date)-days*86400000;
+const a=history.filter(r=>Date.parse(r.date)>=start);
+const good=a.filter(r=>validNum(r[field]));
+
+if(!good.length)
+return '<p><small>유효 데이터 없음</small></p>';
+
+const lines=opt.lines||[];
+let lo=Math.min(...good.map(r=>r[field]),...lines);
+let hi=Math.max(...good.map(r=>r[field]),...lines);
+
+if(lo===hi){
+let pad=opt.integer?1:Math.max(.01,hi*.05);
+lo=Math.max(0,lo-pad);
+hi+=pad;
+}
+
+const t0=Date.parse(a[0].date);
+const t1=Date.parse(last.date);
+const x=r=>t0===t1?161:42+238*(Date.parse(r.date)-t0)/(t1-t0);
+const y=v=>110-85*(v-lo)/(hi-lo);
+
+const color=opt.color||'#75d5ac';
+const fmt=opt.format||(v=>v.toFixed(2));
+
+let segments=[];
+let segment=[];
+
+for(const r of a){
+if(validNum(r[field])){
+segment.push(r);
+}else if(segment.length){
+segments.push(segment);
+segment=[];
+}
+}
+if(segment.length)segments.push(segment);
+
+return '<svg viewBox="0 0 320 145" role="img" aria-label="시계열 추이">'+
+[lo,(lo+hi)/2,hi].map(v=>
+'<text x="2" y="'+(y(v)+3)+'" fill="#a5b4c7" font-size="9">'+
+esc(fmt(v))+'</text>'+
+'<line x1="42" x2="280" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#304052"/>'
+).join('')+
+lines.map(v=>
+'<line x1="42" x2="280" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6ae62" stroke-dasharray="4 3"/>'+
+'<text x="282" y="'+(y(v)+3)+'" fill="#e6ae62" font-size="9">'+v.toFixed(2)+'</text>'
+).join('')+
+segments.map(s=>
+'<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+
+s.map(r=>x(r)+','+y(r[field])).join(' ')+'"/>'
+).join('')+
+(good.length<=60?good:[good.at(-1)]).map(r=>
+'<circle cx="'+x(r)+'" cy="'+y(r[field])+'" r="2.5" fill="'+color+'"/>'
+).join('')+
+'<text x="42" y="130" fill="#a5b4c7" font-size="10">'+esc(a[0].date.slice(5))+'</text>'+
+'<text x="280" y="130" text-anchor="end" fill="#a5b4c7" font-size="10">'+esc(last.date.slice(5))+'</text>'+
+'</svg>'+
+(good.length===1?'<small>첫 관측값 · 추세는 추가 수집 후 표시</small>':'');
+}
+
+/* FRED */
+
+async function syncFred(){
+$('sync').textContent='연결 확인 중';
+
+try{
+let data=await fetchJSON('./fred.json');
+
+if(!data.series||typeof data.series!=='object')
+throw Error('Invalid data');
+
+for(const k of ['High Yield OAS (%)','CCC OAS (%)']){
+if(!Array.isArray(data.series[k]))continue;
+
+remote[k]=data.series[k]
+.filter(r=>validDate(r.date)&&numeric(r.value))
+.map(r=>({...r,value:String(r.value)}));
+}
+
+$('sync').textContent='수집 시각 (KST): '+kst(data.updated)+
+' · 관측일은 각 지표 참조';
+
+render();
+charts();
+
+}catch(e){
+$('sync').textContent='자동 데이터 미수신 — Actions 실행 및 배포 확인';
+}
+}
+
+function charts(){
+let out=$('plots');
+out.innerHTML='';
+
+for(let k of ['High Yield OAS (%)','CCC OAS (%)']){
+let full=rows(k).filter(r=>numeric(r.value)&&+r.value>=0);
+let last=full.at(-1);
+
+if(!last)continue;
+
+let days=Number($('period').value);
+let a=full.filter(r=>
+Date.parse(r.date)>=Date.parse(last.date)-days*86400000);
+
+let vals=a.map(r=>+r.value);
+let lines=k.startsWith('High')?[cfg.high,cfg.low]:[];
+let st=status(k,last);
+let el=document.createElement('article');
+
+el.innerHTML=
+'<p>'+esc(k)+' · <strong class="'+tone(st)+'">'+
+esc(last.value)+'% · '+esc(st)+'</strong> · '+esc(last.date)+'</p>'+
+metrics([1,7,30].map((d,i)=>{
+let v=delta(k,last,d);
+return [['전일','전주','전월'][i],v+(v==='—'?'':'%p')];
+}))+
+trendPlot(full.map(r=>({date:r.date,v:+r.value})),'v',days,{lines})+
+'<small>실제 관측 범위 '+Math.min(...vals).toFixed(2)+'–'+
+Math.max(...vals).toFixed(2)+'% · '+
+'<a href="https://fred.stlouisfed.org/series/'+
+(k.startsWith('High')?'BAMLH0A0HYM2':'BAMLH0A3HYC')+
+'" target="_blank" rel="noopener">FRED 원본</a></small>'+
+'<p><small>변화: 기준일 이전 가장 가까운 관측값 대비. CCC는 최근 90일 신고점일 때 경계, 그 외 별도 판정 없음.</small></p>';
+
+out.append(el);
+}
+}
+
+/* VAST.AI */
+
+const gpuModels=['A100','H100','H200','B200'];
+
+function gpuHistory(model){
+return Object.entries(vastData?.history||{})
+.filter(([date,r])=>validDate(date)&&r?.[model])
+.map(([date,r])=>({date,...r[model]}))
+.sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function gpuChange(history,last,days){
+if(!validNum(last?.median)||last.median<=0)return '—';
+
+const target=Date.parse(last.date)-days*86400000;
+
+const prev=history.filter(r=>
+Date.parse(r.date)<=target&&
+validNum(r.median)&&r.median>0).at(-1);
+
+if(!prev)return '—';
+
+return pctFmt((last.median/prev.median-1)*100);
+}
+
+function renderGpu(){
+const out=$('gpuPlots');
+out.innerHTML='';
+
+if(!vastData)return;
+
+const days=Number($('gpuPeriod').value);
+
+for(const model of gpuModels){
+const r=vastData.latest?.[model]||{};
+const hist=gpuHistory(model);
+const last=hist.at(-1);
+
+const ok=r.status==='ok'&&
+validNum(r.median)&&r.median>0;
+
+const el=document.createElement('article');
+
+el.innerHTML=
+'<p><b>'+model+'</b> · <strong class="'+
+(ok?'normal':'unknown')+'">'+
+(ok?'수집 정상':'미확인')+'</strong> · '+
+esc(last?.date||'기준일 없음')+'</p>'+
+metrics([
+['최저가',priceFmt(r.min)],
+['중앙값',priceFmt(r.median)],
+['매물 수',countFmt(r.offers)]
+])+
+'<p><small>중앙값 변화율</small></p>'+
+metrics([1,7,30].map((d,i)=>[
+['전일','전주','전월'][i],
+gpuChange(hist,last,d)
+]))+
+'<p><small>임대가격 중앙값 (USD/GPU/hour)</small></p>'+
+trendPlot(hist,'median',days)+
+'<p><small>검색된 매물 수 (건)</small></p>'+
+trendPlot(hist,'offers',days,{
+color:'#8ec5ff',
+integer:true,
+format:v=>v.toFixed(1)
+})+
+'<p><small>유효 가격 매물: '+countFmt(r.priced_offers)+
+' · 검색 상한: '+countFmt(r.limit)+
+(r.sample_limited?' · 표본 제한 가능':'')+
+' · '+esc((Array.isArray(r.detected_names)?
+r.detected_names:[]).join(', '))+'</small></p>';
+
+out.append(el);
+}
+}
+
+async function syncVast(){
+const s=$('gpuSync');
+s.textContent='연결 확인 중';
+
+try{
+const data=await fetchJSON('./data/vast.json');
+
+if(!data.latest||!data.history||
+!Number.isFinite(Date.parse(data.updated_at)))
+throw Error('Invalid data');
+
+vastData=data;
+renderGpu();
+
+s.textContent='수집 시각 (KST): '+kst(data.updated_at)+
+' · 이력 날짜는 수집 파일 기준 (UTC)';
+
+}catch(e){
+s.textContent='자동 데이터 미수신 — '+
+(vastData?'이전 수신 데이터 표시 중':'Actions 실행 및 배포 확인');
+}
+}
+
+/* OPENROUTER */
+
+function tokenFmt(v){
+if(!validNum(v))return '—';
+if(v>=1e12)return (v/1e12).toFixed(2)+'조';
+if(v>=1e8)return (v/1e8).toFixed(2)+'억';
+return v.toLocaleString('ko-KR');
+}
+
+function normalizeOR(data){
+const map=new Map();
+
+function add(date,row){
+if(!validDate(date))return;
+
+const v=typeof row==='number'?row:
+row?.total_tokens??row?.tokens;
+
+if(validNum(v)){
+map.set(date,{date,total_tokens:v});
+}
+}
+
+function scan(source){
+if(Array.isArray(source)){
+for(const r of source){
+if(r&&typeof r==='object'){
+add(r.date??r.day??r.timestamp?.slice?.(0,10),r);
+}
+}
+}else if(source&&typeof source==='object'){
+for(const [date,r] of Object.entries(source)){
+add(date,r);
+}
+}
+}
+
+scan(data.history);
+scan(data.daily);
+scan(data.daily_history);
+scan(data.daily_totals);
+scan(data.timeseries);
+scan(data.series);
+
+add(data.latest_date,data.latest);
+
+return [...map.values()].sort((a,b)=>
+a.date.localeCompare(b.date));
+}
+
+function orChange(days){
+const last=orData?.latest;
+
+if(!last)return null;
+
+const supplied=last['change_'+days+'d_pct'];
+
+if(numeric(supplied))return Number(supplied);
+
+const r=orHistory.at(-1);
+
+if(!r)return null;
+
+const target=Date.parse(r.date)-days*86400000;
+
+const prev=orHistory.filter(x=>
+Date.parse(x.date)<=target&&x.total_tokens>0).at(-1);
+
+return prev?
+(r.total_tokens/prev.total_tokens-1)*100:null;
+}
+
+function renderOpenRouter(){
+const out=$('orPlots');
+out.innerHTML='';
+
+if(!orData)return;
+
+const r=orData.latest||{};
+const days=Number($('orPeriod').value);
+
+let html=
+'<p>일일 전체 토큰 사용량 · '+esc(orData.latest_date)+'</p>'+
+'<div class="big">'+tokenFmt(r.total_tokens)+' 토큰/일</div>'+
+'<p><small>전체 토큰: '+r.total_tokens.toLocaleString('ko-KR')+'</small></p>'+
+'<div class="grid metric">'+
+[1,7,30,90].map((d,i)=>{
+let v=orChange(d);
+let c=!numeric(v)?'unknown':v<0?'danger':'normal';
+
+return '<div><small>'+
+['전일','전주','30일','90일'][i]+
+'</small><br><strong class="'+c+'">'+
+pctFmt(v)+'</strong></div>';
+}).join('')+
+'</div>'+
+'<p><small>일일 토큰 사용량 추이 (조 토큰)</small></p>'+
+trendPlot(orHistory.map(x=>({
+date:x.date,
+v:x.total_tokens/1e12
+})),'v',days)+
+'<p><small>인식된 일별 관측값: '+orHistory.length+'개</small></p>';
+
+if(orHistory.length<=1){
+html+='<p><small>과거 이력 구조를 인식하지 못했거나 관측값이 부족합니다. 제공된 증가율은 별도로 표시합니다.</small></p>';
+}
+
+const models=Array.isArray(r.top_models)?
+r.top_models.filter(m=>
+m&&typeof m.model==='string'&&validNum(m.share_pct)
+).sort((a,b)=>b.share_pct-a.share_pct).slice(0,10):[];
+
+html+='<h2>상위 10개 AI 모델 점유율</h2>';
+
+if(!models.length){
+html+='<p>모델별 점유율 미확인</p>';
+}
+
+models.forEach((m,i)=>{
+html+='<div class="model"><span>'+
+(i+1)+'. '+esc(m.model)+
+'</span><b>'+m.share_pct.toFixed(2)+'%</b></div>'+
+'<small>'+tokenFmt(m.tokens)+' 토큰</small>'+
+'<div class="bar"><i style="width:'+
+Math.max(0,Math.min(100,m.share_pct))+
+'%"></i></div>';
+});
+
+html+='<p><small>점유율은 OpenRouter 제공 토큰 기준이며 모델별 매출 점유율이 아닙니다.</small></p>';
+
+html+='<p><small>출처: OpenRouter · 데이터 기준 시각: '+
+esc(kst(orData.as_of))+'</small></p>';
+
+out.innerHTML=html;
+}
+
+async function syncOpenRouter(){
+const s=$('orSync');
+s.textContent='연결 확인 중';
+
+try{
+const data=await fetchJSON('./data/openrouter.json');
+
+if(!data.latest||
+!validNum(data.latest.total_tokens)||
+!validDate(data.latest_date))
+throw Error('Invalid data');
+
+orData=data;
+orHistory=normalizeOR(data);
+
+remote['AI 토큰 사용량']=orHistory.map(r=>({
+date:r.date,
+value:String(r.total_tokens),
+source:'OpenRouter (tokens/day, UTC)',
+status:'미확인'
+}));
+
+renderOpenRouter();
+render();
+
+s.textContent='수집 시각 (KST): '+kst(data.updated_at)+
+' · 관측일 기준 UTC';
+
+}catch(e){
+s.textContent='자동 데이터 미수신 — '+
+(orData?'이전 수신 데이터 표시 중':'Actions 실행 및 배포 확인');
+}
+}
+
+/* INITIALIZE */
+
+render();
+charts();
+
+Promise.allSettled([
+syncFred(),
+syncVast(),
+syncOpenRouter()
+]);
+
+</script>
+</body>
+</html>
+

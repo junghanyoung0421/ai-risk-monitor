@@ -1130,6 +1130,212 @@ s.textContent='자동 데이터 미수신 — '+
 syncPrices();
 
 </script>
+<script>
+/* OPENROUTER REVENUE v0.8 */
+
+let revenueData = null;
+
+const revenueSection = document.createElement('section');
+revenueSection.id = 'openrouterRevenue';
+
+revenueSection.innerHTML = `
+<b>AI 추정 토큰 매출 · OpenRouter</b>
+<p id="revenueSync">연결 확인 중</p>
+
+<div class="controls">
+<button onclick="syncRevenue()">새로고침</button>
+<select id="revenuePeriod" onchange="renderRevenue()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+
+<div id="revenuePlots"></div>
+
+<p><small>
+가격 매칭 토큰의 정가 기준 추정 사용료입니다.
+실제 OpenRouter 매출이 아닙니다.
+캐싱 할인, 계약 단가, 미매칭 토큰은 반영되지 않습니다.
+입력·출력 비율은 가정값입니다.
+</small></p>
+`;
+
+const revenueAnchor = document.getElementById('vast');
+
+if(revenueAnchor){
+    revenueAnchor.before(revenueSection);
+}else{
+    document.body.append(revenueSection);
+}
+
+function revenueMoney(v){
+    return validNum(v)
+        ? '$'+v.toLocaleString('en-US',{
+            maximumFractionDigits:0
+        })
+        : '—';
+}
+
+function renderRevenue(){
+    const out = $('revenuePlots');
+
+    if(!revenueData)return;
+
+    const r = revenueData.latest;
+    const e = r.estimated_revenue_usd || {};
+    const days = Number($('revenuePeriod').value);
+
+    const history = Object.entries(
+        revenueData.history || {}
+    ).filter(([date])=>validDate(date))
+    .map(([date,x])=>({
+        date,
+        revenue:validNum(x.estimated_revenue_usd?.['80_20'])
+            ? x.estimated_revenue_usd['80_20']/1e6
+            : null,
+        price:x.weighted_price_per_1m,
+        coverage:x.coverage_pct
+    })).sort((a,b)=>a.date.localeCompare(b.date));
+
+    const freePct = r.total_tokens > 0
+        ? r.free_tokens/r.total_tokens*100
+        : null;
+
+    let html = `
+    <p>사용량 기준일 · ${esc(r.date)}</p>
+    <small>가격 기준일 · ${esc(r.price_date)}</small>
+
+    <p>일일 추정 사용료 (입력 80% / 출력 20%)</p>
+    <div class="big">${revenueMoney(e['80_20'])}</div>
+    <p><small>USD / day · 가격 매칭분</small></p>
+
+    <div class="grid metric">
+    ${[1,7,30,90].map((d,i)=>{
+        const v = r['change_'+d+'d_pct'];
+        const c = !numeric(v)
+            ? 'unknown'
+            : v<0?'danger':'normal';
+
+        return '<div><small>'+
+        ['전일','전주','30일','90일'][i]+
+        '</small><br><strong class="'+c+'">'+
+        pctFmt(v)+'</strong></div>';
+    }).join('')}
+    </div>
+
+    <p><small>일일 추정 사용료 추이 (백만 USD)</small></p>
+    ${trendPlot(history,'revenue',days)}
+
+    <h2>가격 매칭 현황</h2>
+
+    ${metrics([
+        ['매칭률',validNum(r.coverage_pct)
+            ?r.coverage_pct.toFixed(2)+'%':'—'],
+        ['무료 토큰 비중',validNum(freePct)
+            ?freePct.toFixed(2)+'%':'—'],
+        ['매칭 모델',countFmt(r.matched_models)]
+    ])}
+
+    <p><small>전체 토큰: ${tokenFmt(r.total_tokens)}</small></p>
+    <p><small>매칭 토큰: ${tokenFmt(r.matched_tokens)}</small></p>
+    <p><small>무료 토큰: ${tokenFmt(r.free_tokens)}</small></p>
+    <p><small>미매칭 토큰: ${tokenFmt(r.unmatched_tokens)}</small></p>
+
+    <p><small>가격 매칭률 추이 (%)</small></p>
+    ${trendPlot(history,'coverage',days)}
+
+    <h2>사용량 가중평균 단가</h2>
+    <div class="big">${priceFmt(r.weighted_price_per_1m)}</div>
+    <p><small>USD / 100만 매칭 토큰</small></p>
+
+    ${trendPlot(history,'price',days)}
+
+    <h2>입력·출력 비율별 시나리오</h2>
+
+    ${metrics([
+        ['90:10',revenueMoney(e['90_10'])],
+        ['80:20',revenueMoney(e['80_20'])],
+        ['50:50',revenueMoney(e['50_50'])]
+    ])}
+
+    <h2>상위 10개 모델 추정 사용료</h2>
+    `;
+
+    const models = (Array.isArray(r.models)?r.models:[])
+        .filter(m=>validNum(m.estimated_revenue?.['80_20']))
+        .sort((a,b)=>
+            b.estimated_revenue['80_20']-
+            a.estimated_revenue['80_20']
+        ).slice(0,10);
+
+    models.forEach((m,i)=>{
+        const v = m.estimated_revenue['80_20'];
+
+        const share = e['80_20']>0
+            ? v/e['80_20']*100:0;
+
+        html += `
+        <div class="model">
+        <span>${i+1}. ${esc(m.model)}</span>
+        <b>${share.toFixed(2)}%</b>
+        </div>
+        <small>${revenueMoney(v)} / 일</small>
+        <div class="bar">
+        <i style="width:${Math.min(100,share)}%"></i>
+        </div>
+        `;
+    });
+
+    html += `
+    <p><small>
+    매출 변화율은 가격 매칭률과 모델 구성 변화의
+    영향을 받을 수 있습니다.
+    </small></p>
+    <p><small>
+    출처: OpenRouter · 수집 시각 ${esc(kst(revenueData.updated_at))}
+    </small></p>
+    `;
+
+    out.innerHTML = html;
+}
+
+async function syncRevenue(){
+    const s = $('revenueSync');
+    s.textContent = '연결 확인 중';
+
+    try{
+        const data = await fetchJSON(
+            './data/openrouter_revenue.json'
+        );
+
+        if(!data.latest ||
+           !data.latest.estimated_revenue_usd ||
+           !validDate(data.latest.date)){
+            throw Error('Invalid data');
+        }
+
+        revenueData = data;
+        renderRevenue();
+
+        s.textContent =
+            '수집 시각 (KST): '+kst(data.updated_at)+
+            ' · 관측일 기준 UTC';
+
+        const version = document.querySelector('h1 small');
+
+        if(version){
+            version.textContent = 'v0.8 Beta';
+        }
+
+    }catch(e){
+        s.textContent =
+            '자동 데이터 미수신 — Actions 및 배포 확인';
+    }
+}
+
+syncRevenue();
+</script>
 </body>
 </html>
 

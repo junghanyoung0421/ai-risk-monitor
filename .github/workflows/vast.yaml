@@ -8,9 +8,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: vast-gpu-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
       - uses: actions/checkout@v4
 
@@ -22,40 +28,79 @@ jobs:
           import os
           import json
           import urllib.request
+          import urllib.error
           import statistics
           import datetime
           import pathlib
           import math
           import time
+          import re
 
           key = os.environ["VAST_API_KEY"]
+
           if not key:
               raise RuntimeError("Missing VAST_API_KEY")
 
           now = datetime.datetime.now(
               datetime.timezone.utc
           )
+
           date = now.date().isoformat()
+          limit = 1000
 
           models = {
-              "A100": ["A100_SXM4", "A100_PCIE"],
-              "H100": ["H100_SXM", "H100_PCIE"],
-              "H200": ["H200"],
-              "B200": ["B200"]
+              "A100": [
+                  "A100",
+                  "A100_SXM4",
+                  "A100_PCIE",
+                  "A100_SXM4_40GB",
+                  "A100_SXM4_80GB",
+                  "A100_PCIE_40GB",
+                  "A100_PCIE_80GB",
+                  "A100_40GB",
+                  "A100_80GB",
+                  "A100 SXM4",
+                  "A100 PCIE"
+              ],
+              "H100": [
+                  "H100",
+                  "H100_SXM",
+                  "H100_SXM5",
+                  "H100_PCIE",
+                  "H100_PCIe",
+                  "H100_NVL",
+                  "H100 SXM",
+                  "H100 PCIE",
+                  "H100 NVL"
+              ],
+              "H200": [
+                  "H200",
+                  "H200_SXM",
+                  "H200_NVL"
+              ],
+              "B200": [
+                  "B200",
+                  "B200_SXM"
+              ]
           }
 
-          result = {}
+          def normalize(name):
+              return re.sub(
+                  r"[^A-Z0-9]", "",
+                  str(name).upper()
+              )
 
-          for model, names in models.items():
+          def search(filters):
               query = {
-                  "gpu_name": {"in": names},
                   "verified": {"eq": True},
                   "rentable": {"eq": True},
                   "rented": {"eq": False},
                   "type": "ondemand",
-                  "limit": 1000,
+                  "limit": limit,
                   "allocated_storage": 8
               }
+
+              query.update(filters)
 
               req = urllib.request.Request(
                   "https://console.vast.ai/api/v0/bundles/",
@@ -67,40 +112,158 @@ jobs:
                   method="POST"
               )
 
-              with urllib.request.urlopen(
-                  req, timeout=60
-              ) as response:
-                  offers = json.load(response)["offers"]
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(
+                          req, timeout=60
+                      ) as response:
+                          payload = json.load(response)
 
+                      offers = payload.get("offers")
+
+                      if not isinstance(offers, list):
+                          raise RuntimeError(
+                              "Invalid Vast API response"
+                          )
+
+                      return offers
+
+                  except urllib.error.HTTPError as exc:
+                      if exc.code not in (
+                          429, 500, 502, 503, 504
+                      ):
+                          raise
+
+                      if attempt == 2:
+                          raise
+
+                      time.sleep(5 * (attempt + 1))
+
+                  except (urllib.error.URLError, TimeoutError):
+                      if attempt == 2:
+                          raise
+
+                      time.sleep(5 * (attempt + 1))
+
+          def summarize(offers, method, capped):
               prices = []
+              detected = set()
+
               for offer in offers:
+                  name = str(
+                      offer.get("gpu_name", "")
+                  )
+
+                  if name:
+                      detected.add(name)
+
                   try:
                       price = float(offer["dph_total"])
                       count = int(offer["num_gpus"])
-                      if count > 0 and price > 0 and math.isfinite(price):
+
+                      if (
+                          count > 0
+                          and price > 0
+                          and math.isfinite(price)
+                      ):
                           prices.append(price / count)
+
                   except (KeyError, ValueError, TypeError):
                       continue
 
-              result[model] = {
-                  "min": round(min(prices), 4) if prices else None,
-                  "median": round(statistics.median(prices), 4) if prices else None,
+              return {
+                  "min": round(min(prices), 4)
+                      if prices else None,
+                  "median": round(
+                      statistics.median(prices), 4
+                  ) if prices else None,
                   "offers": len(offers),
                   "priced_offers": len(prices),
-                  "limit": 1000
+                  "limit": limit,
+                  "detected_names": sorted(detected),
+                  "search_method": method,
+                  "sample_limited": capped,
+                  "status": "ok" if prices else "no_data"
               }
 
-              print(model, result[model])
+          result = {}
+          missing = []
+
+          for model, names in models.items():
+              offers = search({
+                  "gpu_name": {"in": names}
+              })
+
+              result[model] = summarize(
+                  offers,
+                  "model_aliases",
+                  len(offers) >= limit
+              )
+
+              if result[model]["priced_offers"] == 0:
+                  missing.append(model)
+
               time.sleep(2)
 
+          if missing:
+              print("Fallback search:", missing)
+
+              all_offers = search({
+                  "gpu_ram": {"gte": 39000}
+              })
+
+              detected = sorted({
+                  str(o.get("gpu_name", ""))
+                  for o in all_offers
+              })
+
+              print("Available GPU names:", detected)
+
+              for model in missing:
+                  matched = [
+                      offer for offer in all_offers
+                      if normalize(model) in normalize(
+                          offer.get("gpu_name", "")
+                      )
+                  ]
+
+                  result[model] = summarize(
+                      matched,
+                      "normalized_fallback",
+                      len(all_offers) >= limit
+                  )
+
+          for model, values in result.items():
+              print(model, values)
+
+              if values["status"] != "ok":
+                  print(
+                      "::warning::No priced offers for "
+                      + model
+                  )
+
+          if not any(
+              item["priced_offers"] > 0
+              for item in result.values()
+          ):
+              raise RuntimeError(
+                  "No valid GPU prices collected"
+              )
+
           path = pathlib.Path("data/vast.json")
-          path.parent.mkdir(parents=True, exist_ok=True)
+          path.parent.mkdir(
+              parents=True,
+              exist_ok=True
+          )
 
           history = {}
+
           if path.exists():
-              history = json.loads(
+              previous = json.loads(
                   path.read_text()
-              ).get("history", {})
+              )
+
+              history = previous.get("history", {})
 
           history[date] = result
 
@@ -112,9 +275,15 @@ jobs:
               "history": history
           }
 
-          path.write_text(
+          temp = path.with_suffix(".tmp")
+
+          temp.write_text(
               json.dumps(output, indent=2)
           )
+
+          temp.replace(path)
+
+          print("GPU data saved successfully")
           PY
 
       - name: Save GPU data
@@ -122,6 +291,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/vast.json
+
           if ! git diff --cached --quiet; then
             git commit -m "Update Vast GPU prices"
             git pull --rebase origin main

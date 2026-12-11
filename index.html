@@ -852,6 +852,283 @@ syncVast(),
 syncOpenRouter()
 ]);
 
+
+/* OPENROUTER PRICES - v0.7 */
+
+document.querySelector('h1 small').textContent='v0.7 Beta';
+
+$('openrouter').insertAdjacentHTML('afterend',`
+<section id="orPrices">
+<b>AI 토큰 가격 · OpenRouter</b>
+<p id="priceSync">연결 확인 중</p>
+
+<div class="controls">
+<button onclick="syncPrices()">새로고침</button>
+<select id="pricePeriod" onchange="renderPrices()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+
+<div id="pricePlots"></div>
+
+<h2>모델별 가격 비교</h2>
+
+<input id="priceSearch"
+placeholder="모델명 검색 (GPT, Claude, Gemini 등)"
+oninput="renderPriceModels()">
+
+<select id="priceSort" onchange="renderPriceModels()">
+<option value="input">입력 가격 낮은 순</option>
+<option value="output">출력 가격 낮은 순</option>
+<option value="expensive">출력 가격 높은 순</option>
+<option value="name">모델명 순</option>
+</select>
+
+<p id="priceModelCount"></p>
+<div id="priceModels"></div>
+
+<p><small>
+단위: USD / 100만 토큰.
+모델별 공개 가격이며 실제 결제 단가나
+사용량 가중평균 가격이 아닙니다.
+모델 구성 변화에 따라 중앙값이 달라질 수 있습니다.
+<a href="https://openrouter.ai/models"
+target="_blank" rel="noopener">OpenRouter 원본</a>
+</small></p>
+</section>
+`);
+
+let priceData=null;
+let priceHistory=[];
+
+function normalizePrices(data){
+const map=new Map();
+
+function add(date,row){
+if(!validDate(date)||!row)return;
+
+const s=row.summary||row;
+
+map.set(date,{
+date,
+input_median:validNum(s.input_median)?
+s.input_median:null,
+output_median:validNum(s.output_median)?
+s.output_median:null,
+total_models:s.total_models,
+paid_models:s.paid_models,
+free_models:s.free_models
+});
+}
+
+function scan(source){
+if(Array.isArray(source)){
+for(const r of source){
+if(r)add(r.date||r.day,r);
+}
+}else if(source&&typeof source==='object'){
+for(const [date,r] of Object.entries(source)){
+add(date,r);
+}
+}
+}
+
+scan(data.history);
+scan(data.daily);
+scan(data.daily_history);
+
+add(data.latest_date,data.latest);
+
+return [...map.values()].sort(
+(a,b)=>a.date.localeCompare(b.date)
+);
+}
+
+function priceChange(field,days){
+const last=priceHistory.at(-1);
+
+if(!last||!validNum(last[field]))return null;
+
+const target=Date.parse(last.date)-days*86400000;
+
+const prev=priceHistory.filter(r=>
+Date.parse(r.date)<=target&&
+validNum(r[field])&&r[field]>0
+).at(-1);
+
+if(!prev)return null;
+
+return (last[field]/prev[field]-1)*100;
+}
+
+function priceChanges(field){
+return '<div class="grid metric">'+
+[1,7,30,90].map((d,i)=>{
+const v=priceChange(field,d);
+
+const c=!numeric(v)?'unknown':
+v<0?'danger':v>0?'normal':'unknown';
+
+return '<div><small>'+
+['전일','전주','30일','90일'][i]+
+'</small><br><strong class="'+c+'">'+
+pctFmt(v)+'</strong></div>';
+}).join('')+'</div>';
+}
+
+function renderPrices(){
+if(!priceData)return;
+
+const s=priceData.latest.summary;
+const days=Number($('pricePeriod').value);
+
+$('pricePlots').innerHTML=
+'<p>가격 관측일 · '+
+esc(priceData.latest_date)+'</p>'+
+
+metrics([
+['전체 모델',countFmt(s.total_models)],
+['유료 모델',countFmt(s.paid_models)],
+['무료 모델',countFmt(s.free_models)]
+])+
+
+'<article><p>입력 토큰 가격 중앙값</p>'+
+'<div class="big">'+
+priceFmt(s.input_median)+'</div>'+
+'<p><small>USD / 100만 입력 토큰</small></p>'+
+priceChanges('input_median')+
+
+'<p><small>입력 가격 추이</small></p>'+
+trendPlot(priceHistory,'input_median',days,{
+format:v=>v.toFixed(4)
+})+'</article>'+
+
+'<article><p>출력 토큰 가격 중앙값</p>'+
+'<div class="big">'+
+priceFmt(s.output_median)+'</div>'+
+'<p><small>USD / 100만 출력 토큰</small></p>'+
+priceChanges('output_median')+
+
+'<p><small>출력 가격 추이</small></p>'+
+trendPlot(priceHistory,'output_median',days,{
+color:'#8ec5ff',
+format:v=>v.toFixed(4)
+})+'</article>'+
+
+'<p><small>가격 관측 이력: '+
+priceHistory.length+'일</small></p>';
+
+renderPriceModels();
+}
+
+function renderPriceModels(){
+if(!priceData)return;
+
+const q=$('priceSearch').value.toLowerCase().trim();
+const sort=$('priceSort').value;
+
+let models=Object.entries(
+priceData.latest.models||{}
+).filter(([id,m])=>
+m&&(id+' '+(m.name||'')).toLowerCase().includes(q)
+);
+
+const sortPrice=(m,key)=>
+validNum(m[key])?m[key]:Infinity;
+
+models.sort((a,b)=>{
+if(sort==='name'){
+return a[0].localeCompare(b[0]);
+}
+
+if(sort==='output'){
+return sortPrice(a[1],'output_price')-
+sortPrice(b[1],'output_price');
+}
+
+if(sort==='expensive'){
+return (validNum(b[1].output_price)?
+b[1].output_price:-1)-
+(validNum(a[1].output_price)?
+a[1].output_price:-1);
+}
+
+return sortPrice(a[1],'input_price')-
+sortPrice(b[1],'input_price');
+});
+
+$('priceModelCount').textContent=
+'검색 결과 '+models.length+
+'개 · 최대 50개 표시';
+
+$('priceModels').innerHTML=
+models.slice(0,50).map(([id,m])=>
+'<article><b>'+esc(m.name||id)+'</b>'+
+'<p><small>'+esc(id)+'</small></p>'+
+
+metrics([
+['입력 가격',priceFmt(m.input_price)],
+['출력 가격',priceFmt(m.output_price)],
+['구분',m.free===true?'무료':
+m.free===false?'유료':'미확인']
+])+
+
+'<p><small>컨텍스트: '+
+(validNum(m.context_length)?
+m.context_length.toLocaleString('ko-KR'):'—')+
+' 토큰</small></p></article>'
+).join('')||'<p>검색 결과 없음</p>';
+}
+
+async function syncPrices(){
+const s=$('priceSync');
+s.textContent='연결 확인 중';
+
+try{
+const data=await fetchJSON(
+'./data/openrouter_prices.json'
+);
+
+if(!data.latest?.summary||
+!data.latest?.models||
+!validDate(data.latest_date)){
+throw Error('Invalid data');
+}
+
+priceData=data;
+priceHistory=normalizePrices(data);
+
+for(const [key,field] of [
+['100만 입력 토큰 가격','input_median'],
+['100만 출력 토큰 가격','output_median']
+]){
+remote[key]=priceHistory
+.filter(r=>validNum(r[field]))
+.map(r=>({
+date:r.date,
+value:String(r[field]),
+source:'OpenRouter (USD/1M tokens)',
+status:'미확인'
+}));
+}
+
+renderPrices();
+render();
+
+s.textContent='수집 시각 (KST): '+
+kst(data.updated_at)+' · 관측일 기준 UTC';
+
+}catch(e){
+s.textContent='자동 데이터 미수신 — '+
+(priceData?'이전 데이터 표시 중':
+'JSON 파일 경로 및 Actions 확인');
+}
+}
+
+syncPrices();
+
 </script>
 </body>
 </html>

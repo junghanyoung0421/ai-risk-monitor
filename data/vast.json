@@ -1,0 +1,67 @@
+{
+  "updated_at": "2026-12-11T01:23:25.105537+00:00",
+  "source": "Vast.ai",
+  "unit": "USD/GPU/hour",
+  "latest": {
+    "A100": {
+      "min": null,
+      "median": null,
+      "offers": 0,
+      "priced_offers": 0,
+      "limit": 1000
+    },
+    "H100": {
+      "min": null,
+      "median": null,
+      "offers": 0,
+      "priced_offers": 0,
+      "limit": 1000
+    },
+    "H200": {
+      "min": 4.8048,
+      "median": 5.264,
+      "offers": 12,
+      "priced_offers": 12,
+      "limit": 1000
+    },
+    "B200": {
+      "min": 7.501,
+      "median": 8.7503,
+      "offers": 13,
+      "priced_offers": 13,
+      "limit": 1000
+    }
+  },
+  "history": {
+    "2026-12-11": {
+      "A100": {
+        "min": null,
+        "median": null,
+        "offers": 0,
+        "priced_offers": 0,
+        "limit": 1000
+      },
+      "H100": {
+        "min": null,
+        "median": null,
+        "offers": 0,
+        "priced_offers": 0,
+        "limit": 1000
+      },
+      "H200": {
+        "min": 4.8048,
+        "median": 5.264,
+        "offers": 12,
+        "priced_offers": 12,
+        "limit": 1000
+      },
+      "B200": {
+        "min": 7.501,
+        "median": 8.7503,
+        "offers": 13,
+        "priced_offers": 13,
+        "limit": 1000
+      }
+    }
+  }
+}

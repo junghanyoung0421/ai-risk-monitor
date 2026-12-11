@@ -1611,6 +1611,537 @@ syncAgents();
 
 
 </script>
+
+ <script>
+/* UNITED COMPUTE — v0.9 */
+
+const ucModels = [
+    ['h100','H100'],
+    ['h200','H200'],
+    ['b200','B200'],
+    ['b300','B300'],
+    ['a100','A100'],
+    ['rtx-5090','RTX 5090']
+];
+
+let ucIndex = null;
+let ucSupply = null;
+
+$('vast').insertAdjacentHTML('beforebegin', `
+<section id="ucIndexSection">
+<b>GPU 임대가격 지수 · United Compute</b>
+<p id="ucIndexSync">연결 확인 중</p>
+
+<div class="controls">
+<button onclick="syncUCIndex()">새로고침</button>
+<select id="ucIndexPeriod" onchange="renderUCIndex()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+
+<select id="ucIndexModel" onchange="renderUCIndex()">
+${ucModels.map(([id,name])=>
+'<option value="'+id+'">'+name+'</option>'
+).join('')}
+</select>
+
+<div id="ucIndexPlots"></div>
+
+<p><small>
+단위: USD / GPU-hour.
+클라우드별 최저 임대 가능 단일 GPU 가격의 중앙값.
+리셀러 제외. 실제 거래가격이 아니며
+표본 업체 구성에 따라 변동할 수 있습니다.
+<a href="https://unitedcompute.ai"
+target="_blank" rel="noopener">
+United Compute · CC BY 4.0
+</a>
+</small></p>
+</section>
+
+<section id="ucSupplySection">
+<b>GPU 임대 가능 비율 · United Compute</b>
+<p id="ucSupplySync">연결 확인 중</p>
+
+<div class="controls">
+<button onclick="syncUCSupply()">새로고침</button>
+<select id="ucSupplyPeriod" onchange="renderUCSupply()">
+<option value="30">30일</option>
+<option value="90">90일</option>
+<option value="365">1년</option>
+</select>
+</div>
+
+<div id="ucSupplyPlots"></div>
+
+<p><small>
+임대 가능 비율은 재고 상태가 확인된 매물 중
+임대 가능한 매물의 비율입니다.
+실제 GPU 가동률이나 물리적 GPU 대수가 아닙니다.
+리셀러 및 오래되거나 재고 미확인인 매물은
+비율 산정에서 제외됩니다.
+일별 스냅샷은 일평균이 아닙니다.
+<a href="https://unitedcompute.ai"
+target="_blank" rel="noopener">
+United Compute · CC BY 4.0
+</a>
+</small></p>
+</section>
+`);
+
+function ucPct(v){
+    return validNum(v)
+        ? v.toFixed(2)+'%'
+        : '—';
+}
+
+function ucChangeBox(items){
+    return '<div class="metrics">'+
+    items.map(([name,value])=>{
+        const c=!numeric(value)?'unknown':
+            Number(value)<0?'danger':
+            Number(value)>0?'normal':'unknown';
+
+        return '<div><small>'+esc(name)+
+        '</small><br><strong class="'+c+'">'+
+        pctFmt(value)+'</strong></div>';
+    }).join('')+'</div>';
+}
+
+function ucIndexHistory(id){
+    const h=ucIndex?.history?.[id];
+
+    if(!Array.isArray(h))return [];
+
+    return h.filter(r=>
+        validDate(r.date)&&validNum(r.close)
+    ).sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function renderUCIndex(){
+    if(!ucIndex)return;
+
+    const id=$('ucIndexModel').value;
+    const days=Number($('ucIndexPeriod').value);
+    const s=ucIndex.summary?.[id]||{};
+    const history=ucIndexHistory(id);
+
+    const raw=ucIndex.indexes?.[id]?.indexes
+        ?.find(r=>r.index===id)||{};
+
+    let html='<article>';
+
+    html+='<p>'+esc(s.gpu_name||id)+
+        ' · 현재 가격 지수</p>';
+
+    html+='<div class="big">'+
+        priceFmt(s.price)+'</div>';
+
+    html+='<small>USD / GPU-hour</small>';
+
+    html+='<p><small>현재 가격 변동률</small></p>';
+
+    html+=ucChangeBox([
+        ['24시간',s.change_24h_pct],
+        ['7일',s.change_7d_pct]
+    ]);
+
+    html+='<p><small>일별 종가 기준 변화율</small></p>';
+
+    html+=ucChangeBox([
+        ['전일',s.daily_close_change_1d_pct],
+        ['전주',s.daily_close_change_7d_pct],
+        ['30일',s.daily_close_change_30d_pct]
+    ]);
+
+    html+='<h2>가격 구성</h2>';
+
+    html+=metrics([
+        ['데이터센터',priceFmt(s.datacenter_price)],
+        ['마켓플레이스',priceFmt(s.marketplace_price)],
+        ['클라우드 업체',countFmt(s.clouds)]
+    ]);
+
+    html+='<h2>과거 가격 지수</h2>';
+
+    html+=trendPlot(history,'close',days,{
+        format:v=>v.toFixed(2)
+    });
+
+    html+='<p><small>일별 관측값: '+
+        history.length+'개 · '+
+        esc(history[0]?.date||'—')+' ~ '+
+        esc(history.at(-1)?.date||'—')+
+        '</small></p>';
+
+    html+='<p><small>당일 종가는 잠정값일 수 있습니다. '+
+        '비교 날짜가 없으면 변동률은 미표시합니다.</small></p>';
+
+    html+='<h2>업체별 가격</h2>';
+
+    const providers=Array.isArray(raw.constituents)
+        ?raw.constituents.filter(p=>
+            validNum(p.price_per_hour)
+        ).sort((a,b)=>
+            a.price_per_hour-b.price_per_hour
+        ):[];
+
+    html+=providers.map(p=>
+        '<article><div class="model"><span>'+
+        esc(p.provider_name||p.provider_id)+
+        '</span><b>'+
+        priceFmt(p.price_per_hour)+
+        '</b></div><small>'+
+        esc(p.type||'')+'</small></article>'
+    ).join('')||'<p>업체별 가격 미확인</p>';
+
+    if(ucIndex.errors?.[id]){
+        html+='<p class="caution">최근 수집 실패 · 이전 데이터 표시</p>';
+    }
+
+    if(ucIndex.warnings?.[id]){
+        html+='<p class="caution">'+
+            esc(ucIndex.warnings[id])+'</p>';
+    }
+
+    html+='<p><small>원본 기준 시각: '+
+        esc(kst(s.source_updated_at))+
+        '</small></p></article>';
+
+    $('ucIndexPlots').innerHTML=html;
+}
+
+async function syncUCIndex(){
+    const s=$('ucIndexSync');
+    s.textContent='연결 확인 중';
+
+    try{
+        const data=await fetchJSON(
+            './data/unitedcompute_index.json'
+        );
+
+        if(!data.summary||!data.history)
+            throw Error('Invalid index data');
+
+        ucIndex=data;
+
+        renderUCIndex();
+
+        s.textContent='수집 시각 (KST): '+
+            kst(data.updated_at)+
+            ' · 성공 '+(data.successful_models??'—')+
+            '/'+(data.total_models??6);
+
+        updateUCVersion();
+
+    }catch(e){
+        s.textContent='자동 데이터 미수신 — '+
+            (ucIndex?'이전 데이터 표시 중':
+            'Actions 및 배포 확인');
+    }
+}
+
+function ucAvailability(r){
+    if(!r)return null;
+
+    if(validNum(r.known_stock_offers)&&
+       r.known_stock_offers>0&&
+       validNum(r.available_offers)&&
+       r.available_offers<=r.known_stock_offers){
+
+        return r.available_offers/
+            r.known_stock_offers*100;
+    }
+
+    return null;
+}
+
+function ucMedian(r){
+    const v=r?.price_median??r?.median_price??r?.median;
+    return validNum(v)?v:null;
+}
+
+function ucSupplyHistory(id){
+    const map=new Map();
+
+    function add(date,snapshot){
+        if(!validDate(date)||
+           !Array.isArray(snapshot?.gpus))return;
+
+        const r=snapshot.gpus.find(g=>g.gpu===id);
+
+        if(!r)return;
+
+        map.set(date,{
+            date,
+            availability:ucAvailability(r),
+            median:ucMedian(r),
+            total_offers:r.total_offers,
+            known_offers:r.known_stock_offers,
+            available_offers:r.available_offers
+        });
+    }
+
+    const h=ucSupply?.history;
+
+    if(Array.isArray(h)){
+        h.forEach(r=>add(r.date,r));
+    }else{
+        Object.entries(h||{}).forEach(
+            ([date,r])=>add(r.date||date,r)
+        );
+    }
+
+    add(ucSupply?.latest?.date,ucSupply?.latest);
+
+    return [...map.values()].sort(
+        (a,b)=>a.date.localeCompare(b.date)
+    );
+}
+
+function ucSupplyChange(history,field,days,relative){
+    const last=history.at(-1);
+
+    if(!last||!validNum(last[field]))return null;
+
+    const target=Date.parse(last.date)-days*86400000;
+
+    const prev=history.find(r=>
+        Date.parse(r.date)===target&&validNum(r[field])
+    );
+
+    if(!prev)return null;
+
+    if(relative){
+        return prev[field]>0?
+            (last[field]/prev[field]-1)*100:null;
+    }
+
+    return last[field]-prev[field];
+}
+
+function ucPointFmt(v){
+    return numeric(v)?
+        (v>0?'+':'')+Number(v).toFixed(2)+'%p':'—';
+}
+
+function renderUCSupply(){
+    if(!ucSupply)return;
+
+    const days=Number($('ucSupplyPeriod').value);
+    const out=$('ucSupplyPlots');
+
+    let html='<p>관측일 · '+
+        esc(ucSupply.latest.date)+'</p>';
+
+    html+='<h2>GPU별 임대 가능 비율</h2>';
+
+    for(const [id,name] of ucModels){
+
+        const r=ucSupply.latest.gpus.find(
+            g=>g.gpu===id
+        );
+
+        const rate=ucAvailability(r);
+
+        html+='<div class="model"><b>'+
+            name+'</b><b>'+
+            ucPct(rate)+'</b></div>';
+
+        html+='<div class="bar"><i style="width:'+
+            (validNum(rate)?Math.min(100,rate):0)+
+            '%;background:#8ec5ff"></i></div>';
+    }
+
+    for(const [id,name] of ucModels){
+
+        const r=ucSupply.latest.gpus.find(
+            g=>g.gpu===id
+        )||{};
+
+        const rate=ucAvailability(r);
+        const history=ucSupplyHistory(id);
+
+        html+='<details><summary>'+name+
+            ' · '+ucPct(rate)+'</summary>';
+
+        html+='<p>임대 가능 비율</p>';
+
+        html+='<div class="big">'+
+            ucPct(rate)+'</div>';
+
+        html+=metrics([
+            ['전체 매물',countFmt(r.total_offers)],
+            ['재고 확인',countFmt(r.known_stock_offers)],
+            ['임대 가능',countFmt(r.available_offers)],
+            ['임대 불가',countFmt(r.unavailable_offers)],
+            ['미확인·오래된 매물',
+                countFmt(r.unknown_or_stale_offers)],
+            ['최신 매물',countFmt(r.fresh_offers)]
+        ]);
+
+        html+='<p><small>임대 가능 비율 변화 (%p)</small></p>';
+
+        html+=metrics([1,7,30].map((d,i)=>[
+            ['전일','전주','30일'][i],
+            ucPointFmt(
+                ucSupplyChange(history,'availability',d,false)
+            )
+        ]));
+
+        html+='<p><small>임대 가능 비율 추이 (%)</small></p>';
+
+        html+=trendPlot(history,'availability',days,{
+            color:'#8ec5ff'
+        });
+
+        html+='<h2>임대가격 표본</h2>';
+
+        html+=metrics([
+            ['최저가',priceFmt(r.price_min)],
+            ['중앙값',priceFmt(ucMedian(r))],
+            ['최고가',priceFmt(r.price_max)]
+        ]);
+
+        html+='<p><small>중앙값 변화율</small></p>';
+
+        html+=ucChangeBox([1,7,30].map((d,i)=>[
+            ['전일','전주','30일'][i],
+            ucSupplyChange(history,'median',d,true)
+        ]));
+
+        html+=trendPlot(history,'median',days,{
+            format:v=>v.toFixed(2)
+        });
+
+        html+='<p><small>전체 매물 수 추이</small></p>';
+
+        html+=trendPlot(history,'total_offers',days,{
+            color:'#8ec5ff',
+            integer:true,
+            format:v=>v.toFixed(0)
+        });
+
+        html+='<p><small>누적 관측일: '+
+            history.length+'일</small></p>';
+
+        if(r.sample_limited){
+            html+='<p class="caution">표본 제한 가능</p>';
+        }
+
+        html+='<p><small>원본 기준 시각: '+
+            esc(kst(r.source_updated_at))+
+            '</small></p></details>';
+    }
+
+    out.innerHTML=html;
+}
+
+async function syncUCSupply(){
+    const s=$('ucSupplySync');
+    s.textContent='연결 확인 중';
+
+    try{
+        const data=await fetchJSON(
+            './data/unitedcompute.json'
+        );
+
+        if(!Array.isArray(data.latest?.gpus)||
+           !validDate(data.latest.date)){
+            throw Error('Invalid supply data');
+        }
+
+        ucSupply=data;
+
+        renderUCSupply();
+
+        s.textContent='수집 시각 (KST): '+
+            kst(data.updated_at)+
+            ' · 관측일 기준 UTC';
+
+        updateUCVersion();
+
+    }catch(e){
+        s.textContent='자동 데이터 미수신 — '+
+            (ucSupply?'이전 데이터 표시 중':
+            'Actions 및 배포 확인');
+    }
+}
+
+/* INTEGRATED INDICATORS */
+
+function updateUCIndicators(){
+
+    if(ucIndex){
+        remote['GPU 시간당 임대가격']=
+            ucIndexHistory('h100').map(r=>({
+                date:r.date,
+                value:String(r.close),
+                source:'United Compute H100 SXM index (USD/GPU-hour)',
+                status:'미확인'
+            }));
+    }
+
+    if(revenueData){
+
+        const map=new Map();
+
+        function add(date,r){
+            const v=r?.estimated_revenue_usd?.['80_20'];
+
+            if(validDate(date)&&validNum(v)){
+                map.set(date,{
+                    date,
+                    value:String(v),
+                    source:'OpenRouter estimated list-price usage (USD/day, 80:20)',
+                    status:'미확인'
+                });
+            }
+        }
+
+        Object.entries(revenueData.history||{})
+            .forEach(([date,r])=>add(date,r));
+
+        add(revenueData.latest?.date,revenueData.latest);
+
+        remote['추정 토큰 매출']=[...map.values()];
+    }
+
+    render();
+}
+
+function updateUCVersion(){
+    document.querySelector('h1 small').textContent=
+        'v0.9 Beta';
+
+    const intro=document.querySelector('h1 + p');
+
+    if(intro){
+        intro.textContent=
+            '5대 영역 · FRED / OpenRouter / United Compute / Vast.ai 자동 수집 + 수동 기록';
+    }
+
+    updateUCIndicators();
+}
+
+const originalSyncRevenue=syncRevenue;
+
+syncRevenue=async function(){
+    await originalSyncRevenue();
+    updateUCVersion();
+};
+
+Promise.allSettled([
+    syncUCIndex(),
+    syncUCSupply(),
+    syncRevenue()
+]).then(updateUCVersion);
+
+updateUCVersion();
+
+</script>
 </body>
 </html>
 

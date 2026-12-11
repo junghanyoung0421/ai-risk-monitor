@@ -1,0 +1,129 @@
+name: Vast GPU daily update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 23 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect GPU prices
+        env:
+          VAST_API_KEY: ${{ secrets.VAST_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import statistics
+          import datetime
+          import pathlib
+          import math
+          import time
+
+          key = os.environ["VAST_API_KEY"]
+          if not key:
+              raise RuntimeError("Missing VAST_API_KEY")
+
+          now = datetime.datetime.now(
+              datetime.timezone.utc
+          )
+          date = now.date().isoformat()
+
+          models = {
+              "A100": ["A100_SXM4", "A100_PCIE"],
+              "H100": ["H100_SXM", "H100_PCIE"],
+              "H200": ["H200"],
+              "B200": ["B200"]
+          }
+
+          result = {}
+
+          for model, names in models.items():
+              query = {
+                  "gpu_name": {"in": names},
+                  "verified": {"eq": True},
+                  "rentable": {"eq": True},
+                  "rented": {"eq": False},
+                  "type": "ondemand",
+                  "limit": 1000,
+                  "allocated_storage": 8
+              }
+
+              req = urllib.request.Request(
+                  "https://console.vast.ai/api/v0/bundles/",
+                  data=json.dumps(query).encode(),
+                  headers={
+                      "Authorization": "Bearer " + key,
+                      "Content-Type": "application/json"
+                  },
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(
+                  req, timeout=60
+              ) as response:
+                  offers = json.load(response)["offers"]
+
+              prices = []
+              for offer in offers:
+                  try:
+                      price = float(offer["dph_total"])
+                      count = int(offer["num_gpus"])
+                      if count > 0 and price > 0 and math.isfinite(price):
+                          prices.append(price / count)
+                  except (KeyError, ValueError, TypeError):
+                      continue
+
+              result[model] = {
+                  "min": round(min(prices), 4) if prices else None,
+                  "median": round(statistics.median(prices), 4) if prices else None,
+                  "offers": len(offers),
+                  "priced_offers": len(prices),
+                  "limit": 1000
+              }
+
+              print(model, result[model])
+              time.sleep(2)
+
+          path = pathlib.Path("data/vast.json")
+          path.parent.mkdir(parents=True, exist_ok=True)
+
+          history = {}
+          if path.exists():
+              history = json.loads(
+                  path.read_text()
+              ).get("history", {})
+
+          history[date] = result
+
+          output = {
+              "updated_at": now.isoformat(),
+              "source": "Vast.ai",
+              "unit": "USD/GPU/hour",
+              "latest": result,
+              "history": history
+          }
+
+          path.write_text(
+              json.dumps(output, indent=2)
+          )
+          PY
+
+      - name: Save GPU data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/vast.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Vast GPU prices"
+            git pull --rebase origin main
+            git push
+          fi

@@ -1,0 +1,1988 @@
+{
+  "updated_at": "2026-12-11T05:58:53.247165+00:00",
+  "source": "United Compute",
+  "source_url": "https://unitedcompute.ai",
+  "license": "CC BY 4.0",
+  "unit": "USD per GPU-hour",
+  "indexes": {
+    "h100": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "h100",
+          "ticker": "UC-H100",
+          "gpu_id": "h100-sxm-80gb",
+          "gpu_name": "H100 SXM",
+          "value": 3.745,
+          "datacenter": 4.1473,
+          "marketplace": 2.55,
+          "clouds": 14,
+          "change_24h": 0.07000000000000006,
+          "change_7d": 0.08236994219653182,
+          "constituents": [
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 2.1622
+            },
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "type": "marketplace",
+              "price_per_hour": 2.55
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 2.7599
+            },
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 3
+            },
+            {
+              "provider_id": "gcore",
+              "provider_name": "Gcore",
+              "type": "datacenter",
+              "price_per_hour": 3.0611
+            },
+            {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 3.49
+            },
+            {
+              "provider_id": "targon",
+              "provider_name": "Targon",
+              "type": "datacenter",
+              "price_per_hour": 3.5
+            },
+            {
+              "provider_id": "hyperbolic",
+              "provider_name": "Hyperbolic",
+              "type": "datacenter",
+              "price_per_hour": 3.99
+            },
+            {
+              "provider_id": "daytona",
+              "provider_name": "Daytona",
+              "type": "datacenter",
+              "price_per_hour": 4.29
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 4.39
+            },
+            {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "type": "datacenter",
+              "price_per_hour": 4.5
+            },
+            {
+              "provider_id": "nebulablock",
+              "provider_name": "Nebula Block",
+              "type": "datacenter",
+              "price_per_hour": 5.141
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "type": "datacenter",
+              "price_per_hour": 5.619
+            },
+            {
+              "provider_id": "lyceum",
+              "provider_name": "Lyceum",
+              "type": "datacenter",
+              "price_per_hour": 6.19
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "aws",
+              "provider_name": "Amazon Web Services (AWS)",
+              "reason": "Availability not published"
+            },
+            {
+              "provider_id": "aquanode",
+              "provider_name": "Aquanode",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "digitalocean",
+              "provider_name": "DigitalOcean",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuwerk",
+              "provider_name": "GPUwerk",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "huggingface",
+              "provider_name": "Hugging Face",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lambda",
+              "provider_name": "Lambda",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "massedcompute",
+              "provider_name": "Massed Compute",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "novita",
+              "provider_name": "Novita AI",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "openrelay",
+              "provider_name": "OpenRelay",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "voltagepark",
+              "provider_name": "Voltage Park",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "reason": "No fresh data"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": 3.745,
+              "high": 3.99,
+              "low": 3.495,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-10",
+              "close": 3.99,
+              "high": 4.34,
+              "low": 3.495,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-09",
+              "close": 4.29,
+              "high": 4.34,
+              "low": 3.49,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-08",
+              "close": 3.5,
+              "high": 3.895,
+              "low": 3.49,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-07",
+              "close": 3.5,
+              "high": 4.34,
+              "low": 3.29,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-06",
+              "close": 3.49,
+              "high": 4.29,
+              "low": 3.46,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-05",
+              "close": 3.49,
+              "high": 3.49,
+              "low": 3.26,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-04",
+              "close": 3.26,
+              "high": 4.29,
+              "low": 3.09,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-03",
+              "close": 3.49,
+              "high": 3.89,
+              "low": 3.09,
+              "clouds": 11
+            },
+            {
+              "date": "2026-12-02",
+              "close": 3.46,
+              "high": 3.49,
+              "low": 3.0829,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-01",
+              "close": 3.29,
+              "high": 3.49,
+              "low": 3.0811,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-30",
+              "close": 3.29,
+              "high": 3.49,
+              "low": 3.09,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-29",
+              "close": 3.09,
+              "high": 3.724,
+              "low": 3.09,
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-28",
+              "close": 3.29,
+              "high": 3.49,
+              "low": 3.09,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-27",
+              "close": 3.49,
+              "high": 3.49,
+              "low": 3.09,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-26",
+              "close": 3.0949,
+              "high": 4.29,
+              "low": 3.0925,
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-25",
+              "close": 3.49,
+              "high": 4.34,
+              "low": 3.0908,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-24",
+              "close": 3.49,
+              "high": 4.6203,
+              "low": 3.09,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-23",
+              "close": 3.49,
+              "high": 4.29,
+              "low": 3.0992,
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-22",
+              "close": 3.49,
+              "high": 3.89,
+              "low": 3.0992,
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-21",
+              "close": 3.49,
+              "high": 3.89,
+              "low": 3.2946,
+              "clouds": 15
+            },
+            {
+              "date": "2026-11-20",
+              "close": 3.49,
+              "high": 3.94,
+              "low": 3.2946,
+              "clouds": 11
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/h100"
+        }
+      ]
+    },
+    "h200": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "h200",
+          "ticker": "UC-H200",
+          "gpu_id": "h200-sxm-141gb",
+          "gpu_name": "H200 SXM",
+          "value": 4.92,
+          "datacenter": 4.99,
+          "marketplace": 4.6075,
+          "clouds": 13,
+          "change_24h": -0.007063572149344166,
+          "change_7d": 0.004614693510842427,
+          "constituents": [
+            {
+              "provider_id": "hostinger",
+              "provider_name": "Hostinger",
+              "type": "datacenter",
+              "price_per_hour": 3.3
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 3.5205
+            },
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 3.75
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "type": "datacenter",
+              "price_per_hour": 4.58
+            },
+            {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 4.59
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 4.6075
+            },
+            {
+              "provider_id": "hyperbolic",
+              "provider_name": "Hyperbolic",
+              "type": "datacenter",
+              "price_per_hour": 4.92
+            },
+            {
+              "provider_id": "daytona",
+              "provider_name": "Daytona",
+              "type": "datacenter",
+              "price_per_hour": 4.99
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 5.29
+            },
+            {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "type": "datacenter",
+              "price_per_hour": 5.4
+            },
+            {
+              "provider_id": "nebulablock",
+              "provider_name": "Nebula Block",
+              "type": "datacenter",
+              "price_per_hour": 6.131
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "type": "datacenter",
+              "price_per_hour": 7.551
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "type": "marketplace",
+              "price_per_hour": 8.3
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "aquanode",
+              "provider_name": "Aquanode",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "cloudrift",
+              "provider_name": "CloudRift",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "digitalocean",
+              "provider_name": "DigitalOcean",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "excesssupply",
+              "provider_name": "Excess Supply",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuwerk",
+              "provider_name": "GPUwerk",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "huggingface",
+              "provider_name": "Hugging Face",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lyceum",
+              "provider_name": "Lyceum",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "paraloncloud",
+              "provider_name": "ParalonCloud",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "targon",
+              "provider_name": "Targon",
+              "reason": "No fresh data"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": 4.92,
+              "high": 4.99,
+              "low": 4.79,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-10",
+              "close": 4.99,
+              "high": 5.025,
+              "low": 4.5988,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-09",
+              "close": 4.7387,
+              "high": 4.99,
+              "low": 4.2327,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-08",
+              "close": 4.8974,
+              "high": 5.14,
+              "low": 4.59,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-07",
+              "close": 4.755,
+              "high": 4.99,
+              "low": 3.8231,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-06",
+              "close": 4.59,
+              "high": 4.99,
+              "low": 4.54,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-05",
+              "close": 4.99,
+              "high": 4.99,
+              "low": 4.49,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-04",
+              "close": 4.59,
+              "high": 5.06,
+              "low": 4.54,
+              "clouds": 11
+            },
+            {
+              "date": "2026-12-03",
+              "close": 4.79,
+              "high": 5.06,
+              "low": 4.49,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-02",
+              "close": 4.54,
+              "high": 5.06,
+              "low": 4.54,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-01",
+              "close": 4.54,
+              "high": 4.99,
+              "low": 4.195,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-30",
+              "close": 4.92,
+              "high": 4.955,
+              "low": 4.28,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-29",
+              "close": 4.435,
+              "high": 5.029,
+              "low": 4.435,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-28",
+              "close": 4.99,
+              "high": 5.179,
+              "low": 4.385,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-27",
+              "close": 4.59,
+              "high": 5.29,
+              "low": 4.28,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-26",
+              "close": 5.068,
+              "high": 5.159,
+              "low": 4.59,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-25",
+              "close": 4.99,
+              "high": 5.2643,
+              "low": 4.435,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-24",
+              "close": 5.12,
+              "high": 5.2572,
+              "low": 4.24,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-23",
+              "close": 4.755,
+              "high": 5.14,
+              "low": 4.28,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-22",
+              "close": 4.28,
+              "high": 4.99,
+              "low": 4.14,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-21",
+              "close": 4.49,
+              "high": 5.14,
+              "low": 4.49,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-20",
+              "close": 5.14,
+              "high": 5.14,
+              "low": 4.54,
+              "clouds": 12
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/h200"
+        }
+      ]
+    },
+    "b200": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "b200",
+          "ticker": "UC-B200",
+          "gpu_id": "b200-sxm-180gb",
+          "gpu_name": "B200",
+          "value": 7.5021,
+          "datacenter": 9.3127,
+          "marketplace": null,
+          "clouds": 9,
+          "change_24h": -0.16550611790878755,
+          "change_7d": -0.09022446974933607,
+          "constituents": [
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 6.5
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 6.6649
+            },
+            {
+              "provider_id": "hostinger",
+              "provider_name": "Hostinger",
+              "type": "datacenter",
+              "price_per_hour": 7.08
+            },
+            {
+              "provider_id": "daytona",
+              "provider_name": "Daytona",
+              "type": "datacenter",
+              "price_per_hour": 7.49
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 7.5021
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 8.99
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "type": "datacenter",
+              "price_per_hour": 10.54
+            },
+            {
+              "provider_id": "lyceum",
+              "provider_name": "Lyceum",
+              "type": "datacenter",
+              "price_per_hour": 10.89
+            },
+            {
+              "provider_id": "cloudgpu",
+              "provider_name": "CloudGPU",
+              "type": "datacenter",
+              "price_per_hour": 13.65
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "aquanode",
+              "provider_name": "Aquanode",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "deepinfra",
+              "provider_name": "Deep Infra",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuwerk",
+              "provider_name": "GPUwerk",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lambda",
+              "provider_name": "Lambda",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "openrelay",
+              "provider_name": "OpenRelay",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "paraloncloud",
+              "provider_name": "ParalonCloud",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "reason": "No fresh data"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": 7.5021,
+              "high": 9.6354,
+              "low": 7.5021,
+              "clouds": 9
+            },
+            {
+              "date": "2026-12-10",
+              "close": 8.99,
+              "high": 10.0877,
+              "low": 7.5021,
+              "clouds": 9
+            },
+            {
+              "date": "2026-12-09",
+              "close": 9.6354,
+              "high": 10.44,
+              "low": 7.5021,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-08",
+              "close": 8.86,
+              "high": 10.44,
+              "low": 7.5021,
+              "clouds": 10
+            },
+            {
+              "date": "2026-12-07",
+              "close": 8.01,
+              "high": 9.6903,
+              "low": 8.01,
+              "clouds": 11
+            },
+            {
+              "date": "2026-12-06",
+              "close": 9.3402,
+              "high": 9.3402,
+              "low": 8.24,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-05",
+              "close": 8.2461,
+              "high": 9.6903,
+              "low": 8.2461,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-04",
+              "close": 8.99,
+              "high": 9.69,
+              "low": 7.5021,
+              "clouds": 11
+            },
+            {
+              "date": "2026-12-03",
+              "close": 8.035,
+              "high": 9.3402,
+              "low": 8.035,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-02",
+              "close": 8.6336,
+              "high": 9.6903,
+              "low": 7.49,
+              "clouds": 10
+            },
+            {
+              "date": "2026-12-01",
+              "close": 8.2461,
+              "high": 9.6903,
+              "low": 7.49,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-30",
+              "close": 8.11,
+              "high": 9.2965,
+              "low": 7.49,
+              "clouds": 8
+            },
+            {
+              "date": "2026-11-29",
+              "close": 7.5021,
+              "high": 9.075,
+              "low": 7.4961,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-28",
+              "close": 8.2461,
+              "high": 9.603,
+              "low": 7.4961,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-27",
+              "close": 9.0653,
+              "high": 9.603,
+              "low": 7.435,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-26",
+              "close": 7.49,
+              "high": 8.99,
+              "low": 7.435,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-25",
+              "close": 8.24,
+              "high": 8.24,
+              "low": 7.0735,
+              "clouds": 8
+            },
+            {
+              "date": "2026-11-24",
+              "close": 7.4961,
+              "high": 9.16,
+              "low": 6.9221,
+              "clouds": 8
+            },
+            {
+              "date": "2026-11-23",
+              "close": 7.5021,
+              "high": 8.749,
+              "low": 7.38,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-22",
+              "close": 8.8179,
+              "high": 8.8179,
+              "low": 7.38,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-21",
+              "close": 7.5432,
+              "high": 8.79,
+              "low": 7.38,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-20",
+              "close": 7.5021,
+              "high": 7.99,
+              "low": 7.5021,
+              "clouds": 7
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/b200"
+        }
+      ]
+    },
+    "b300": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "b300",
+          "ticker": "UC-B300",
+          "gpu_id": "b300-sxm-288gb",
+          "gpu_name": "B300",
+          "value": null,
+          "datacenter": 9.14,
+          "marketplace": null,
+          "clouds": 4,
+          "change_24h": null,
+          "change_7d": null,
+          "constituents": [
+            {
+              "provider_id": "everxcloud",
+              "provider_name": "EverXCloud",
+              "type": "datacenter",
+              "price_per_hour": 7.7
+            },
+            {
+              "provider_id": "daytona",
+              "provider_name": "Daytona",
+              "type": "datacenter",
+              "price_per_hour": 8.99
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 9.29
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 13.093
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "aquanode",
+              "provider_name": "Aquanode",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "cloudgpu",
+              "provider_name": "CloudGPU",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gpuwerk",
+              "provider_name": "GPUwerk",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lyceum",
+              "provider_name": "Lyceum",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "openrelay",
+              "provider_name": "OpenRelay",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "reason": "No fresh data"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": null,
+              "high": 9.14,
+              "low": 9.14,
+              "clouds": 4
+            },
+            {
+              "date": "2026-12-10",
+              "close": 9.14,
+              "high": 10.6466,
+              "low": 9.14,
+              "clouds": 6
+            },
+            {
+              "date": "2026-12-09",
+              "close": 9.29,
+              "high": 11.5532,
+              "low": 9.14,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-08",
+              "close": 10.2032,
+              "high": 10.9729,
+              "low": 8.99,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-07",
+              "close": 8.99,
+              "high": 9.595,
+              "low": 8.855,
+              "clouds": 5
+            },
+            {
+              "date": "2026-12-06",
+              "close": 9.595,
+              "high": 9.595,
+              "low": 9.14,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-05",
+              "close": 9.14,
+              "high": 9.595,
+              "low": 8.99,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-04",
+              "close": 9.595,
+              "high": 9.9,
+              "low": 9.14,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-03",
+              "close": 9.14,
+              "high": 10.49,
+              "low": 9.14,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-02",
+              "close": 10.3271,
+              "high": 10.49,
+              "low": 9.9032,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-01",
+              "close": 9.9514,
+              "high": 10.49,
+              "low": 8.99,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-30",
+              "close": 9.9396,
+              "high": 10.195,
+              "low": 9.9,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-29",
+              "close": 10.195,
+              "high": 10.2148,
+              "low": 9.2198,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-28",
+              "close": 9.9396,
+              "high": 9.9396,
+              "low": 8.99,
+              "clouds": 7
+            },
+            {
+              "date": "2026-11-27",
+              "close": 9.9198,
+              "high": 10.195,
+              "low": 9.4648,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-26",
+              "close": 9.9198,
+              "high": 10.49,
+              "low": 9.9198,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-25",
+              "close": 9.9396,
+              "high": 10.5257,
+              "low": 9.9,
+              "clouds": 5
+            },
+            {
+              "date": "2026-11-24",
+              "close": 10.1951,
+              "high": 14.69,
+              "low": 9.9198,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-23",
+              "close": null,
+              "high": 9.9396,
+              "low": 9.9,
+              "clouds": 2
+            },
+            {
+              "date": "2026-11-22",
+              "close": 9.9198,
+              "high": 11.0904,
+              "low": 9.7203,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-21",
+              "close": 9.7203,
+              "high": 12.8233,
+              "low": 8.99,
+              "clouds": 6
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/b300"
+        }
+      ]
+    },
+    "a100": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "a100",
+          "ticker": "UC-A100",
+          "gpu_id": "a100-sxm-80gb",
+          "gpu_name": "A100 SXM 80GB",
+          "value": 1.55,
+          "datacenter": 1.5616,
+          "marketplace": 1.0672,
+          "clouds": 15,
+          "change_24h": 0,
+          "change_7d": 0,
+          "constituents": [
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 0.999
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 1.0644
+            },
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "type": "marketplace",
+              "price_per_hour": 1.07
+            },
+            {
+              "provider_id": "openrelay",
+              "provider_name": "OpenRelay",
+              "type": "datacenter",
+              "price_per_hour": 1.1
+            },
+            {
+              "provider_id": "massedcompute",
+              "provider_name": "Massed Compute",
+              "type": "datacenter",
+              "price_per_hour": 1.42
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "type": "datacenter",
+              "price_per_hour": 1.43
+            },
+            {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 1.49
+            },
+            {
+              "provider_id": "quantacloud",
+              "provider_name": "QuantaCloud",
+              "type": "datacenter",
+              "price_per_hour": 1.55
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 1.5731
+            },
+            {
+              "provider_id": "hostinger",
+              "provider_name": "Hostinger",
+              "type": "datacenter",
+              "price_per_hour": 1.61
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "type": "marketplace",
+              "price_per_hour": 2
+            },
+            {
+              "provider_id": "denvr",
+              "provider_name": "Denvr Cloud",
+              "type": "datacenter",
+              "price_per_hour": 2.05
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 2.19
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "type": "datacenter",
+              "price_per_hour": 2.558
+            },
+            {
+              "provider_id": "paperspace",
+              "provider_name": "Paperspace",
+              "type": "datacenter",
+              "price_per_hour": 3.28
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "aquanode",
+              "provider_name": "Aquanode",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "gcp",
+              "provider_name": "Google Cloud",
+              "reason": "Availability not published"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "huggingface",
+              "provider_name": "Hugging Face",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "lyceum",
+              "provider_name": "Lyceum",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": 1.55,
+              "high": 1.55,
+              "low": 1.49,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-10",
+              "close": 1.5616,
+              "high": 1.5916,
+              "low": 1.49,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-09",
+              "close": 1.52,
+              "high": 1.5731,
+              "low": 1.49,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-08",
+              "close": 1.55,
+              "high": 1.5616,
+              "low": 1.46,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-07",
+              "close": 1.55,
+              "high": 1.5616,
+              "low": 1.42,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-06",
+              "close": 1.55,
+              "high": 1.55,
+              "low": 1.49,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-05",
+              "close": 1.55,
+              "high": 1.55,
+              "low": 1.42,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-04",
+              "close": 1.55,
+              "high": 1.5731,
+              "low": 1.49,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-03",
+              "close": 1.55,
+              "high": 1.5616,
+              "low": 1.42,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-02",
+              "close": 1.52,
+              "high": 1.5731,
+              "low": 1.52,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-01",
+              "close": 1.52,
+              "high": 1.5616,
+              "low": 1.49,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-30",
+              "close": 1.5,
+              "high": 1.55,
+              "low": 1.49,
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-29",
+              "close": 1.5616,
+              "high": 1.5616,
+              "low": 1.46,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-28",
+              "close": 1.49,
+              "high": 1.55,
+              "low": 1.42,
+              "clouds": 17
+            },
+            {
+              "date": "2026-11-27",
+              "close": 1.55,
+              "high": 1.55,
+              "low": 1.46,
+              "clouds": 15
+            },
+            {
+              "date": "2026-11-26",
+              "close": 1.46,
+              "high": 1.55,
+              "low": 1.455,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-25",
+              "close": 1.5,
+              "high": 1.5616,
+              "low": 1.44,
+              "clouds": 15
+            },
+            {
+              "date": "2026-11-24",
+              "close": 1.525,
+              "high": 1.55,
+              "low": 1.5,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-23",
+              "close": 1.5,
+              "high": 1.518,
+              "low": 1.5,
+              "clouds": 14
+            },
+            {
+              "date": "2026-11-22",
+              "close": 1.509,
+              "high": 1.534,
+              "low": 1.495,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-21",
+              "close": 1.5,
+              "high": 1.575,
+              "low": 1.49,
+              "clouds": 11
+            },
+            {
+              "date": "2026-11-20",
+              "close": 1.518,
+              "high": 1.575,
+              "low": 1.509,
+              "clouds": 11
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/a100"
+        }
+      ]
+    },
+    "rtx-5090": {
+      "name": "United Compute GPU Price Index",
+      "unit": "USD per GPU-hour",
+      "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
+      "method_version": "1.0 (Nov 24, 2026)",
+      "license": "CC BY 4.0, link to unitedcompute.ai",
+      "updated_at": "2026-12-11T05:49:00.175Z",
+      "stale": false,
+      "history_since": "2026-11-19T21:41:26.375Z",
+      "indexes": [
+        {
+          "index": "rtx-5090",
+          "ticker": "UC-5090",
+          "gpu_id": "rtx-5090-32gb",
+          "gpu_name": "RTX 5090",
+          "value": 0.672,
+          "datacenter": 0.687,
+          "marketplace": 0.56,
+          "clouds": 20,
+          "change_24h": -0.02608695652173898,
+          "change_7d": 0.0029850746268655914,
+          "constituents": [
+            {
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
+              "type": "marketplace",
+              "price_per_hour": 0.2979
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 0.463
+            },
+            {
+              "provider_id": "nosana",
+              "provider_name": "Nosana",
+              "type": "datacenter",
+              "price_per_hour": 0.5
+            },
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 0.5
+            },
+            {
+              "provider_id": "paraloncloud",
+              "provider_name": "ParalonCloud",
+              "type": "marketplace",
+              "price_per_hour": 0.56
+            },
+            {
+              "provider_id": "openrelay",
+              "provider_name": "OpenRelay",
+              "type": "datacenter",
+              "price_per_hour": 0.57
+            },
+            {
+              "provider_id": "theta",
+              "provider_name": "Theta EdgeCloud",
+              "type": "marketplace",
+              "price_per_hour": 0.572
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 0.6059
+            },
+            {
+              "provider_id": "cloudrift",
+              "provider_name": "CloudRift",
+              "type": "datacenter",
+              "price_per_hour": 0.65
+            },
+            {
+              "provider_id": "hostinger",
+              "provider_name": "Hostinger",
+              "type": "datacenter",
+              "price_per_hour": 0.66
+            },
+            {
+              "provider_id": "gpuhub",
+              "provider_name": "GPUhub",
+              "type": "datacenter",
+              "price_per_hour": 0.684
+            },
+            {
+              "provider_id": "gpuwerk",
+              "provider_name": "GPUwerk",
+              "type": "datacenter",
+              "price_per_hour": 0.69
+            },
+            {
+              "provider_id": "cloudgpu",
+              "provider_name": "CloudGPU",
+              "type": "datacenter",
+              "price_per_hour": 0.69
+            },
+            {
+              "provider_id": "meshive",
+              "provider_name": "Meshive",
+              "type": "marketplace",
+              "price_per_hour": 0.7755
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "type": "datacenter",
+              "price_per_hour": 0.86
+            },
+            {
+              "provider_id": "everxcloud",
+              "provider_name": "EverXCloud",
+              "type": "datacenter",
+              "price_per_hour": 0.9
+            },
+            {
+              "provider_id": "nebulablock",
+              "provider_name": "Nebula Block",
+              "type": "datacenter",
+              "price_per_hour": 1.02
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "type": "marketplace",
+              "price_per_hour": 1.2
+            },
+            {
+              "provider_id": "daytona",
+              "provider_name": "Daytona",
+              "type": "datacenter",
+              "price_per_hour": 1.29
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 1.39
+            }
+          ],
+          "excluded": [
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "empiriolabs",
+              "provider_name": "EmpirioLabs",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "excesssupply",
+              "provider_name": "Excess Supply",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "gpuai",
+              "provider_name": "GPU.ai",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "ionet",
+              "provider_name": "io.net",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "matpool",
+              "provider_name": "Matpool",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "nova_cloud",
+              "provider_name": "Nova Cloud",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "novita",
+              "provider_name": "Novita AI",
+              "reason": "No fresh data"
+            },
+            {
+              "provider_id": "quickpod",
+              "provider_name": "QuickPod",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "sesterce",
+              "provider_name": "Sesterce",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "spheron",
+              "provider_name": "Spheron",
+              "reason": "Reseller"
+            },
+            {
+              "provider_id": "swissgpu",
+              "provider_name": "SwissGPU",
+              "reason": "Sold out"
+            },
+            {
+              "provider_id": "trooper",
+              "provider_name": "Trooper.AI",
+              "reason": "Sold out"
+            }
+          ],
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "close": 0.672,
+              "high": 0.684,
+              "low": 0.655,
+              "clouds": 20
+            },
+            {
+              "date": "2026-12-10",
+              "close": 0.66,
+              "high": 0.69,
+              "low": 0.66,
+              "clouds": 21
+            },
+            {
+              "date": "2026-12-09",
+              "close": 0.66,
+              "high": 0.69,
+              "low": 0.65,
+              "clouds": 21
+            },
+            {
+              "date": "2026-12-08",
+              "close": 0.6786,
+              "high": 0.687,
+              "low": 0.6416,
+              "clouds": 22
+            },
+            {
+              "date": "2026-12-07",
+              "close": 0.65,
+              "high": 0.689,
+              "low": 0.64,
+              "clouds": 19
+            },
+            {
+              "date": "2026-12-06",
+              "close": 0.65,
+              "high": 0.667,
+              "low": 0.645,
+              "clouds": 24
+            },
+            {
+              "date": "2026-12-05",
+              "close": 0.65,
+              "high": 0.663,
+              "low": 0.6255,
+              "clouds": 23
+            },
+            {
+              "date": "2026-12-04",
+              "close": 0.65,
+              "high": 0.705,
+              "low": 0.64,
+              "clouds": 22
+            },
+            {
+              "date": "2026-12-03",
+              "close": 0.67,
+              "high": 0.69,
+              "low": 0.64,
+              "clouds": 22
+            },
+            {
+              "date": "2026-12-02",
+              "close": 0.645,
+              "high": 0.69,
+              "low": 0.594,
+              "clouds": 22
+            },
+            {
+              "date": "2026-12-01",
+              "close": 0.665,
+              "high": 0.72,
+              "low": 0.64,
+              "clouds": 22
+            },
+            {
+              "date": "2026-11-30",
+              "close": 0.69,
+              "high": 0.69,
+              "low": 0.5951,
+              "clouds": 21
+            },
+            {
+              "date": "2026-11-29",
+              "close": 0.689,
+              "high": 0.6895,
+              "low": 0.64,
+              "clouds": 23
+            },
+            {
+              "date": "2026-11-28",
+              "close": 0.6594,
+              "high": 0.69,
+              "low": 0.64,
+              "clouds": 20
+            },
+            {
+              "date": "2026-11-27",
+              "close": 0.69,
+              "high": 0.69,
+              "low": 0.6198,
+              "clouds": 20
+            },
+            {
+              "date": "2026-11-26",
+              "close": 0.64,
+              "high": 0.6844,
+              "low": 0.59,
+              "clouds": 21
+            },
+            {
+              "date": "2026-11-25",
+              "close": 0.585,
+              "high": 0.69,
+              "low": 0.585,
+              "clouds": 20
+            },
+            {
+              "date": "2026-11-24",
+              "close": 0.6498,
+              "high": 0.69,
+              "low": 0.5969,
+              "clouds": 20
+            },
+            {
+              "date": "2026-11-23",
+              "close": 0.6788,
+              "high": 0.695,
+              "low": 0.623,
+              "clouds": 19
+            },
+            {
+              "date": "2026-11-22",
+              "close": 0.6458,
+              "high": 0.6844,
+              "low": 0.623,
+              "clouds": 22
+            },
+            {
+              "date": "2026-11-21",
+              "close": 0.6408,
+              "high": 0.65,
+              "low": 0.6179,
+              "clouds": 22
+            },
+            {
+              "date": "2026-11-20",
+              "close": 0.6416,
+              "high": 0.6447,
+              "low": 0.58,
+              "clouds": 19
+            }
+          ],
+          "url": "https://unitedcompute.ai/gpu-price-index/rtx-5090"
+        }
+      ]
+    }
+  },
+  "errors": {}
+}

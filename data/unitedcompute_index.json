@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T23:43:49.319945+00:00",
+  "updated_at": "2026-12-15T23:44:34.470717+00:00",
   "source": "United Compute",
   "source_url": "https://unitedcompute.ai",
   "license": "CC BY 4.0",
@@ -11,7 +11,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -20,36 +20,42 @@
           "ticker": "UC-H100",
           "gpu_id": "h100-sxm-80gb",
           "gpu_name": "H100 SXM",
-          "value": 4.29,
-          "datacenter": 4.34,
-          "marketplace": null,
-          "clouds": 15,
-          "change_24h": 0.07518796992481191,
-          "change_7d": 0.22571428571428576,
+          "value": 3.745,
+          "datacenter": 4.14,
+          "marketplace": 2.55,
+          "clouds": 14,
+          "change_24h": -0.127039627039627,
+          "change_7d": 0.07000000000000006,
           "constituents": [
-            {
-              "provider_id": "fluence",
-              "provider_name": "Fluence",
-              "type": "datacenter",
-              "price_per_hour": 2.0909
-            },
             {
               "provider_id": "vast",
               "provider_name": "Vast.ai",
               "type": "marketplace",
-              "price_per_hour": 2.4022
+              "price_per_hour": 1.7889
+            },
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "type": "marketplace",
+              "price_per_hour": 2.55
             },
             {
               "provider_id": "lium",
               "provider_name": "Lium",
               "type": "marketplace",
-              "price_per_hour": 2.8
+              "price_per_hour": 2.75
             },
             {
               "provider_id": "gcore",
               "provider_name": "Gcore",
               "type": "datacenter",
-              "price_per_hour": 3.0326
+              "price_per_hour": 3.0267
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 3.0809
             },
             {
               "provider_id": "jarvislabs",
@@ -82,12 +88,6 @@
               "price_per_hour": 4.39
             },
             {
-              "provider_id": "nebius",
-              "provider_name": "Nebius",
-              "type": "datacenter",
-              "price_per_hour": 4.5
-            },
-            {
               "provider_id": "lambda",
               "provider_name": "Lambda",
               "type": "datacenter",
@@ -106,12 +106,6 @@
               "price_per_hour": 5.24
             },
             {
-              "provider_id": "verda",
-              "provider_name": "Verda",
-              "type": "datacenter",
-              "price_per_hour": 5.675
-            },
-            {
               "provider_id": "lyceum",
               "provider_name": "Lyceum",
               "type": "datacenter",
@@ -119,11 +113,6 @@
             }
           ],
           "excluded": [
-            {
-              "provider_id": "akash",
-              "provider_name": "Akash",
-              "reason": "No fresh data"
-            },
             {
               "provider_id": "aws",
               "provider_name": "Amazon Web Services (AWS)",
@@ -175,6 +164,11 @@
               "reason": "Sold out"
             },
             {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "reason": "No fresh data"
+            },
+            {
               "provider_id": "novita",
               "provider_name": "Novita AI",
               "reason": "No fresh data"
@@ -195,6 +189,11 @@
               "reason": "Reseller"
             },
             {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "reason": "Sold out"
+            },
+            {
               "provider_id": "voltagepark",
               "provider_name": "Voltage Park",
               "reason": "No fresh data"
@@ -206,6 +205,13 @@
             }
           ],
           "daily": [
+            {
+              "date": "2026-12-15",
+              "close": 3.745,
+              "high": 4.29,
+              "low": 3.49,
+              "clouds": 14
+            },
             {
               "date": "2026-12-14",
               "close": 4.29,
@@ -392,7 +398,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -401,13 +407,25 @@
           "ticker": "UC-H200",
           "gpu_id": "h200-sxm-141gb",
           "gpu_name": "H200 SXM",
-          "value": 4.87,
-          "datacenter": 4.93,
+          "value": 4.895,
+          "datacenter": 4.955,
           "marketplace": 3.8,
-          "clouds": 13,
-          "change_24h": 0.016701461377870652,
-          "change_7d": 0.024185068349106276,
+          "clouds": 14,
+          "change_24h": 0.005133470225872516,
+          "change_7d": -0.00049005594805418,
           "constituents": [
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 3.4942
+            },
+            {
+              "provider_id": "cloudrift",
+              "provider_name": "CloudRift",
+              "type": "datacenter",
+              "price_per_hour": 3.5
+            },
             {
               "provider_id": "hostinger",
               "provider_name": "Hostinger",
@@ -418,13 +436,7 @@
               "provider_id": "fluence",
               "provider_name": "Fluence",
               "type": "datacenter",
-              "price_per_hour": 3.5871
-            },
-            {
-              "provider_id": "vast",
-              "provider_name": "Vast.ai",
-              "type": "marketplace",
-              "price_per_hour": 3.6257
+              "price_per_hour": 3.7422
             },
             {
               "provider_id": "lium",
@@ -439,16 +451,16 @@
               "price_per_hour": 4.59
             },
             {
-              "provider_id": "hyperbolic",
-              "provider_name": "Hyperbolic",
-              "type": "datacenter",
-              "price_per_hour": 4.79
-            },
-            {
               "provider_id": "runcrate",
               "provider_name": "Runcrate",
               "type": "datacenter",
               "price_per_hour": 4.87
+            },
+            {
+              "provider_id": "hyperbolic",
+              "provider_name": "Hyperbolic",
+              "type": "datacenter",
+              "price_per_hour": 4.92
             },
             {
               "provider_id": "daytona",
@@ -463,28 +475,28 @@
               "price_per_hour": 5.29
             },
             {
-              "provider_id": "nebius",
-              "provider_name": "Nebius",
-              "type": "datacenter",
-              "price_per_hour": 5.4
-            },
-            {
               "provider_id": "nebulablock",
               "provider_name": "Nebula Block",
               "type": "datacenter",
               "price_per_hour": 6.131
             },
             {
-              "provider_id": "verda",
-              "provider_name": "Verda",
-              "type": "datacenter",
-              "price_per_hour": 7.819
-            },
-            {
               "provider_id": "voltagegpu",
               "provider_name": "VoltageGPU",
               "type": "marketplace",
-              "price_per_hour": 7.9
+              "price_per_hour": 7.7
+            },
+            {
+              "provider_id": "verda",
+              "provider_name": "Verda",
+              "type": "datacenter",
+              "price_per_hour": 7.858
+            },
+            {
+              "provider_id": "everxcloud",
+              "provider_name": "EverXCloud",
+              "type": "datacenter",
+              "price_per_hour": 8.51
             }
           ],
           "excluded": [
@@ -496,11 +508,6 @@
             {
               "provider_id": "clore",
               "provider_name": "Clore.ai",
-              "reason": "No fresh data"
-            },
-            {
-              "provider_id": "cloudrift",
-              "provider_name": "CloudRift",
               "reason": "No fresh data"
             },
             {
@@ -544,6 +551,11 @@
               "reason": "Sold out"
             },
             {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "reason": "No fresh data"
+            },
+            {
               "provider_id": "paraloncloud",
               "provider_name": "ParalonCloud",
               "reason": "No fresh data"
@@ -565,6 +577,13 @@
             }
           ],
           "daily": [
+            {
+              "date": "2026-12-15",
+              "close": 4.895,
+              "high": 5,
+              "low": 4.79,
+              "clouds": 14
+            },
             {
               "date": "2026-12-14",
               "close": 4.87,
@@ -751,7 +770,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -760,13 +779,19 @@
           "ticker": "UC-B200",
           "gpu_id": "b200-sxm-180gb",
           "gpu_name": "B200",
-          "value": 8.89,
-          "datacenter": 9.3127,
+          "value": 8.48,
+          "datacenter": 9.6354,
           "marketplace": null,
-          "clouds": 9,
-          "change_24h": 0.1869158878504673,
-          "change_7d": 0.10986267166042452,
+          "clouds": 10,
+          "change_24h": -0.04611923509561311,
+          "change_7d": -0.042889390519187276,
           "constituents": [
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 6.4
+            },
             {
               "provider_id": "daytona",
               "provider_name": "Daytona",
@@ -792,12 +817,6 @@
               "price_per_hour": 7.97
             },
             {
-              "provider_id": "lium",
-              "provider_name": "Lium",
-              "type": "marketplace",
-              "price_per_hour": 8.89
-            },
-            {
               "provider_id": "runpod",
               "provider_name": "RunPod",
               "type": "datacenter",
@@ -814,6 +833,12 @@
               "provider_name": "Lyceum",
               "type": "datacenter",
               "price_per_hour": 10.89
+            },
+            {
+              "provider_id": "everxcloud",
+              "provider_name": "EverXCloud",
+              "type": "datacenter",
+              "price_per_hour": 13.34
             },
             {
               "provider_id": "cloudgpu",
@@ -871,7 +896,7 @@
             {
               "provider_id": "runcrate",
               "provider_name": "Runcrate",
-              "reason": "No fresh data"
+              "reason": "Sold out"
             },
             {
               "provider_id": "sesterce",
@@ -886,10 +911,17 @@
             {
               "provider_id": "voltagegpu",
               "provider_name": "VoltageGPU",
-              "reason": "No fresh data"
+              "reason": "Sold out"
             }
           ],
           "daily": [
+            {
+              "date": "2026-12-15",
+              "close": 8.48,
+              "high": 9.355,
+              "low": 7.97,
+              "clouds": 10
+            },
             {
               "date": "2026-12-14",
               "close": 8.89,
@@ -1076,7 +1108,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -1085,13 +1117,19 @@
           "ticker": "UC-B300",
           "gpu_id": "b300-sxm-288gb",
           "gpu_name": "B300",
-          "value": 9.14,
-          "datacenter": 9.14,
-          "marketplace": null,
-          "clouds": 8,
-          "change_24h": 0.016685205784204626,
-          "change_7d": 0.016685205784204626,
+          "value": 9.29,
+          "datacenter": 9.5944,
+          "marketplace": 7,
+          "clouds": 9,
+          "change_24h": 0.01641137855579844,
+          "change_7d": -0.08950133291516404,
           "constituents": [
+            {
+              "provider_id": "akash",
+              "provider_name": "Akash",
+              "type": "marketplace",
+              "price_per_hour": 0.2
+            },
             {
               "provider_id": "lium",
               "provider_name": "Lium",
@@ -1103,12 +1141,6 @@
               "provider_name": "EverXCloud",
               "type": "datacenter",
               "price_per_hour": 7.7
-            },
-            {
-              "provider_id": "fluence",
-              "provider_name": "Fluence",
-              "type": "datacenter",
-              "price_per_hour": 8.2527
             },
             {
               "provider_id": "daytona",
@@ -1126,27 +1158,28 @@
               "provider_id": "vast",
               "provider_name": "Vast.ai",
               "type": "marketplace",
-              "price_per_hour": 9.3854
+              "price_per_hour": 9.3781
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 9.8989
             },
             {
               "provider_id": "verda",
               "provider_name": "Verda",
               "type": "datacenter",
-              "price_per_hour": 14.7
+              "price_per_hour": 14.85
             },
             {
               "provider_id": "cloudgpu",
               "provider_name": "CloudGPU",
               "type": "datacenter",
-              "price_per_hour": 19.03
+              "price_per_hour": 19.22
             }
           ],
           "excluded": [
-            {
-              "provider_id": "akash",
-              "provider_name": "Akash",
-              "reason": "No fresh data"
-            },
             {
               "provider_id": "aquanode",
               "provider_name": "Aquanode",
@@ -1209,6 +1242,13 @@
             }
           ],
           "daily": [
+            {
+              "date": "2026-12-15",
+              "close": 9.29,
+              "high": 9.3854,
+              "low": 8.2527,
+              "clouds": 9
+            },
             {
               "date": "2026-12-14",
               "close": 9.14,
@@ -1388,7 +1428,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -1397,18 +1437,24 @@
           "ticker": "UC-A100",
           "gpu_id": "a100-sxm-80gb",
           "gpu_name": "A100 SXM 80GB",
-          "value": 1.5916,
-          "datacenter": 1.665,
-          "marketplace": 1.23,
-          "clouds": 14,
-          "change_24h": 0.01176021867649868,
-          "change_7d": 0.026838709677419192,
+          "value": 1.5731,
+          "datacenter": 1.61,
+          "marketplace": 1,
+          "clouds": 15,
+          "change_24h": -0.0746470588235294,
+          "change_7d": 0.014903225806451648,
           "constituents": [
             {
               "provider_id": "vast",
               "provider_name": "Vast.ai",
               "type": "marketplace",
-              "price_per_hour": 0.9889
+              "price_per_hour": 0.937
+            },
+            {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "type": "marketplace",
+              "price_per_hour": 1
             },
             {
               "provider_id": "akash",
@@ -1423,16 +1469,16 @@
               "price_per_hour": 1.1
             },
             {
-              "provider_id": "runpod",
-              "provider_name": "RunPod",
-              "type": "marketplace",
-              "price_per_hour": 1.39
-            },
-            {
               "provider_id": "massedcompute",
               "provider_name": "Massed Compute",
               "type": "datacenter",
               "price_per_hour": 1.42
+            },
+            {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 1.49
             },
             {
               "provider_id": "quantacloud",
@@ -1453,22 +1499,10 @@
               "price_per_hour": 1.61
             },
             {
-              "provider_id": "lium",
-              "provider_name": "Lium",
-              "type": "marketplace",
-              "price_per_hour": 1.68
-            },
-            {
               "provider_id": "everxcloud",
               "provider_name": "EverXCloud",
               "type": "datacenter",
               "price_per_hour": 1.72
-            },
-            {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
-              "type": "datacenter",
-              "price_per_hour": 1.75
             },
             {
               "provider_id": "denvr",
@@ -1477,10 +1511,22 @@
               "price_per_hour": 2.05
             },
             {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "type": "datacenter",
+              "price_per_hour": 2.05
+            },
+            {
+              "provider_id": "runpod",
+              "provider_name": "RunPod",
+              "type": "datacenter",
+              "price_per_hour": 2.19
+            },
+            {
               "provider_id": "verda",
               "provider_name": "Verda",
               "type": "datacenter",
-              "price_per_hour": 2.457
+              "price_per_hour": 2.432
             },
             {
               "provider_id": "paperspace",
@@ -1526,11 +1572,6 @@
               "reason": "Sold out"
             },
             {
-              "provider_id": "jarvislabs",
-              "provider_name": "Jarvislabs",
-              "reason": "Sold out"
-            },
-            {
               "provider_id": "lyceum",
               "provider_name": "Lyceum",
               "reason": "Sold out"
@@ -1553,11 +1594,18 @@
           ],
           "daily": [
             {
+              "date": "2026-12-15",
+              "close": 1.5731,
+              "high": 1.68,
+              "low": 1.5616,
+              "clouds": 15
+            },
+            {
               "date": "2026-12-14",
-              "close": 1.5916,
+              "close": 1.7,
               "high": 1.7,
               "low": 1.49,
-              "clouds": 14
+              "clouds": 12
             },
             {
               "date": "2026-12-13",
@@ -1738,7 +1786,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-14T23:34:06.554Z",
+      "updated_at": "2026-12-15T23:34:04.282Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -1747,30 +1795,30 @@
           "ticker": "UC-5090",
           "gpu_id": "rtx-5090-32gb",
           "gpu_name": "RTX 5090",
-          "value": 0.66,
-          "datacenter": 0.672,
-          "marketplace": 0.599,
+          "value": 0.6579,
+          "datacenter": 0.6727,
+          "marketplace": 0.53,
           "clouds": 21,
-          "change_24h": 0.0015174506828528056,
-          "change_7d": 0.01538461538461533,
+          "change_24h": -0.0031818181818181746,
+          "change_7d": -0.03050397877984079,
           "constituents": [
             {
               "provider_id": "clore",
               "provider_name": "Clore.ai",
               "type": "marketplace",
-              "price_per_hour": 0.3208
+              "price_per_hour": 0.2503
             },
             {
               "provider_id": "matpool",
               "provider_name": "Matpool",
               "type": "datacenter",
-              "price_per_hour": 0.4468
+              "price_per_hour": 0.4464
             },
             {
               "provider_id": "vast",
               "provider_name": "Vast.ai",
               "type": "marketplace",
-              "price_per_hour": 0.4681
+              "price_per_hour": 0.4689
             },
             {
               "provider_id": "nosana",
@@ -1785,16 +1833,16 @@
               "price_per_hour": 0.5
             },
             {
+              "provider_id": "quickpod",
+              "provider_name": "QuickPod",
+              "type": "marketplace",
+              "price_per_hour": 0.53
+            },
+            {
               "provider_id": "paraloncloud",
               "provider_name": "ParalonCloud",
               "type": "marketplace",
               "price_per_hour": 0.54
-            },
-            {
-              "provider_id": "fluence",
-              "provider_name": "Fluence",
-              "type": "datacenter",
-              "price_per_hour": 0.5624
             },
             {
               "provider_id": "openrelay",
@@ -1809,6 +1857,12 @@
               "price_per_hour": 0.65
             },
             {
+              "provider_id": "theta",
+              "provider_name": "Theta EdgeCloud",
+              "type": "marketplace",
+              "price_per_hour": 0.65
+            },
+            {
               "provider_id": "meshive",
               "provider_name": "Meshive",
               "type": "marketplace",
@@ -1819,6 +1873,12 @@
               "provider_name": "Hostinger",
               "type": "datacenter",
               "price_per_hour": 0.66
+            },
+            {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 0.6614
             },
             {
               "provider_id": "gpuhub",
@@ -1842,31 +1902,19 @@
               "provider_id": "runcrate",
               "provider_name": "Runcrate",
               "type": "datacenter",
-              "price_per_hour": 0.76
-            },
-            {
-              "provider_id": "theta",
-              "provider_name": "Theta EdgeCloud",
-              "type": "marketplace",
-              "price_per_hour": 0.767
-            },
-            {
-              "provider_id": "quickpod",
-              "provider_name": "QuickPod",
-              "type": "marketplace",
-              "price_per_hour": 0.9
-            },
-            {
-              "provider_id": "voltagegpu",
-              "provider_name": "VoltageGPU",
-              "type": "marketplace",
-              "price_per_hour": 1.02
+              "price_per_hour": 0.83
             },
             {
               "provider_id": "nebulablock",
               "provider_name": "Nebula Block",
               "type": "datacenter",
               "price_per_hour": 1.02
+            },
+            {
+              "provider_id": "voltagegpu",
+              "provider_name": "VoltageGPU",
+              "type": "marketplace",
+              "price_per_hour": 1.2
             },
             {
               "provider_id": "daytona",
@@ -1945,11 +1993,18 @@
           ],
           "daily": [
             {
+              "date": "2026-12-15",
+              "close": 0.6579,
+              "high": 0.69,
+              "low": 0.6579,
+              "clouds": 21
+            },
+            {
               "date": "2026-12-14",
               "close": 0.66,
               "high": 0.684,
               "low": 0.6579,
-              "clouds": 21
+              "clouds": 19
             },
             {
               "date": "2026-12-13",
@@ -2301,6 +2356,13 @@
         "high": 4.39,
         "low": 3.5,
         "clouds": 15
+      },
+      {
+        "date": "2026-12-15",
+        "close": 3.745,
+        "high": 4.29,
+        "low": 3.49,
+        "clouds": 14
       }
     ],
     "h200": [
@@ -2478,6 +2540,13 @@
         "high": 4.99,
         "low": 4.69,
         "clouds": 13
+      },
+      {
+        "date": "2026-12-15",
+        "close": 4.895,
+        "high": 5,
+        "low": 4.79,
+        "clouds": 14
       }
     ],
     "b200": [
@@ -2655,6 +2724,13 @@
         "high": 9.145,
         "low": 7.49,
         "clouds": 9
+      },
+      {
+        "date": "2026-12-15",
+        "close": 8.48,
+        "high": 9.355,
+        "low": 7.97,
+        "clouds": 10
       }
     ],
     "b300": [
@@ -2818,6 +2894,13 @@
         "high": 9.6466,
         "low": 8.1212,
         "clouds": 8
+      },
+      {
+        "date": "2026-12-15",
+        "close": 9.29,
+        "high": 9.3854,
+        "low": 8.2527,
+        "clouds": 9
       }
     ],
     "a100": [
@@ -2991,10 +3074,17 @@
       },
       {
         "date": "2026-12-14",
-        "close": 1.5916,
+        "close": 1.7,
         "high": 1.7,
         "low": 1.49,
-        "clouds": 14
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-15",
+        "close": 1.5731,
+        "high": 1.68,
+        "low": 1.5616,
+        "clouds": 15
       }
     ],
     "rtx-5090": [
@@ -3171,6 +3261,13 @@
         "close": 0.66,
         "high": 0.684,
         "low": 0.6579,
+        "clouds": 19
+      },
+      {
+        "date": "2026-12-15",
+        "close": 0.6579,
+        "high": 0.69,
+        "low": 0.6579,
         "clouds": 21
       }
     ]
@@ -3179,104 +3276,104 @@
     "h100": {
       "ticker": "UC-H100",
       "gpu_name": "H100 SXM",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 4.29,
-      "datacenter_price": 4.34,
-      "marketplace_price": null,
-      "clouds": 15,
-      "change_24h_pct": 7.5188,
-      "change_7d_pct": 22.5714,
-      "daily_close_change_1d_pct": 7.5188,
-      "daily_close_change_7d_pct": 22.5714,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 3.745,
+      "datacenter_price": 4.14,
+      "marketplace_price": 2.55,
+      "clouds": 14,
+      "change_24h_pct": -12.704,
+      "change_7d_pct": 7.0,
+      "daily_close_change_1d_pct": -12.704,
+      "daily_close_change_7d_pct": 7.0,
       "daily_close_change_30d_pct": null,
-      "history_count": 25,
+      "history_count": 26,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     },
     "h200": {
       "ticker": "UC-H200",
       "gpu_name": "H200 SXM",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 4.87,
-      "datacenter_price": 4.93,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 4.895,
+      "datacenter_price": 4.955,
       "marketplace_price": 3.8,
-      "clouds": 13,
-      "change_24h_pct": 1.6701,
-      "change_7d_pct": 2.4185,
-      "daily_close_change_1d_pct": 1.6701,
-      "daily_close_change_7d_pct": 2.4185,
+      "clouds": 14,
+      "change_24h_pct": 0.5133,
+      "change_7d_pct": -0.049,
+      "daily_close_change_1d_pct": 0.5133,
+      "daily_close_change_7d_pct": -0.049,
       "daily_close_change_30d_pct": null,
-      "history_count": 25,
+      "history_count": 26,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     },
     "b200": {
       "ticker": "UC-B200",
       "gpu_name": "B200",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 8.89,
-      "datacenter_price": 9.3127,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 8.48,
+      "datacenter_price": 9.6354,
       "marketplace_price": null,
-      "clouds": 9,
-      "change_24h_pct": 18.6916,
-      "change_7d_pct": 10.9863,
-      "daily_close_change_1d_pct": 18.6916,
-      "daily_close_change_7d_pct": 10.9863,
+      "clouds": 10,
+      "change_24h_pct": -4.6119,
+      "change_7d_pct": -4.2889,
+      "daily_close_change_1d_pct": -4.6119,
+      "daily_close_change_7d_pct": -4.2889,
       "daily_close_change_30d_pct": null,
-      "history_count": 25,
+      "history_count": 26,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     },
     "b300": {
       "ticker": "UC-B300",
       "gpu_name": "B300",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 9.14,
-      "datacenter_price": 9.14,
-      "marketplace_price": null,
-      "clouds": 8,
-      "change_24h_pct": 1.6685,
-      "change_7d_pct": 1.6685,
-      "daily_close_change_1d_pct": 1.6685,
-      "daily_close_change_7d_pct": 1.6685,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 9.29,
+      "datacenter_price": 9.5944,
+      "marketplace_price": 7,
+      "clouds": 9,
+      "change_24h_pct": 1.6411,
+      "change_7d_pct": -8.9501,
+      "daily_close_change_1d_pct": 1.6411,
+      "daily_close_change_7d_pct": -8.9501,
       "daily_close_change_30d_pct": null,
-      "history_count": 23,
+      "history_count": 24,
       "history_start": "2026-11-21",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     },
     "a100": {
       "ticker": "UC-A100",
       "gpu_name": "A100 SXM 80GB",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 1.5916,
-      "datacenter_price": 1.665,
-      "marketplace_price": 1.23,
-      "clouds": 14,
-      "change_24h_pct": 1.176,
-      "change_7d_pct": 2.6839,
-      "daily_close_change_1d_pct": 1.176,
-      "daily_close_change_7d_pct": 2.6839,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 1.5731,
+      "datacenter_price": 1.61,
+      "marketplace_price": 1,
+      "clouds": 15,
+      "change_24h_pct": -7.4647,
+      "change_7d_pct": 1.4903,
+      "daily_close_change_1d_pct": -7.4647,
+      "daily_close_change_7d_pct": 1.4903,
       "daily_close_change_30d_pct": null,
-      "history_count": 25,
+      "history_count": 26,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     },
     "rtx-5090": {
       "ticker": "UC-5090",
       "gpu_name": "RTX 5090",
-      "source_updated_at": "2026-12-14T23:34:06.554Z",
-      "price": 0.66,
-      "datacenter_price": 0.672,
-      "marketplace_price": 0.599,
+      "source_updated_at": "2026-12-15T23:34:04.282Z",
+      "price": 0.6579,
+      "datacenter_price": 0.6727,
+      "marketplace_price": 0.53,
       "clouds": 21,
-      "change_24h_pct": 0.1517,
-      "change_7d_pct": 1.5385,
-      "daily_close_change_1d_pct": 0.1517,
-      "daily_close_change_7d_pct": 1.5385,
+      "change_24h_pct": -0.3182,
+      "change_7d_pct": -3.0504,
+      "daily_close_change_1d_pct": -0.3182,
+      "daily_close_change_7d_pct": -3.0504,
       "daily_close_change_30d_pct": null,
-      "history_count": 25,
+      "history_count": 26,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-14"
+      "history_end": "2026-12-15"
     }
   },
   "errors": {},

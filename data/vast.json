@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-16T00:21:25.922160+00:00",
+  "updated_at": "2026-12-16T23:41:12.905406+00:00",
   "source": "Vast.ai",
   "unit": "USD/GPU/hour",
   "latest": {
     "A100": {
-      "min": 0.327,
-      "median": 0.7721,
-      "offers": 110,
-      "priced_offers": 110,
+      "min": 0.3281,
+      "median": 0.8223,
+      "offers": 90,
+      "priced_offers": 90,
       "limit": 1000,
       "detected_names": [
         "A100 PCIE",
@@ -19,9 +19,9 @@
     },
     "H100": {
       "min": 1.7339,
-      "median": 3.401,
-      "offers": 25,
-      "priced_offers": 25,
+      "median": 2.937,
+      "offers": 27,
+      "priced_offers": 27,
       "limit": 1000,
       "detected_names": [
         "H100 NVL",
@@ -34,9 +34,9 @@
     },
     "H200": {
       "min": 4.0796,
-      "median": 4.6724,
-      "offers": 15,
-      "priced_offers": 15,
+      "median": 4.6061,
+      "offers": 12,
+      "priced_offers": 12,
       "limit": 1000,
       "detected_names": [
         "H200"
@@ -47,9 +47,9 @@
     },
     "B200": {
       "min": 7.2774,
-      "median": 8.127,
-      "offers": 18,
-      "priced_offers": 18,
+      "median": 9.6276,
+      "offers": 17,
+      "priced_offers": 17,
       "limit": 1000,
       "detected_names": [
         "B200"
@@ -347,10 +347,10 @@
     },
     "2026-12-16": {
       "A100": {
-        "min": 0.327,
-        "median": 0.7721,
-        "offers": 110,
-        "priced_offers": 110,
+        "min": 0.3281,
+        "median": 0.8223,
+        "offers": 90,
+        "priced_offers": 90,
         "limit": 1000,
         "detected_names": [
           "A100 PCIE",
@@ -362,9 +362,9 @@
       },
       "H100": {
         "min": 1.7339,
-        "median": 3.401,
-        "offers": 25,
-        "priced_offers": 25,
+        "median": 2.937,
+        "offers": 27,
+        "priced_offers": 27,
         "limit": 1000,
         "detected_names": [
           "H100 NVL",
@@ -377,9 +377,9 @@
       },
       "H200": {
         "min": 4.0796,
-        "median": 4.6724,
-        "offers": 15,
-        "priced_offers": 15,
+        "median": 4.6061,
+        "offers": 12,
+        "priced_offers": 12,
         "limit": 1000,
         "detected_names": [
           "H200"
@@ -390,9 +390,9 @@
       },
       "B200": {
         "min": 7.2774,
-        "median": 8.127,
-        "offers": 18,
-        "priced_offers": 18,
+        "median": 9.6276,
+        "offers": 17,
+        "priced_offers": 17,
         "limit": 1000,
         "detected_names": [
           "B200"

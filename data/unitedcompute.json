@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T00:53:06.206285+00:00",
+  "updated_at": "2026-12-19T00:51:57.657432+00:00",
   "source": "United Compute",
   "source_url": "https://unitedcompute.ai",
   "license": "CC BY 4.0",
@@ -17,103 +17,103 @@
     "Daily snapshots are not daily averages"
   ],
   "latest": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "gpus": [
       {
         "gpu": "h100",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
-        "total_offers": 206,
-        "fresh_offers": 169,
-        "known_stock_offers": 113,
-        "available_offers": 69,
-        "unavailable_offers": 44,
-        "unknown_or_stale_offers": 93,
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
+        "total_offers": 214,
+        "fresh_offers": 174,
+        "known_stock_offers": 110,
+        "available_offers": 71,
+        "unavailable_offers": 39,
+        "unknown_or_stale_offers": 104,
         "sample_limited": false,
-        "availability_pct": 61.06,
-        "price_sample_count": 69,
-        "price_min": 0.9625,
-        "price_median": 3.4431,
-        "price_max": 7.42
+        "availability_pct": 64.55,
+        "price_sample_count": 71,
+        "price_min": 1.0083,
+        "price_median": 3.4007,
+        "price_max": 6
       },
       {
         "gpu": "h200",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
         "total_offers": 113,
-        "fresh_offers": 95,
-        "known_stock_offers": 73,
-        "available_offers": 40,
-        "unavailable_offers": 33,
-        "unknown_or_stale_offers": 40,
+        "fresh_offers": 91,
+        "known_stock_offers": 69,
+        "available_offers": 50,
+        "unavailable_offers": 19,
+        "unknown_or_stale_offers": 44,
         "sample_limited": false,
-        "availability_pct": 54.79,
-        "price_sample_count": 40,
-        "price_min": 2.5,
+        "availability_pct": 72.46,
+        "price_sample_count": 50,
+        "price_min": 1.8369,
         "price_median": 4.59,
-        "price_max": 9.36
+        "price_max": 8.51
       },
       {
         "gpu": "b200",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
         "total_offers": 59,
-        "fresh_offers": 46,
-        "known_stock_offers": 46,
-        "available_offers": 23,
-        "unavailable_offers": 23,
-        "unknown_or_stale_offers": 13,
+        "fresh_offers": 42,
+        "known_stock_offers": 42,
+        "available_offers": 21,
+        "unavailable_offers": 21,
+        "unknown_or_stale_offers": 17,
         "sample_limited": false,
         "availability_pct": 50.0,
-        "price_sample_count": 23,
-        "price_min": 5.8,
+        "price_sample_count": 21,
+        "price_min": 7.4502,
         "price_median": 9.3854,
         "price_max": 14.37
       },
       {
         "gpu": "b300",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
         "total_offers": 61,
         "fresh_offers": 47,
         "known_stock_offers": 47,
-        "available_offers": 24,
-        "unavailable_offers": 23,
+        "available_offers": 27,
+        "unavailable_offers": 20,
         "unknown_or_stale_offers": 14,
         "sample_limited": false,
-        "availability_pct": 51.06,
-        "price_sample_count": 24,
-        "price_min": 7.7,
-        "price_median": 11.5,
-        "price_max": 23
+        "availability_pct": 57.45,
+        "price_sample_count": 27,
+        "price_min": 7.5,
+        "price_median": 9.3763,
+        "price_max": 19.8
       },
       {
         "gpu": "a100",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
         "total_offers": 228,
-        "fresh_offers": 210,
-        "known_stock_offers": 133,
-        "available_offers": 86,
-        "unavailable_offers": 47,
-        "unknown_or_stale_offers": 95,
+        "fresh_offers": 208,
+        "known_stock_offers": 131,
+        "available_offers": 75,
+        "unavailable_offers": 56,
+        "unknown_or_stale_offers": 97,
         "sample_limited": false,
-        "availability_pct": 64.66,
-        "price_sample_count": 86,
+        "availability_pct": 57.25,
+        "price_sample_count": 75,
         "price_min": 0.2979,
-        "price_median": 1.47,
-        "price_max": 3.5091
+        "price_median": 1.51,
+        "price_max": 3.83
       },
       {
         "gpu": "rtx-5090",
-        "source_updated_at": "2026-12-18T00:49:58.257Z",
+        "source_updated_at": "2026-12-19T00:48:55.523Z",
         "total_offers": 70,
-        "fresh_offers": 61,
-        "known_stock_offers": 61,
-        "available_offers": 48,
+        "fresh_offers": 62,
+        "known_stock_offers": 62,
+        "available_offers": 49,
         "unavailable_offers": 13,
-        "unknown_or_stale_offers": 9,
+        "unknown_or_stale_offers": 8,
         "sample_limited": false,
-        "availability_pct": 78.69,
-        "price_sample_count": 48,
-        "price_min": 0.4056,
+        "availability_pct": 79.03,
+        "price_sample_count": 49,
+        "price_min": 0.2888,
         "price_median": 0.6579,
-        "price_max": 1.42
+        "price_max": 1.39
       }
     ],
     "provider_count": 65,
@@ -141,9 +141,9 @@
         "name": "Amazon Web Services (AWS)",
         "marketplace": false,
         "reseller": false,
-        "offers_total": 956,
-        "offers_in_stock": 418,
-        "availability_pct": 43.72
+        "offers_total": 960,
+        "offers_in_stock": 460,
+        "availability_pct": 47.92
       },
       {
         "id": "aquanode",
@@ -151,8 +151,8 @@
         "marketplace": true,
         "reseller": true,
         "offers_total": 49,
-        "offers_in_stock": 37,
-        "availability_pct": 75.51
+        "offers_in_stock": 39,
+        "availability_pct": 79.59
       },
       {
         "id": "clore",
@@ -160,8 +160,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 101,
-        "offers_in_stock": 71,
-        "availability_pct": 70.3
+        "offers_in_stock": 70,
+        "availability_pct": 69.31
       },
       {
         "id": "cloudgpu",
@@ -169,8 +169,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 28,
-        "offers_in_stock": 21,
-        "availability_pct": 75.0
+        "offers_in_stock": 24,
+        "availability_pct": 85.71
       },
       {
         "id": "cloudrift",
@@ -178,8 +178,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 9,
-        "offers_in_stock": 6,
-        "availability_pct": 66.67
+        "offers_in_stock": 5,
+        "availability_pct": 55.56
       },
       {
         "id": "crusoe",
@@ -205,8 +205,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 18,
-        "offers_in_stock": 16,
-        "availability_pct": 88.89
+        "offers_in_stock": 18,
+        "availability_pct": 100.0
       },
       {
         "id": "deepinfra",
@@ -250,8 +250,8 @@
         "marketplace": false,
         "reseller": true,
         "offers_total": 51,
-        "offers_in_stock": 24,
-        "availability_pct": 47.06
+        "offers_in_stock": 28,
+        "availability_pct": 54.9
       },
       {
         "id": "everxcloud",
@@ -259,8 +259,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 23,
-        "offers_in_stock": 21,
-        "availability_pct": 91.3
+        "offers_in_stock": 19,
+        "availability_pct": 82.61
       },
       {
         "id": "excesssupply",
@@ -268,17 +268,17 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 3,
-        "offers_in_stock": 0,
-        "availability_pct": 0.0
+        "offers_in_stock": 1,
+        "availability_pct": 33.33
       },
       {
         "id": "fluence",
         "name": "Fluence",
         "marketplace": true,
         "reseller": false,
-        "offers_total": 103,
-        "offers_in_stock": 78,
-        "availability_pct": 75.73
+        "offers_total": 104,
+        "offers_in_stock": 83,
+        "availability_pct": 79.81
       },
       {
         "id": "gcore",
@@ -295,8 +295,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 347,
-        "offers_in_stock": 175,
-        "availability_pct": 50.43
+        "offers_in_stock": 171,
+        "availability_pct": 49.28
       },
       {
         "id": "gpuai",
@@ -304,8 +304,8 @@
         "marketplace": true,
         "reseller": true,
         "offers_total": 57,
-        "offers_in_stock": 42,
-        "availability_pct": 73.68
+        "offers_in_stock": 43,
+        "availability_pct": 75.44
       },
       {
         "id": "gpuhub",
@@ -331,8 +331,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 8,
-        "offers_in_stock": 7,
-        "availability_pct": 87.5
+        "offers_in_stock": 6,
+        "availability_pct": 75.0
       },
       {
         "id": "hotaisle",
@@ -358,8 +358,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 3,
-        "offers_in_stock": 2,
-        "availability_pct": 66.67
+        "offers_in_stock": 3,
+        "availability_pct": 100.0
       },
       {
         "id": "hyperstack",
@@ -394,8 +394,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 14,
-        "offers_in_stock": 9,
-        "availability_pct": 64.29
+        "offers_in_stock": 8,
+        "availability_pct": 57.14
       },
       {
         "id": "lambda",
@@ -403,8 +403,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 9,
-        "offers_in_stock": 7,
-        "availability_pct": 77.78
+        "offers_in_stock": 6,
+        "availability_pct": 66.67
       },
       {
         "id": "latitude",
@@ -420,9 +420,9 @@
         "name": "Lium",
         "marketplace": true,
         "reseller": false,
-        "offers_total": 87,
-        "offers_in_stock": 47,
-        "availability_pct": 54.02
+        "offers_total": 88,
+        "offers_in_stock": 52,
+        "availability_pct": 59.09
       },
       {
         "id": "lyceum",
@@ -430,8 +430,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 14,
-        "offers_in_stock": 8,
-        "availability_pct": 57.14
+        "offers_in_stock": 10,
+        "availability_pct": 71.43
       },
       {
         "id": "massedcompute",
@@ -439,8 +439,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 14,
-        "offers_in_stock": 11,
-        "availability_pct": 78.57
+        "offers_in_stock": 12,
+        "availability_pct": 85.71
       },
       {
         "id": "matpool",
@@ -457,8 +457,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 8,
-        "offers_in_stock": 8,
-        "availability_pct": 100.0
+        "offers_in_stock": 6,
+        "availability_pct": 75.0
       },
       {
         "id": "azure",
@@ -466,8 +466,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 76,
-        "offers_in_stock": 27,
-        "availability_pct": 35.53
+        "offers_in_stock": 30,
+        "availability_pct": 39.47
       },
       {
         "id": "nebius",
@@ -484,8 +484,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 18,
-        "offers_in_stock": 14,
-        "availability_pct": 77.78
+        "offers_in_stock": 13,
+        "availability_pct": 72.22
       },
       {
         "id": "nosana",
@@ -493,8 +493,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 22,
-        "offers_in_stock": 13,
-        "availability_pct": 59.09
+        "offers_in_stock": 15,
+        "availability_pct": 68.18
       },
       {
         "id": "nova_cloud",
@@ -511,8 +511,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 10,
-        "offers_in_stock": 0,
-        "availability_pct": 0.0
+        "offers_in_stock": 2,
+        "availability_pct": 20.0
       },
       {
         "id": "oblivus",
@@ -529,8 +529,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 33,
-        "offers_in_stock": 6,
-        "availability_pct": 18.18
+        "offers_in_stock": 8,
+        "availability_pct": 24.24
       },
       {
         "id": "paperspace",
@@ -547,8 +547,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 25,
-        "offers_in_stock": 7,
-        "availability_pct": 28.0
+        "offers_in_stock": 5,
+        "availability_pct": 20.0
       },
       {
         "id": "quantacloud",
@@ -556,8 +556,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 9,
-        "offers_in_stock": 8,
-        "availability_pct": 88.89
+        "offers_in_stock": 9,
+        "availability_pct": 100.0
       },
       {
         "id": "quickpod",
@@ -583,8 +583,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 71,
-        "offers_in_stock": 44,
-        "availability_pct": 61.97
+        "offers_in_stock": 39,
+        "availability_pct": 54.93
       },
       {
         "id": "scaleway",
@@ -601,8 +601,8 @@
         "marketplace": false,
         "reseller": true,
         "offers_total": 28,
-        "offers_in_stock": 21,
-        "availability_pct": 75.0
+        "offers_in_stock": 22,
+        "availability_pct": 78.57
       },
       {
         "id": "spheron",
@@ -610,8 +610,8 @@
         "marketplace": true,
         "reseller": true,
         "offers_total": 41,
-        "offers_in_stock": 38,
-        "availability_pct": 92.68
+        "offers_in_stock": 39,
+        "availability_pct": 95.12
       },
       {
         "id": "swissgpu",
@@ -619,8 +619,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 7,
-        "offers_in_stock": 0,
-        "availability_pct": 0.0
+        "offers_in_stock": 1,
+        "availability_pct": 14.29
       },
       {
         "id": "targon",
@@ -637,8 +637,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 23,
-        "offers_in_stock": 21,
-        "availability_pct": 91.3
+        "offers_in_stock": 19,
+        "availability_pct": 82.61
       },
       {
         "id": "thunder",
@@ -646,8 +646,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 3,
-        "offers_in_stock": 2,
-        "availability_pct": 66.67
+        "offers_in_stock": 3,
+        "availability_pct": 100.0
       },
       {
         "id": "trooper",
@@ -664,8 +664,8 @@
         "marketplace": true,
         "reseller": false,
         "offers_total": 179,
-        "offers_in_stock": 167,
-        "availability_pct": 93.3
+        "offers_in_stock": 161,
+        "availability_pct": 89.94
       },
       {
         "id": "verda",
@@ -673,8 +673,8 @@
         "marketplace": false,
         "reseller": false,
         "offers_total": 26,
-        "offers_in_stock": 19,
-        "availability_pct": 73.08
+        "offers_in_stock": 21,
+        "availability_pct": 80.77
       },
       {
         "id": "voltagepark",
@@ -690,9 +690,9 @@
         "name": "VoltageGPU",
         "marketplace": true,
         "reseller": false,
-        "offers_total": 85,
-        "offers_in_stock": 28,
-        "availability_pct": 32.94
+        "offers_total": 86,
+        "offers_in_stock": 34,
+        "availability_pct": 39.53
       },
       {
         "id": "vultr",
@@ -6206,6 +6206,695 @@
           "offers_total": 85,
           "offers_in_stock": 28,
           "availability_pct": 32.94
+        },
+        {
+          "id": "vultr",
+          "name": "Vultr",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 2,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "gpus": [
+        {
+          "gpu": "h100",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 214,
+          "fresh_offers": 174,
+          "known_stock_offers": 110,
+          "available_offers": 71,
+          "unavailable_offers": 39,
+          "unknown_or_stale_offers": 104,
+          "sample_limited": false,
+          "availability_pct": 64.55,
+          "price_sample_count": 71,
+          "price_min": 1.0083,
+          "price_median": 3.4007,
+          "price_max": 6
+        },
+        {
+          "gpu": "h200",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 113,
+          "fresh_offers": 91,
+          "known_stock_offers": 69,
+          "available_offers": 50,
+          "unavailable_offers": 19,
+          "unknown_or_stale_offers": 44,
+          "sample_limited": false,
+          "availability_pct": 72.46,
+          "price_sample_count": 50,
+          "price_min": 1.8369,
+          "price_median": 4.59,
+          "price_max": 8.51
+        },
+        {
+          "gpu": "b200",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 59,
+          "fresh_offers": 42,
+          "known_stock_offers": 42,
+          "available_offers": 21,
+          "unavailable_offers": 21,
+          "unknown_or_stale_offers": 17,
+          "sample_limited": false,
+          "availability_pct": 50.0,
+          "price_sample_count": 21,
+          "price_min": 7.4502,
+          "price_median": 9.3854,
+          "price_max": 14.37
+        },
+        {
+          "gpu": "b300",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 61,
+          "fresh_offers": 47,
+          "known_stock_offers": 47,
+          "available_offers": 27,
+          "unavailable_offers": 20,
+          "unknown_or_stale_offers": 14,
+          "sample_limited": false,
+          "availability_pct": 57.45,
+          "price_sample_count": 27,
+          "price_min": 7.5,
+          "price_median": 9.3763,
+          "price_max": 19.8
+        },
+        {
+          "gpu": "a100",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 228,
+          "fresh_offers": 208,
+          "known_stock_offers": 131,
+          "available_offers": 75,
+          "unavailable_offers": 56,
+          "unknown_or_stale_offers": 97,
+          "sample_limited": false,
+          "availability_pct": 57.25,
+          "price_sample_count": 75,
+          "price_min": 0.2979,
+          "price_median": 1.51,
+          "price_max": 3.83
+        },
+        {
+          "gpu": "rtx-5090",
+          "source_updated_at": "2026-12-19T00:48:55.523Z",
+          "total_offers": 70,
+          "fresh_offers": 62,
+          "known_stock_offers": 62,
+          "available_offers": 49,
+          "unavailable_offers": 13,
+          "unknown_or_stale_offers": 8,
+          "sample_limited": false,
+          "availability_pct": 79.03,
+          "price_sample_count": 49,
+          "price_min": 0.2888,
+          "price_median": 0.6579,
+          "price_max": 1.39
+        }
+      ],
+      "provider_count": 65,
+      "providers": [
+        {
+          "id": "akamai",
+          "name": "Akamai Cloud",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 2,
+          "offers_in_stock": 1,
+          "availability_pct": 50.0
+        },
+        {
+          "id": "akash",
+          "name": "Akash",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 19,
+          "offers_in_stock": 13,
+          "availability_pct": 68.42
+        },
+        {
+          "id": "aws",
+          "name": "Amazon Web Services (AWS)",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 960,
+          "offers_in_stock": 460,
+          "availability_pct": 47.92
+        },
+        {
+          "id": "aquanode",
+          "name": "Aquanode",
+          "marketplace": true,
+          "reseller": true,
+          "offers_total": 49,
+          "offers_in_stock": 39,
+          "availability_pct": 79.59
+        },
+        {
+          "id": "clore",
+          "name": "Clore.ai",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 101,
+          "offers_in_stock": 70,
+          "availability_pct": 69.31
+        },
+        {
+          "id": "cloudgpu",
+          "name": "CloudGPU",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 28,
+          "offers_in_stock": 24,
+          "availability_pct": 85.71
+        },
+        {
+          "id": "cloudrift",
+          "name": "CloudRift",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 9,
+          "offers_in_stock": 5,
+          "availability_pct": 55.56
+        },
+        {
+          "id": "crusoe",
+          "name": "Crusoe",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 4,
+          "offers_in_stock": 1,
+          "availability_pct": 25.0
+        },
+        {
+          "id": "cudo",
+          "name": "Cudo Compute",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 1,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "daytona",
+          "name": "Daytona",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 18,
+          "offers_in_stock": 18,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "deepinfra",
+          "name": "Deep Infra",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "denvr",
+          "name": "Denvr Cloud",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 2,
+          "offers_in_stock": 2,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "digitalocean",
+          "name": "DigitalOcean",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 5,
+          "offers_in_stock": 1,
+          "availability_pct": 20.0
+        },
+        {
+          "id": "ecohash",
+          "name": "EcoHash",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 1,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "empiriolabs",
+          "name": "EmpirioLabs",
+          "marketplace": false,
+          "reseller": true,
+          "offers_total": 51,
+          "offers_in_stock": 28,
+          "availability_pct": 54.9
+        },
+        {
+          "id": "everxcloud",
+          "name": "EverXCloud",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 23,
+          "offers_in_stock": 19,
+          "availability_pct": 82.61
+        },
+        {
+          "id": "excesssupply",
+          "name": "Excess Supply",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 1,
+          "availability_pct": 33.33
+        },
+        {
+          "id": "fluence",
+          "name": "Fluence",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 104,
+          "offers_in_stock": 83,
+          "availability_pct": 79.81
+        },
+        {
+          "id": "gcore",
+          "name": "Gcore",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 1,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "gcp",
+          "name": "Google Cloud",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 347,
+          "offers_in_stock": 171,
+          "availability_pct": 49.28
+        },
+        {
+          "id": "gpuai",
+          "name": "GPU.ai",
+          "marketplace": true,
+          "reseller": true,
+          "offers_total": 57,
+          "offers_in_stock": 43,
+          "availability_pct": 75.44
+        },
+        {
+          "id": "gpuhub",
+          "name": "GPUhub",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 2,
+          "offers_in_stock": 2,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "gpuwerk",
+          "name": "GPUwerk",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 9,
+          "offers_in_stock": 1,
+          "availability_pct": 11.11
+        },
+        {
+          "id": "hostinger",
+          "name": "Hostinger",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 8,
+          "offers_in_stock": 6,
+          "availability_pct": 75.0
+        },
+        {
+          "id": "hotaisle",
+          "name": "Hot Aisle",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 1,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "huggingface",
+          "name": "Hugging Face",
+          "marketplace": false,
+          "reseller": true,
+          "offers_total": 8,
+          "offers_in_stock": 7,
+          "availability_pct": 87.5
+        },
+        {
+          "id": "hyperbolic",
+          "name": "Hyperbolic",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 3,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "hyperstack",
+          "name": "Hyperstack",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 11,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "imwt",
+          "name": "IMWT",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "ionet",
+          "name": "io.net",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 19,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "jarvislabs",
+          "name": "Jarvislabs",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 14,
+          "offers_in_stock": 8,
+          "availability_pct": 57.14
+        },
+        {
+          "id": "lambda",
+          "name": "Lambda",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 9,
+          "offers_in_stock": 6,
+          "availability_pct": 66.67
+        },
+        {
+          "id": "latitude",
+          "name": "Latitude.sh",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "lium",
+          "name": "Lium",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 88,
+          "offers_in_stock": 52,
+          "availability_pct": 59.09
+        },
+        {
+          "id": "lyceum",
+          "name": "Lyceum",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 14,
+          "offers_in_stock": 10,
+          "availability_pct": 71.43
+        },
+        {
+          "id": "massedcompute",
+          "name": "Massed Compute",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 14,
+          "offers_in_stock": 12,
+          "availability_pct": 85.71
+        },
+        {
+          "id": "matpool",
+          "name": "Matpool",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 13,
+          "offers_in_stock": 12,
+          "availability_pct": 92.31
+        },
+        {
+          "id": "meshive",
+          "name": "Meshive",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 8,
+          "offers_in_stock": 6,
+          "availability_pct": 75.0
+        },
+        {
+          "id": "azure",
+          "name": "Microsoft Azure",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 76,
+          "offers_in_stock": 30,
+          "availability_pct": 39.47
+        },
+        {
+          "id": "nebius",
+          "name": "Nebius",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 19,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "nebulablock",
+          "name": "Nebula Block",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 18,
+          "offers_in_stock": 13,
+          "availability_pct": 72.22
+        },
+        {
+          "id": "nosana",
+          "name": "Nosana",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 22,
+          "offers_in_stock": 15,
+          "availability_pct": 68.18
+        },
+        {
+          "id": "nova_cloud",
+          "name": "Nova Cloud",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 4,
+          "offers_in_stock": 1,
+          "availability_pct": 25.0
+        },
+        {
+          "id": "novita",
+          "name": "Novita AI",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 10,
+          "offers_in_stock": 2,
+          "availability_pct": 20.0
+        },
+        {
+          "id": "oblivus",
+          "name": "Oblivus",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 5,
+          "offers_in_stock": 3,
+          "availability_pct": 60.0
+        },
+        {
+          "id": "openrelay",
+          "name": "OpenRelay",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 33,
+          "offers_in_stock": 8,
+          "availability_pct": 24.24
+        },
+        {
+          "id": "paperspace",
+          "name": "Paperspace",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 8,
+          "offers_in_stock": 8,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "paraloncloud",
+          "name": "ParalonCloud",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 25,
+          "offers_in_stock": 5,
+          "availability_pct": 20.0
+        },
+        {
+          "id": "quantacloud",
+          "name": "QuantaCloud",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 9,
+          "offers_in_stock": 9,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "quickpod",
+          "name": "QuickPod",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 18,
+          "offers_in_stock": 8,
+          "availability_pct": 44.44
+        },
+        {
+          "id": "runcrate",
+          "name": "Runcrate",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 34,
+          "offers_in_stock": 28,
+          "availability_pct": 82.35
+        },
+        {
+          "id": "runpod",
+          "name": "RunPod",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 71,
+          "offers_in_stock": 39,
+          "availability_pct": 54.93
+        },
+        {
+          "id": "scaleway",
+          "name": "Scaleway",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 3,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "sesterce",
+          "name": "Sesterce",
+          "marketplace": false,
+          "reseller": true,
+          "offers_total": 28,
+          "offers_in_stock": 22,
+          "availability_pct": 78.57
+        },
+        {
+          "id": "spheron",
+          "name": "Spheron",
+          "marketplace": true,
+          "reseller": true,
+          "offers_total": 41,
+          "offers_in_stock": 39,
+          "availability_pct": 95.12
+        },
+        {
+          "id": "swissgpu",
+          "name": "SwissGPU",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 7,
+          "offers_in_stock": 1,
+          "availability_pct": 14.29
+        },
+        {
+          "id": "targon",
+          "name": "Targon",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 1,
+          "availability_pct": 33.33
+        },
+        {
+          "id": "theta",
+          "name": "Theta EdgeCloud",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 23,
+          "offers_in_stock": 19,
+          "availability_pct": 82.61
+        },
+        {
+          "id": "thunder",
+          "name": "Thunder Compute",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 3,
+          "offers_in_stock": 3,
+          "availability_pct": 100.0
+        },
+        {
+          "id": "trooper",
+          "name": "Trooper.AI",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 13,
+          "offers_in_stock": 5,
+          "availability_pct": 38.46
+        },
+        {
+          "id": "vast",
+          "name": "Vast.ai",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 179,
+          "offers_in_stock": 161,
+          "availability_pct": 89.94
+        },
+        {
+          "id": "verda",
+          "name": "Verda",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 26,
+          "offers_in_stock": 21,
+          "availability_pct": 80.77
+        },
+        {
+          "id": "voltagepark",
+          "name": "Voltage Park",
+          "marketplace": false,
+          "reseller": false,
+          "offers_total": 1,
+          "offers_in_stock": 0,
+          "availability_pct": 0.0
+        },
+        {
+          "id": "voltagegpu",
+          "name": "VoltageGPU",
+          "marketplace": true,
+          "reseller": false,
+          "offers_total": 86,
+          "offers_in_stock": 34,
+          "availability_pct": 39.53
         },
         {
           "id": "vultr",

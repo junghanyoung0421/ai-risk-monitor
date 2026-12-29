@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T23:05:19.550298+00:00",
+  "updated_at": "2026-12-29T22:58:57.671679+00:00",
   "source": "United Compute",
   "source_url": "https://unitedcompute.ai",
   "license": "CC BY 4.0",
@@ -11,7 +11,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -20,30 +20,18 @@
           "ticker": "UC-H100",
           "gpu_id": "h100-sxm-80gb",
           "gpu_name": "H100 SXM",
-          "value": 4.29,
-          "datacenter": 4.39,
-          "marketplace": 2.4,
-          "clouds": 17,
-          "change_24h": 0.14552736982643522,
-          "change_7d": 0.07518796992481191,
+          "value": 4.34,
+          "datacenter": 4.445,
+          "marketplace": 2.56,
+          "clouds": 18,
+          "change_24h": 0,
+          "change_7d": 0.2525252525252526,
           "constituents": [
             {
-              "provider_id": "vast",
-              "provider_name": "Vast.ai",
+              "provider_id": "clore",
+              "provider_name": "Clore.ai",
               "type": "marketplace",
-              "price_per_hour": 1.7356
-            },
-            {
-              "provider_id": "fluence",
-              "provider_name": "Fluence",
-              "type": "datacenter",
-              "price_per_hour": 2.0909
-            },
-            {
-              "provider_id": "lium",
-              "provider_name": "Lium",
-              "type": "marketplace",
-              "price_per_hour": 2.4
+              "price_per_hour": 0.5271
             },
             {
               "provider_id": "akash",
@@ -55,7 +43,13 @@
               "provider_id": "gcore",
               "provider_name": "Gcore",
               "type": "datacenter",
-              "price_per_hour": 3.0109
+              "price_per_hour": 3.0067
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 3.4053
             },
             {
               "provider_id": "massedcompute",
@@ -76,6 +70,12 @@
               "price_per_hour": 3.5
             },
             {
+              "provider_id": "fluence",
+              "provider_name": "Fluence",
+              "type": "datacenter",
+              "price_per_hour": 3.8016
+            },
+            {
               "provider_id": "daytona",
               "provider_name": "Daytona",
               "type": "datacenter",
@@ -86,6 +86,12 @@
               "provider_name": "RunPod",
               "type": "datacenter",
               "price_per_hour": 4.39
+            },
+            {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "type": "datacenter",
+              "price_per_hour": 4.5
             },
             {
               "provider_id": "everxcloud",
@@ -142,11 +148,6 @@
               "reason": "Reseller"
             },
             {
-              "provider_id": "clore",
-              "provider_name": "Clore.ai",
-              "reason": "No fresh data"
-            },
-            {
               "provider_id": "digitalocean",
               "provider_name": "DigitalOcean",
               "reason": "Sold out"
@@ -177,8 +178,8 @@
               "reason": "Sold out"
             },
             {
-              "provider_id": "nebius",
-              "provider_name": "Nebius",
+              "provider_id": "lium",
+              "provider_name": "Lium",
               "reason": "No fresh data"
             },
             {
@@ -214,102 +215,109 @@
           ],
           "daily": [
             {
+              "date": "2026-12-29",
+              "close": 4.34,
+              "high": 4.445,
+              "low": 4.14,
+              "clouds": 18
+            },
+            {
               "date": "2026-12-28",
-              "close": 4.29,
-              "high": 4.29,
-              "low": 3.745,
-              "clouds": 17
+              "close": 4.34,
+              "high": 4.34,
+              "low": 3.99,
+              "clouds": 18
             },
             {
               "date": "2026-12-27",
+              "close": 3.99,
+              "high": 4.29,
+              "low": 3.895,
+              "clouds": 17
+            },
+            {
+              "date": "2026-12-26",
+              "close": 3.745,
+              "high": 4.39,
+              "low": 3.5,
+              "clouds": 16
+            },
+            {
+              "date": "2026-12-25",
+              "close": 4.29,
+              "high": 4.29,
+              "low": 3.495,
+              "clouds": 17
+            },
+            {
+              "date": "2026-12-24",
+              "close": 3.495,
+              "high": 4.29,
+              "low": 3.495,
+              "clouds": 14
+            },
+            {
+              "date": "2026-12-23",
+              "close": 3.99,
+              "high": 4.29,
+              "low": 3.5,
+              "clouds": 17
+            },
+            {
+              "date": "2026-12-22",
+              "close": 3.745,
+              "high": 4.34,
+              "low": 3.46,
+              "clouds": 16
+            },
+            {
+              "date": "2026-12-21",
+              "close": 4.14,
+              "high": 4.29,
+              "low": 3.99,
+              "clouds": 16
+            },
+            {
+              "date": "2026-12-20",
+              "close": 4.14,
+              "high": 4.29,
+              "low": 3.5,
+              "clouds": 18
+            },
+            {
+              "date": "2026-12-19",
               "close": 3.745,
               "high": 3.99,
               "low": 3.5,
               "clouds": 16
             },
             {
-              "date": "2026-12-26",
-              "close": 3.5,
-              "high": 4.34,
-              "low": 3.495,
-              "clouds": 15
-            },
-            {
-              "date": "2026-12-25",
-              "close": 4.14,
-              "high": 4.14,
-              "low": 3.465,
-              "clouds": 16
-            },
-            {
-              "date": "2026-12-24",
-              "close": 3.49,
-              "high": 4.14,
-              "low": 3.49,
-              "clouds": 13
-            },
-            {
-              "date": "2026-12-23",
-              "close": 3.745,
-              "high": 4.14,
-              "low": 3.465,
-              "clouds": 16
-            },
-            {
-              "date": "2026-12-22",
-              "close": 3.5,
-              "high": 4.29,
-              "low": 3.43,
-              "clouds": 15
-            },
-            {
-              "date": "2026-12-21",
-              "close": 3.99,
-              "high": 4.14,
-              "low": 3.745,
-              "clouds": 15
-            },
-            {
-              "date": "2026-12-20",
-              "close": 3.99,
-              "high": 4.14,
-              "low": 3.495,
-              "clouds": 17
-            },
-            {
-              "date": "2026-12-19",
-              "close": 3.5,
-              "high": 3.8958,
-              "low": 3.495,
-              "clouds": 15
-            },
-            {
               "date": "2026-12-18",
-              "close": 3.8016,
-              "high": 3.8016,
-              "low": 3.495,
-              "clouds": 15
+              "close": 3.8958,
+              "high": 3.99,
+              "low": 3.5,
+              "clouds": 16
             },
             {
               "date": "2026-12-17",
-              "close": 3.495,
-              "high": 3.8958,
-              "low": 3.2905,
-              "clouds": 14
+              "close": 3.5,
+              "high": 3.99,
+              "low": 3.495,
+              "clouds": 15
             },
             {
               "date": "2026-12-16",
-              "close": 3.745,
-              "high": 3.745,
-              "low": 3.2905,
-              "clouds": 14
+              "close": 3.99,
+              "high": 3.99,
+              "low": 3.495,
+              "clouds": 15
             },
             {
               "date": "2026-12-15",
-              "close": 3.5,
+              "close": 3.745,
               "high": 4.29,
-              "low": 3.49,
-              "clouds": 13
+              "low": 3.495,
+              "clouds": 14
             },
             {
               "date": "2026-12-14",
@@ -497,7 +505,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -507,18 +515,12 @@
           "gpu_id": "h200-sxm-141gb",
           "gpu_name": "H200 SXM",
           "value": 5.14,
-          "datacenter": 5.14,
+          "datacenter": 5.29,
           "marketplace": 3.85,
           "clouds": 14,
-          "change_24h": 0.03733602421796167,
+          "change_24h": 0,
           "change_7d": 0.05112474437627812,
           "constituents": [
-            {
-              "provider_id": "vast",
-              "provider_name": "Vast.ai",
-              "type": "marketplace",
-              "price_per_hour": 3.1652
-            },
             {
               "provider_id": "hostinger",
               "provider_name": "Hostinger",
@@ -530,6 +532,12 @@
               "provider_name": "Fluence",
               "type": "datacenter",
               "price_per_hour": 3.5871
+            },
+            {
+              "provider_id": "vast",
+              "provider_name": "Vast.ai",
+              "type": "marketplace",
+              "price_per_hour": 3.7946
             },
             {
               "provider_id": "lium",
@@ -547,7 +555,7 @@
               "provider_id": "hyperbolic",
               "provider_name": "Hyperbolic",
               "type": "datacenter",
-              "price_per_hour": 4.79
+              "price_per_hour": 4.92
             },
             {
               "provider_id": "daytona",
@@ -560,6 +568,12 @@
               "provider_name": "RunPod",
               "type": "datacenter",
               "price_per_hour": 5.29
+            },
+            {
+              "provider_id": "nebius",
+              "provider_name": "Nebius",
+              "type": "datacenter",
+              "price_per_hour": 5.4
             },
             {
               "provider_id": "nebulablock",
@@ -590,12 +604,6 @@
               "provider_name": "QuantaCloud",
               "type": "datacenter",
               "price_per_hour": 8.01
-            },
-            {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
-              "type": "datacenter",
-              "price_per_hour": 11.51
             }
           ],
           "excluded": [
@@ -655,14 +663,14 @@
               "reason": "Sold out"
             },
             {
-              "provider_id": "nebius",
-              "provider_name": "Nebius",
-              "reason": "No fresh data"
-            },
-            {
               "provider_id": "paraloncloud",
               "provider_name": "ParalonCloud",
               "reason": "No fresh data"
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "Reseller"
             },
             {
               "provider_id": "sesterce",
@@ -682,66 +690,73 @@
           ],
           "daily": [
             {
+              "date": "2026-12-29",
+              "close": 5.14,
+              "high": 5.29,
+              "low": 4.99,
+              "clouds": 14
+            },
+            {
               "date": "2026-12-28",
               "close": 5.14,
               "high": 5.14,
-              "low": 4.85,
+              "low": 4.99,
               "clouds": 14
             },
             {
               "date": "2026-12-27",
-              "close": 4.955,
-              "high": 4.99,
-              "low": 4.85,
+              "close": 5.14,
+              "high": 5.29,
+              "low": 4.99,
               "clouds": 14
             },
             {
               "date": "2026-12-26",
-              "close": 4.885,
-              "high": 5.06,
+              "close": 4.955,
+              "high": 5.14,
               "low": 4.69,
               "clouds": 14
             },
             {
               "date": "2026-12-25",
-              "close": 5.06,
-              "high": 5.13,
-              "low": 4.92,
+              "close": 5.14,
+              "high": 5.29,
+              "low": 4.99,
               "clouds": 14
             },
             {
               "date": "2026-12-24",
-              "close": 5.135,
-              "high": 5.135,
-              "low": 4.85,
+              "close": 5.14,
+              "high": 5.29,
+              "low": 4.99,
               "clouds": 14
             },
             {
               "date": "2026-12-23",
               "close": 4.99,
               "high": 5.29,
-              "low": 4.83,
+              "low": 4.89,
               "clouds": 13
             },
             {
               "date": "2026-12-22",
-              "close": 4.93,
-              "high": 4.99,
-              "low": 4.82,
+              "close": 5.14,
+              "high": 5.14,
+              "low": 4.89,
               "clouds": 12
             },
             {
               "date": "2026-12-21",
               "close": 4.89,
-              "high": 4.99,
-              "low": 4.79,
+              "high": 5.29,
+              "low": 4.89,
               "clouds": 14
             },
             {
               "date": "2026-12-20",
-              "close": 4.93,
+              "close": 5.14,
               "high": 5.29,
-              "low": 4.83,
+              "low": 4.89,
               "clouds": 14
             },
             {
@@ -760,199 +775,199 @@
             },
             {
               "date": "2026-12-17",
-              "close": 4.72,
+              "close": 4.79,
               "high": 4.99,
               "low": 4.69,
               "clouds": 12
             },
             {
               "date": "2026-12-16",
-              "close": 4.92,
+              "close": 4.99,
               "high": 4.99,
-              "low": 4.83,
+              "low": 4.89,
               "clouds": 13
             },
             {
               "date": "2026-12-15",
-              "close": 4.83,
-              "high": 5,
+              "close": 4.89,
+              "high": 4.99,
               "low": 4.79,
               "clouds": 14
             },
             {
               "date": "2026-12-14",
-              "close": 4.87,
-              "high": 4.99,
-              "low": 4.69,
-              "clouds": 13
+              "close": 4.89,
+              "high": 4.89,
+              "low": 4.59,
+              "clouds": 12
             },
             {
               "date": "2026-12-13",
-              "close": 4.79,
-              "high": 5,
-              "low": 4.79,
-              "clouds": 13
+              "close": 4.69,
+              "high": 4.99,
+              "low": 4.69,
+              "clouds": 12
             },
             {
               "date": "2026-12-12",
-              "close": 4.99,
-              "high": 4.99,
-              "low": 4.6768,
-              "clouds": 13
+              "close": 4.89,
+              "high": 4.8974,
+              "low": 4.7334,
+              "clouds": 12
             },
             {
               "date": "2026-12-11",
-              "close": 4.69,
-              "high": 5.01,
-              "low": 4.59,
-              "clouds": 12
+              "close": 4.79,
+              "high": 5.14,
+              "low": 4.6075,
+              "clouds": 11
             },
             {
               "date": "2026-12-10",
               "close": 4.99,
-              "high": 5.025,
-              "low": 4.5988,
-              "clouds": 12
+              "high": 4.99,
+              "low": 4.6075,
+              "clouds": 11
             },
             {
               "date": "2026-12-09",
-              "close": 4.7387,
-              "high": 4.99,
-              "low": 4.2327,
-              "clouds": 12
+              "close": 4.6075,
+              "high": 4.9765,
+              "low": 3.8754,
+              "clouds": 11
             },
             {
               "date": "2026-12-08",
-              "close": 4.8974,
-              "high": 5.14,
-              "low": 4.59,
-              "clouds": 12
+              "close": 4.8048,
+              "high": 4.99,
+              "low": 4.5314,
+              "clouds": 11
             },
             {
               "date": "2026-12-07",
-              "close": 4.755,
-              "high": 4.99,
-              "low": 3.8231,
-              "clouds": 14
+              "close": 4.59,
+              "high": 4.92,
+              "low": 3.7866,
+              "clouds": 13
             },
             {
               "date": "2026-12-06",
-              "close": 4.59,
-              "high": 4.99,
-              "low": 4.54,
-              "clouds": 13
+              "close": 4.54,
+              "high": 4.955,
+              "low": 4.49,
+              "clouds": 12
             },
             {
               "date": "2026-12-05",
-              "close": 4.99,
-              "high": 4.99,
-              "low": 4.49,
-              "clouds": 13
+              "close": 4.79,
+              "high": 4.8048,
+              "low": 4.1566,
+              "clouds": 12
             },
             {
               "date": "2026-12-04",
-              "close": 4.59,
-              "high": 5.06,
-              "low": 4.54,
-              "clouds": 11
+              "close": 4.54,
+              "high": 4.99,
+              "low": 4.49,
+              "clouds": 10
             },
             {
               "date": "2026-12-03",
-              "close": 4.79,
-              "high": 5.06,
-              "low": 4.49,
-              "clouds": 12
+              "close": 4.59,
+              "high": 4.99,
+              "low": 4.4036,
+              "clouds": 11
             },
             {
               "date": "2026-12-02",
-              "close": 4.54,
-              "high": 5.06,
-              "low": 4.54,
-              "clouds": 12
+              "close": 4.49,
+              "high": 4.99,
+              "low": 4.195,
+              "clouds": 11
             },
             {
               "date": "2026-12-01",
-              "close": 4.54,
-              "high": 4.99,
-              "low": 4.195,
-              "clouds": 12
+              "close": 4.49,
+              "high": 4.92,
+              "low": 3.8,
+              "clouds": 11
             },
             {
               "date": "2026-11-30",
-              "close": 4.92,
-              "high": 4.955,
-              "low": 4.28,
-              "clouds": 11
+              "close": 4.755,
+              "high": 4.92,
+              "low": 4.1818,
+              "clouds": 10
             },
             {
               "date": "2026-11-29",
-              "close": 4.435,
-              "high": 5.029,
-              "low": 4.435,
-              "clouds": 10
+              "close": 4.59,
+              "high": 5.115,
+              "low": 4.59,
+              "clouds": 9
             },
             {
               "date": "2026-11-28",
-              "close": 4.99,
-              "high": 5.179,
-              "low": 4.385,
-              "clouds": 11
-            },
-            {
-              "date": "2026-11-27",
-              "close": 4.59,
-              "high": 5.29,
-              "low": 4.28,
-              "clouds": 11
-            },
-            {
-              "date": "2026-11-26",
-              "close": 5.068,
-              "high": 5.159,
-              "low": 4.59,
-              "clouds": 11
-            },
-            {
-              "date": "2026-11-25",
-              "close": 4.99,
-              "high": 5.2643,
-              "low": 4.435,
-              "clouds": 11
-            },
-            {
-              "date": "2026-11-24",
-              "close": 5.12,
-              "high": 5.2572,
-              "low": 4.24,
-              "clouds": 12
-            },
-            {
-              "date": "2026-11-23",
-              "close": 4.755,
-              "high": 5.14,
-              "low": 4.28,
+              "close": 4.8354,
+              "high": 5.068,
+              "low": 4.49,
               "clouds": 10
             },
             {
-              "date": "2026-11-22",
-              "close": 4.28,
-              "high": 4.99,
+              "date": "2026-11-27",
+              "close": 4.54,
+              "high": 5.179,
               "low": 4.14,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-26",
+              "close": 5.029,
+              "high": 5.179,
+              "low": 4.59,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-25",
+              "close": 5.14,
+              "high": 5.29,
+              "low": 4.59,
+              "clouds": 10
+            },
+            {
+              "date": "2026-11-24",
+              "close": 4.99,
+              "high": 5.2643,
+              "low": 4.2,
               "clouds": 11
+            },
+            {
+              "date": "2026-11-23",
+              "close": 4.92,
+              "high": 4.99,
+              "low": 4.245,
+              "clouds": 9
+            },
+            {
+              "date": "2026-11-22",
+              "close": 4.245,
+              "high": 4.79,
+              "low": 4,
+              "clouds": 10
             },
             {
               "date": "2026-11-21",
-              "close": 4.49,
-              "high": 5.14,
-              "low": 4.49,
-              "clouds": 11
+              "close": 4.2805,
+              "high": 4.99,
+              "low": 4.2805,
+              "clouds": 10
             },
             {
               "date": "2026-11-20",
-              "close": 5.14,
-              "high": 5.14,
-              "low": 4.54,
-              "clouds": 12
+              "close": 4.99,
+              "high": 4.99,
+              "low": 4.49,
+              "clouds": 11
             }
           ],
           "url": "https://unitedcompute.ai/gpu-price-index/h200"
@@ -965,7 +980,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -977,9 +992,9 @@
           "value": 9.029,
           "datacenter": 9.029,
           "marketplace": null,
-          "clouds": 9,
-          "change_24h": -0.03997873471557678,
-          "change_7d": -0.15656235404016816,
+          "clouds": 11,
+          "change_24h": 0.0021643820411787473,
+          "change_7d": -0.054059717129387064,
           "constituents": [
             {
               "provider_id": "vast",
@@ -1000,6 +1015,12 @@
               "price_per_hour": 7.97
             },
             {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 7.99
+            },
+            {
               "provider_id": "runpod",
               "provider_name": "RunPod",
               "type": "datacenter",
@@ -1010,6 +1031,12 @@
               "provider_name": "Verda",
               "type": "datacenter",
               "price_per_hour": 9.029
+            },
+            {
+              "provider_id": "quantacloud",
+              "provider_name": "QuantaCloud",
+              "type": "datacenter",
+              "price_per_hour": 9.06
             },
             {
               "provider_id": "fluence",
@@ -1024,16 +1051,16 @@
               "price_per_hour": 10.89
             },
             {
+              "provider_id": "cloudgpu",
+              "provider_name": "CloudGPU",
+              "type": "datacenter",
+              "price_per_hour": 11.7
+            },
+            {
               "provider_id": "everxcloud",
               "provider_name": "EverXCloud",
               "type": "datacenter",
               "price_per_hour": 12.1
-            },
-            {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
-              "type": "datacenter",
-              "price_per_hour": 14
             }
           ],
           "excluded": [
@@ -1041,11 +1068,6 @@
               "provider_id": "aquanode",
               "provider_name": "Aquanode",
               "reason": "Reseller"
-            },
-            {
-              "provider_id": "cloudgpu",
-              "provider_name": "CloudGPU",
-              "reason": "Sold out"
             },
             {
               "provider_id": "deepinfra",
@@ -1093,6 +1115,11 @@
               "reason": "No fresh data"
             },
             {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "Reseller"
+            },
+            {
               "provider_id": "sesterce",
               "provider_name": "Sesterce",
               "reason": "Reseller"
@@ -1110,107 +1137,114 @@
           ],
           "daily": [
             {
-              "date": "2026-12-28",
+              "date": "2026-12-29",
               "close": 9.029,
-              "high": 9.9944,
-              "low": 9.029,
-              "clouds": 9
+              "high": 9.0445,
+              "low": 9.0095,
+              "clouds": 11
             },
             {
-              "date": "2026-12-27",
-              "close": 9.405,
-              "high": 9.9944,
-              "low": 9.405,
-              "clouds": 9
-            },
-            {
-              "date": "2026-12-26",
-              "close": 9.9944,
-              "high": 9.9944,
-              "low": 9.405,
+              "date": "2026-12-28",
+              "close": 9.0095,
+              "high": 9.405,
+              "low": 9.0095,
               "clouds": 8
             },
             {
-              "date": "2026-12-25",
+              "date": "2026-12-27",
+              "close": 9.1975,
+              "high": 9.405,
+              "low": 9.1975,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-26",
               "close": 9.405,
-              "high": 10.5838,
+              "high": 9.405,
+              "low": 9.1975,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-25",
+              "close": 9.1975,
+              "high": 9.9944,
+              "low": 8.48,
+              "clouds": 8
+            },
+            {
+              "date": "2026-12-24",
+              "close": 9.405,
+              "high": 10.1904,
+              "low": 9.1975,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-23",
+              "close": 9.797,
+              "high": 9.797,
               "low": 8.99,
               "clouds": 9
             },
             {
-              "date": "2026-12-24",
-              "close": 9.9944,
-              "high": 10.5838,
-              "low": 9.405,
-              "clouds": 8
-            },
-            {
-              "date": "2026-12-23",
-              "close": 10.1904,
-              "high": 10.1904,
-              "low": 8.785,
-              "clouds": 10
-            },
-            {
               "date": "2026-12-22",
-              "close": 10.1,
-              "high": 10.52,
-              "low": 8.785,
-              "clouds": 11
+              "close": 9.545,
+              "high": 9.755,
+              "low": 8.48,
+              "clouds": 10
             },
             {
               "date": "2026-12-21",
-              "close": 10.705,
-              "high": 10.76,
-              "low": 8.785,
-              "clouds": 12
-            },
-            {
-              "date": "2026-12-20",
-              "close": 8.99,
-              "high": 10.89,
-              "low": 8.785,
+              "close": 10.52,
+              "high": 10.63,
+              "low": 8.99,
               "clouds": 11
             },
             {
-              "date": "2026-12-19",
-              "close": 10.815,
-              "high": 10.815,
-              "low": 8.48,
+              "date": "2026-12-20",
+              "close": 9.81,
+              "high": 10.76,
+              "low": 8.99,
               "clouds": 10
             },
             {
+              "date": "2026-12-19",
+              "close": 10.74,
+              "high": 10.74,
+              "low": 7.97,
+              "clouds": 9
+            },
+            {
               "date": "2026-12-18",
-              "close": 8.785,
-              "high": 10.815,
-              "low": 8.785,
-              "clouds": 12
+              "close": 8.99,
+              "high": 10.74,
+              "low": 8.8714,
+              "clouds": 11
             },
             {
               "date": "2026-12-17",
-              "close": 9.36,
+              "close": 8.99,
               "high": 10.2152,
-              "low": 8.785,
-              "clouds": 12
+              "low": 8.99,
+              "clouds": 11
             },
             {
               "date": "2026-12-16",
-              "close": 8.785,
-              "high": 9.73,
+              "close": 8.99,
+              "high": 9.355,
               "low": 8.48,
-              "clouds": 12
+              "clouds": 11
             },
             {
               "date": "2026-12-15",
-              "close": 9.145,
+              "close": 8.99,
               "high": 9.355,
               "low": 7.97,
-              "clouds": 12
+              "clouds": 11
             },
             {
               "date": "2026-12-14",
               "close": 8.89,
-              "high": 9.145,
+              "high": 8.99,
               "low": 7.49,
               "clouds": 9
             },
@@ -1251,17 +1285,17 @@
             },
             {
               "date": "2026-12-08",
-              "close": 8.86,
+              "close": 8.99,
               "high": 10.44,
               "low": 7.5021,
-              "clouds": 10
+              "clouds": 9
             },
             {
               "date": "2026-12-07",
-              "close": 8.01,
-              "high": 9.6903,
-              "low": 8.01,
-              "clouds": 11
+              "close": 8.2461,
+              "high": 9.715,
+              "low": 7.5021,
+              "clouds": 10
             },
             {
               "date": "2026-12-06",
@@ -1279,108 +1313,108 @@
             },
             {
               "date": "2026-12-04",
-              "close": 8.99,
+              "close": 8.6336,
               "high": 9.69,
-              "low": 7.5021,
-              "clouds": 11
+              "low": 7.4961,
+              "clouds": 10
             },
             {
               "date": "2026-12-03",
-              "close": 8.035,
+              "close": 7.49,
               "high": 9.3402,
-              "low": 8.035,
-              "clouds": 8
+              "low": 7.49,
+              "clouds": 7
             },
             {
               "date": "2026-12-02",
-              "close": 8.6336,
+              "close": 8.2771,
               "high": 9.6903,
-              "low": 7.49,
-              "clouds": 10
+              "low": 7.435,
+              "clouds": 9
             },
             {
               "date": "2026-12-01",
               "close": 8.2461,
               "high": 9.6903,
-              "low": 7.49,
+              "low": 7.435,
               "clouds": 6
             },
             {
               "date": "2026-11-30",
-              "close": 8.11,
-              "high": 9.2965,
-              "low": 7.49,
-              "clouds": 8
-            },
-            {
-              "date": "2026-11-29",
-              "close": 7.5021,
-              "high": 9.075,
-              "low": 7.4961,
+              "close": 7.49,
+              "high": 9.603,
+              "low": 7.1011,
               "clouds": 7
             },
             {
+              "date": "2026-11-29",
+              "close": 7.4961,
+              "high": 8.99,
+              "low": 7.49,
+              "clouds": 6
+            },
+            {
               "date": "2026-11-28",
-              "close": 8.2461,
+              "close": 7.5021,
               "high": 9.603,
-              "low": 7.4961,
-              "clouds": 10
+              "low": 7.49,
+              "clouds": 9
             },
             {
               "date": "2026-11-27",
-              "close": 9.0653,
-              "high": 9.603,
+              "close": 9.0277,
+              "high": 9.2965,
               "low": 7.435,
-              "clouds": 11
+              "clouds": 10
             },
             {
               "date": "2026-11-26",
               "close": 7.49,
-              "high": 8.99,
-              "low": 7.435,
+              "high": 8.24,
+              "low": 7.38,
               "clouds": 7
             },
             {
               "date": "2026-11-25",
-              "close": 8.24,
-              "high": 8.24,
-              "low": 7.0735,
-              "clouds": 8
+              "close": 7.49,
+              "high": 7.74,
+              "low": 7.062,
+              "clouds": 7
             },
             {
               "date": "2026-11-24",
-              "close": 7.4961,
-              "high": 9.16,
+              "close": 7.49,
+              "high": 8.749,
               "low": 6.9221,
-              "clouds": 8
+              "clouds": 7
             },
             {
               "date": "2026-11-23",
-              "close": 7.5021,
-              "high": 8.749,
-              "low": 7.38,
-              "clouds": 7
-            },
-            {
-              "date": "2026-11-22",
-              "close": 8.8179,
-              "high": 8.8179,
-              "low": 7.38,
-              "clouds": 10
-            },
-            {
-              "date": "2026-11-21",
-              "close": 7.5432,
-              "high": 8.79,
-              "low": 7.38,
+              "close": 7.4418,
+              "high": 7.99,
+              "low": 7.1511,
               "clouds": 6
             },
             {
-              "date": "2026-11-20",
-              "close": 7.5021,
+              "date": "2026-11-22",
+              "close": 8.1278,
+              "high": 8.1278,
+              "low": 7.0964,
+              "clouds": 9
+            },
+            {
+              "date": "2026-11-21",
+              "close": 7.0964,
               "high": 7.99,
-              "low": 7.5021,
-              "clouds": 7
+              "low": 7.0964,
+              "clouds": 5
+            },
+            {
+              "date": "2026-11-20",
+              "close": 7.4411,
+              "high": 7.685,
+              "low": 7.38,
+              "clouds": 6
             }
           ],
           "url": "https://unitedcompute.ai/gpu-price-index/b200"
@@ -1393,7 +1427,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -1402,12 +1436,12 @@
           "ticker": "UC-B300",
           "gpu_id": "b300-sxm-288gb",
           "gpu_name": "B300",
-          "value": 13.093,
-          "datacenter": 13.67,
+          "value": 13.67,
+          "datacenter": 13.685,
           "marketplace": null,
           "clouds": 7,
-          "change_24h": 0,
-          "change_7d": 0.510690096805086,
+          "change_24h": 0.1231154746744445,
+          "change_7d": 0.48795593821771854,
           "constituents": [
             {
               "provider_id": "vast",
@@ -1422,12 +1456,6 @@
               "price_per_hour": 9.29
             },
             {
-              "provider_id": "lium",
-              "provider_name": "Lium",
-              "type": "marketplace",
-              "price_per_hour": 11.25
-            },
-            {
               "provider_id": "fluence",
               "provider_name": "Fluence",
               "type": "datacenter",
@@ -1440,16 +1468,22 @@
               "price_per_hour": 13.67
             },
             {
+              "provider_id": "quantacloud",
+              "provider_name": "QuantaCloud",
+              "type": "datacenter",
+              "price_per_hour": 13.7
+            },
+            {
+              "provider_id": "cloudgpu",
+              "provider_name": "CloudGPU",
+              "type": "datacenter",
+              "price_per_hour": 19.42
+            },
+            {
               "provider_id": "everxcloud",
               "provider_name": "EverXCloud",
               "type": "datacenter",
               "price_per_hour": 19.99
-            },
-            {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
-              "type": "datacenter",
-              "price_per_hour": 20.09
             }
           ],
           "excluded": [
@@ -1467,11 +1501,6 @@
               "provider_id": "clore",
               "provider_name": "Clore.ai",
               "reason": "No fresh data"
-            },
-            {
-              "provider_id": "cloudgpu",
-              "provider_name": "CloudGPU",
-              "reason": "Sold out"
             },
             {
               "provider_id": "daytona",
@@ -1499,6 +1528,11 @@
               "reason": "Sold out"
             },
             {
+              "provider_id": "lium",
+              "provider_name": "Lium",
+              "reason": "Sold out"
+            },
+            {
               "provider_id": "lyceum",
               "provider_name": "Lyceum",
               "reason": "Sold out"
@@ -1512,6 +1546,11 @@
               "provider_id": "paraloncloud",
               "provider_name": "ParalonCloud",
               "reason": "No fresh data"
+            },
+            {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "Reseller"
             },
             {
               "provider_id": "sesterce",
@@ -1531,88 +1570,95 @@
           ],
           "daily": [
             {
+              "date": "2026-12-29",
+              "close": 13.67,
+              "high": 13.7,
+              "low": 9.29,
+              "clouds": 7
+            },
+            {
               "date": "2026-12-28",
-              "close": 13.093,
-              "high": 14.8221,
-              "low": 11.1915,
+              "close": 11.25,
+              "high": 14.24,
+              "low": 9.29,
               "clouds": 7
             },
             {
               "date": "2026-12-27",
-              "close": 13.093,
-              "high": 14.24,
-              "low": 9.14,
-              "clouds": 7
+              "close": 11.5415,
+              "high": 11.615,
+              "low": 8.99,
+              "clouds": 6
             },
             {
               "date": "2026-12-26",
-              "close": 9.14,
-              "high": 9.29,
-              "low": 9.14,
-              "clouds": 8
+              "close": 8.99,
+              "high": 9.14,
+              "low": 8.99,
+              "clouds": 7
             },
             {
               "date": "2026-12-25",
-              "close": 9.64,
-              "high": 9.99,
-              "low": 9.14,
-              "clouds": 8
+              "close": 9.29,
+              "high": 9.64,
+              "low": 8.99,
+              "clouds": 7
             },
             {
               "date": "2026-12-24",
-              "close": 9.29,
-              "high": 9.3854,
-              "low": 9.14,
-              "clouds": 9
-            },
-            {
-              "date": "2026-12-23",
-              "close": 9.3854,
-              "high": 11.5205,
-              "low": 9.29,
-              "clouds": 9
-            },
-            {
-              "date": "2026-12-22",
-              "close": 9.3372,
-              "high": 12.49,
+              "close": 9.14,
+              "high": 9.3377,
               "low": 8.99,
               "clouds": 8
             },
             {
-              "date": "2026-12-21",
-              "close": 8.6669,
-              "high": 9.38,
-              "low": 8.6669,
+              "date": "2026-12-23",
+              "close": 9.3377,
+              "high": 9.5216,
+              "low": 9.14,
               "clouds": 8
+            },
+            {
+              "date": "2026-12-22",
+              "close": 9.29,
+              "high": 9.99,
+              "low": 8.6669,
+              "clouds": 7
+            },
+            {
+              "date": "2026-12-21",
+              "close": 8.3438,
+              "high": 9.3377,
+              "low": 8.3438,
+              "clouds": 7
             },
             {
               "date": "2026-12-20",
-              "close": 9.29,
-              "high": 11.5,
-              "low": 9.29,
-              "clouds": 9
+              "close": 9.14,
+              "high": 10.4427,
+              "low": 9.14,
+              "clouds": 8
             },
             {
               "date": "2026-12-19",
-              "close": 9.29,
-              "high": 9.4377,
-              "low": 9.14,
-              "clouds": 9
+              "close": 9.14,
+              "high": 9.3854,
+              "low": 8.99,
+              "clouds": 8
             },
             {
               "date": "2026-12-18",
-              "close": 9.3854,
-              "high": 11.2392,
-              "low": 9.14,
-              "clouds": 9
+              "close": 9.3377,
+              "high": 9.4427,
+              "low": 8.99,
+              "clouds": 8
             },
             {
               "date": "2026-12-17",
-              "close": 10.4391,
-              "high": 10.9391,
+              "close": 9.3781,
+              "high": 9.3781,
               "low": 8.6214,
-              "clouds": 8
+              "clouds": 7
             },
             {
               "date": "2026-12-16",
@@ -1659,93 +1705,93 @@
             {
               "date": "2026-12-10",
               "close": 9.14,
-              "high": 10.7716,
+              "high": 10.6466,
               "low": 9.14,
               "clouds": 6
             },
             {
               "date": "2026-12-09",
               "close": 9.29,
-              "high": 11.5532,
+              "high": 11.3216,
               "low": 9.14,
               "clouds": 7
             },
             {
               "date": "2026-12-08",
-              "close": 10.2032,
-              "high": 10.9729,
+              "close": 9.7466,
+              "high": 10.3271,
               "low": 8.99,
-              "clouds": 7
+              "clouds": 6
             },
             {
               "date": "2026-12-07",
               "close": 8.99,
-              "high": 9.595,
-              "low": 8.855,
+              "high": 9.29,
+              "low": 8.99,
               "clouds": 5
             },
             {
               "date": "2026-12-06",
-              "close": 9.595,
-              "high": 9.595,
-              "low": 9.14,
-              "clouds": 8
+              "close": 9.29,
+              "high": 9.29,
+              "low": 8.99,
+              "clouds": 7
             },
             {
               "date": "2026-12-05",
-              "close": 9.14,
-              "high": 9.595,
-              "low": 8.99,
-              "clouds": 8
+              "close": 8.99,
+              "high": 9.29,
+              "low": 8.8966,
+              "clouds": 7
             },
             {
               "date": "2026-12-04",
-              "close": 9.595,
-              "high": 9.9,
-              "low": 9.14,
-              "clouds": 8
+              "close": 9.29,
+              "high": 9.595,
+              "low": 8.99,
+              "clouds": 7
             },
             {
               "date": "2026-12-03",
-              "close": 9.14,
+              "close": 8.99,
               "high": 10.49,
-              "low": 9.14,
-              "clouds": 8
+              "low": 8.99,
+              "clouds": 7
             },
             {
               "date": "2026-12-02",
-              "close": 10.3271,
+              "close": 10.1136,
               "high": 10.49,
-              "low": 9.9032,
-              "clouds": 7
-            },
-            {
-              "date": "2026-12-01",
-              "close": 9.9514,
-              "high": 10.49,
-              "low": 8.99,
-              "clouds": 7
-            },
-            {
-              "date": "2026-11-30",
-              "close": 9.9396,
-              "high": 10.195,
-              "low": 9.9,
-              "clouds": 7
-            },
-            {
-              "date": "2026-11-29",
-              "close": 10.195,
-              "high": 10.2148,
-              "low": 9.2198,
+              "low": 9.4466,
               "clouds": 6
             },
             {
-              "date": "2026-11-28",
-              "close": 9.9396,
+              "date": "2026-12-01",
+              "close": 9.9257,
+              "high": 10.195,
+              "low": 8.8966,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-30",
+              "close": 9.9198,
+              "high": 9.9198,
+              "low": 9.4648,
+              "clouds": 6
+            },
+            {
+              "date": "2026-11-29",
+              "close": 9.9,
               "high": 9.9396,
-              "low": 8.99,
-              "clouds": 7
+              "low": 9.6896,
+              "clouds": 5
+            },
+            {
+              "date": "2026-11-28",
+              "close": 9.9198,
+              "high": 9.9198,
+              "low": 9.3398,
+              "clouds": 6
             },
             {
               "date": "2026-11-27",
@@ -1764,37 +1810,37 @@
             {
               "date": "2026-11-25",
               "close": 9.9396,
-              "high": 10.5257,
+              "high": 9.9396,
               "low": 9.9,
               "clouds": 5
             },
             {
               "date": "2026-11-24",
-              "close": 10.1951,
-              "high": 14.69,
-              "low": 9.9198,
-              "clouds": 6
+              "close": 9.9396,
+              "high": 12.41,
+              "low": 9.9,
+              "clouds": 5
             },
             {
               "date": "2026-11-23",
               "close": null,
-              "high": 9.9396,
+              "high": 9.9,
               "low": 9.9,
               "clouds": 2
             },
             {
               "date": "2026-11-22",
-              "close": 9.9198,
-              "high": 11.0904,
-              "low": 9.7203,
-              "clouds": 6
+              "close": 9.9,
+              "high": 10.5,
+              "low": 8.99,
+              "clouds": 5
             },
             {
               "date": "2026-11-21",
-              "close": 9.7203,
-              "high": 12.8233,
+              "close": 8.99,
+              "high": 11.99,
               "low": 8.99,
-              "clouds": 6
+              "clouds": 5
             }
           ],
           "url": "https://unitedcompute.ai/gpu-price-index/b300"
@@ -1807,7 +1853,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -1816,12 +1862,12 @@
           "ticker": "UC-A100",
           "gpu_id": "a100-sxm-80gb",
           "gpu_name": "A100 SXM 80GB",
-          "value": 1.485,
+          "value": 1.52,
           "datacenter": 1.5731,
           "marketplace": 1.07,
           "clouds": 14,
-          "change_24h": -0.04193548387096768,
-          "change_7d": -0.056004068399974516,
+          "change_24h": -0.01935483870967747,
+          "change_7d": 0,
           "constituents": [
             {
               "provider_id": "lium",
@@ -1848,12 +1894,6 @@
               "price_per_hour": 1.1
             },
             {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
-              "type": "datacenter",
-              "price_per_hour": 1.16
-            },
-            {
               "provider_id": "runpod",
               "provider_name": "RunPod",
               "type": "marketplace",
@@ -1864,6 +1904,12 @@
               "provider_name": "Massed Compute",
               "type": "datacenter",
               "price_per_hour": 1.42
+            },
+            {
+              "provider_id": "jarvislabs",
+              "provider_name": "Jarvislabs",
+              "type": "datacenter",
+              "price_per_hour": 1.49
             },
             {
               "provider_id": "quantacloud",
@@ -1945,11 +1991,6 @@
               "reason": "Sold out"
             },
             {
-              "provider_id": "jarvislabs",
-              "provider_name": "Jarvislabs",
-              "reason": "Sold out"
-            },
-            {
               "provider_id": "lyceum",
               "provider_name": "Lyceum",
               "reason": "Sold out"
@@ -1965,6 +2006,11 @@
               "reason": "No fresh data"
             },
             {
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "Reseller"
+            },
+            {
               "provider_id": "sesterce",
               "provider_name": "Sesterce",
               "reason": "Reseller"
@@ -1977,277 +2023,284 @@
           ],
           "daily": [
             {
-              "date": "2026-12-28",
-              "close": 1.485,
-              "high": 1.55,
+              "date": "2026-12-29",
+              "close": 1.52,
+              "high": 1.5616,
               "low": 1.42,
               "clouds": 14
+            },
+            {
+              "date": "2026-12-28",
+              "close": 1.55,
+              "high": 1.5616,
+              "low": 1.42,
+              "clouds": 13
             },
             {
               "date": "2026-12-27",
-              "close": 1.55,
-              "high": 1.5616,
-              "low": 1.405,
-              "clouds": 13
+              "close": 1.485,
+              "high": 1.55,
+              "low": 1.42,
+              "clouds": 12
             },
             {
               "date": "2026-12-26",
-              "close": 1.485,
+              "close": 1.55,
               "high": 1.55,
-              "low": 1.405,
-              "clouds": 14
+              "low": 1.42,
+              "clouds": 13
             },
             {
               "date": "2026-12-25",
-              "close": 1.55,
-              "high": 1.5616,
-              "low": 1.42,
-              "clouds": 13
+              "close": 1.5,
+              "high": 1.55,
+              "low": 1.485,
+              "clouds": 12
             },
             {
               "date": "2026-12-24",
-              "close": 1.47,
+              "close": 1.51,
               "high": 1.5616,
-              "low": 1.445,
-              "clouds": 13
+              "low": 1.47,
+              "clouds": 12
             },
             {
               "date": "2026-12-23",
-              "close": 1.52,
-              "high": 1.5916,
-              "low": 1.42,
-              "clouds": 16
-            },
-            {
-              "date": "2026-12-22",
-              "close": 1.485,
+              "close": 1.55,
               "high": 1.5731,
-              "low": 1.39,
-              "clouds": 14
-            },
-            {
-              "date": "2026-12-21",
-              "close": 1.5731,
-              "high": 1.5916,
-              "low": 1.42,
+              "low": 1.485,
               "clouds": 15
             },
             {
-              "date": "2026-12-20",
-              "close": 1.49,
+              "date": "2026-12-22",
+              "close": 1.55,
               "high": 1.5616,
-              "low": 1.39,
-              "clouds": 17
+              "low": 1.405,
+              "clouds": 13
             },
             {
-              "date": "2026-12-19",
-              "close": 1.52,
+              "date": "2026-12-21",
+              "close": 1.5616,
               "high": 1.5731,
-              "low": 1.39,
+              "low": 1.455,
               "clouds": 14
             },
             {
-              "date": "2026-12-18",
-              "close": 1.485,
-              "high": 1.5616,
-              "low": 1.39,
-              "clouds": 16
-            },
-            {
-              "date": "2026-12-17",
+              "date": "2026-12-20",
               "close": 1.52,
-              "high": 1.5731,
+              "high": 1.5616,
               "low": 1.405,
               "clouds": 16
             },
             {
-              "date": "2026-12-16",
-              "close": 1.55,
-              "high": 1.69,
-              "low": 1.55,
+              "date": "2026-12-19",
+              "close": 1.49,
+              "high": 1.5616,
+              "low": 1.405,
+              "clouds": 13
+            },
+            {
+              "date": "2026-12-18",
+              "close": 1.42,
+              "high": 1.5731,
+              "low": 1.405,
               "clouds": 15
+            },
+            {
+              "date": "2026-12-17",
+              "close": 1.49,
+              "high": 1.5616,
+              "low": 1.42,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-16",
+              "close": 1.52,
+              "high": 1.65,
+              "low": 1.52,
+              "clouds": 14
             },
             {
               "date": "2026-12-15",
-              "close": 1.5916,
-              "high": 1.68,
-              "low": 1.5616,
-              "clouds": 14
+              "close": 1.5731,
+              "high": 1.6266,
+              "low": 1.55,
+              "clouds": 13
             },
             {
               "date": "2026-12-14",
-              "close": 1.7,
-              "high": 1.7,
-              "low": 1.49,
-              "clouds": 12
+              "close": 1.68,
+              "high": 1.68,
+              "low": 1.52,
+              "clouds": 11
             },
             {
               "date": "2026-12-13",
-              "close": 1.5731,
-              "high": 1.5916,
-              "low": 1.52,
-              "clouds": 13
-            },
-            {
-              "date": "2026-12-12",
-              "close": 1.5731,
-              "high": 1.61,
-              "low": 1.52,
-              "clouds": 13
-            },
-            {
-              "date": "2026-12-11",
-              "close": 1.5731,
-              "high": 1.5916,
-              "low": 1.49,
-              "clouds": 13
-            },
-            {
-              "date": "2026-12-10",
               "close": 1.5616,
-              "high": 1.5916,
+              "high": 1.5731,
               "low": 1.49,
               "clouds": 12
             },
             {
-              "date": "2026-12-09",
-              "close": 1.52,
+              "date": "2026-12-12",
+              "close": 1.5616,
+              "high": 1.58,
+              "low": 1.485,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-11",
+              "close": 1.5616,
+              "high": 1.5731,
+              "low": 1.52,
+              "clouds": 12
+            },
+            {
+              "date": "2026-12-10",
+              "close": 1.55,
               "high": 1.5731,
               "low": 1.49,
-              "clouds": 14
+              "clouds": 11
+            },
+            {
+              "date": "2026-12-09",
+              "close": 1.55,
+              "high": 1.5731,
+              "low": 1.52,
+              "clouds": 13
             },
             {
               "date": "2026-12-08",
-              "close": 1.55,
+              "close": 1.5616,
               "high": 1.5616,
-              "low": 1.46,
-              "clouds": 15
+              "low": 1.49,
+              "clouds": 14
             },
             {
               "date": "2026-12-07",
               "close": 1.55,
-              "high": 1.5616,
-              "low": 1.42,
-              "clouds": 13
+              "high": 1.55,
+              "low": 1.485,
+              "clouds": 12
             },
             {
               "date": "2026-12-06",
               "close": 1.55,
               "high": 1.55,
-              "low": 1.49,
-              "clouds": 14
+              "low": 1.455,
+              "clouds": 13
             },
             {
               "date": "2026-12-05",
               "close": 1.55,
               "high": 1.55,
-              "low": 1.42,
-              "clouds": 14
+              "low": 1.455,
+              "clouds": 13
             },
             {
               "date": "2026-12-04",
-              "close": 1.55,
-              "high": 1.5731,
-              "low": 1.49,
-              "clouds": 15
+              "close": 1.52,
+              "high": 1.5616,
+              "low": 1.485,
+              "clouds": 14
             },
             {
               "date": "2026-12-03",
               "close": 1.55,
-              "high": 1.5616,
+              "high": 1.55,
               "low": 1.42,
-              "clouds": 13
+              "clouds": 12
             },
             {
               "date": "2026-12-02",
-              "close": 1.52,
-              "high": 1.5731,
-              "low": 1.52,
-              "clouds": 14
-            },
-            {
-              "date": "2026-12-01",
-              "close": 1.52,
+              "close": 1.49,
               "high": 1.5616,
-              "low": 1.49,
-              "clouds": 14
-            },
-            {
-              "date": "2026-11-30",
-              "close": 1.5,
-              "high": 1.55,
-              "low": 1.49,
+              "low": 1.485,
               "clouds": 13
             },
             {
-              "date": "2026-11-29",
-              "close": 1.5616,
-              "high": 1.5616,
-              "low": 1.46,
-              "clouds": 14
-            },
-            {
-              "date": "2026-11-28",
+              "date": "2026-12-01",
               "close": 1.49,
               "high": 1.55,
-              "low": 1.42,
-              "clouds": 17
+              "low": 1.455,
+              "clouds": 13
             },
             {
-              "date": "2026-11-27",
+              "date": "2026-11-30",
+              "close": 1.495,
+              "high": 1.55,
+              "low": 1.455,
+              "clouds": 12
+            },
+            {
+              "date": "2026-11-29",
               "close": 1.55,
               "high": 1.55,
               "low": 1.46,
-              "clouds": 15
+              "clouds": 13
+            },
+            {
+              "date": "2026-11-28",
+              "close": 1.495,
+              "high": 1.55,
+              "low": 1.42,
+              "clouds": 16
+            },
+            {
+              "date": "2026-11-27",
+              "close": 1.525,
+              "high": 1.525,
+              "low": 1.42,
+              "clouds": 14
             },
             {
               "date": "2026-11-26",
-              "close": 1.46,
-              "high": 1.55,
-              "low": 1.455,
-              "clouds": 14
+              "close": 1.42,
+              "high": 1.525,
+              "low": 1.42,
+              "clouds": 13
             },
             {
               "date": "2026-11-25",
-              "close": 1.5,
-              "high": 1.5616,
-              "low": 1.44,
-              "clouds": 15
+              "close": 1.495,
+              "high": 1.55,
+              "low": 1.39,
+              "clouds": 14
             },
             {
               "date": "2026-11-24",
-              "close": 1.525,
-              "high": 1.55,
+              "close": 1.5,
+              "high": 1.534,
               "low": 1.5,
-              "clouds": 14
+              "clouds": 13
             },
             {
               "date": "2026-11-23",
               "close": 1.5,
-              "high": 1.518,
+              "high": 1.509,
               "low": 1.5,
-              "clouds": 14
+              "clouds": 13
             },
             {
               "date": "2026-11-22",
-              "close": 1.509,
-              "high": 1.534,
-              "low": 1.495,
-              "clouds": 12
+              "close": 1.5,
+              "high": 1.518,
+              "low": 1.445,
+              "clouds": 11
             },
             {
               "date": "2026-11-21",
-              "close": 1.5,
-              "high": 1.575,
-              "low": 1.49,
-              "clouds": 11
+              "close": 1.495,
+              "high": 1.525,
+              "low": 1.44,
+              "clouds": 10
             },
             {
               "date": "2026-11-20",
-              "close": 1.518,
-              "high": 1.575,
-              "low": 1.509,
-              "clouds": 11
+              "close": 1.509,
+              "high": 1.509,
+              "low": 1.5,
+              "clouds": 10
             }
           ],
           "url": "https://unitedcompute.ai/gpu-price-index/a100"
@@ -2260,7 +2313,7 @@
       "method": "Median across clouds of each cloud's cheapest rentable on-demand price for one GPU; resellers excluded; needs 5+ clouds. https://unitedcompute.ai/gpu-price-index#methodology",
       "method_version": "1.0 (Nov 24, 2026)",
       "license": "CC BY 4.0, link to unitedcompute.ai",
-      "updated_at": "2026-12-28T23:04:02.151Z",
+      "updated_at": "2026-12-29T22:54:58.620Z",
       "stale": false,
       "history_since": "2026-11-19T21:41:26.375Z",
       "indexes": [
@@ -2269,24 +2322,30 @@
           "ticker": "UC-5090",
           "gpu_id": "rtx-5090-32gb",
           "gpu_name": "RTX 5090",
-          "value": 0.6458,
-          "datacenter": 0.687,
-          "marketplace": 0.572,
-          "clouds": 17,
-          "change_24h": -0.010874559656915306,
-          "change_7d": -0.03898809523809521,
+          "value": 0.672,
+          "datacenter": 0.69,
+          "marketplace": 0.5,
+          "clouds": 18,
+          "change_24h": 0.05760151085930132,
+          "change_7d": 0.03384615384615386,
           "constituents": [
             {
               "provider_id": "clore",
               "provider_name": "Clore.ai",
               "type": "marketplace",
-              "price_per_hour": 0.2979
+              "price_per_hour": 0.2435
             },
             {
               "provider_id": "vast",
               "provider_name": "Vast.ai",
               "type": "datacenter",
               "price_per_hour": 0.4015
+            },
+            {
+              "provider_id": "quickpod",
+              "provider_name": "QuickPod",
+              "type": "marketplace",
+              "price_per_hour": 0.5
             },
             {
               "provider_id": "lium",
@@ -2307,22 +2366,10 @@
               "price_per_hour": 0.5505
             },
             {
-              "provider_id": "theta",
-              "provider_name": "Theta EdgeCloud",
-              "type": "marketplace",
-              "price_per_hour": 0.572
-            },
-            {
               "provider_id": "openrelay",
               "provider_name": "OpenRelay",
               "type": "datacenter",
               "price_per_hour": 0.61
-            },
-            {
-              "provider_id": "paraloncloud",
-              "provider_name": "ParalonCloud",
-              "type": "marketplace",
-              "price_per_hour": 0.625
             },
             {
               "provider_id": "meshive",
@@ -2349,10 +2396,22 @@
               "price_per_hour": 0.69
             },
             {
-              "provider_id": "runcrate",
-              "provider_name": "Runcrate",
+              "provider_id": "nova_cloud",
+              "provider_name": "Nova Cloud",
               "type": "datacenter",
               "price_per_hour": 0.72
+            },
+            {
+              "provider_id": "paraloncloud",
+              "provider_name": "ParalonCloud",
+              "type": "marketplace",
+              "price_per_hour": 0.8
+            },
+            {
+              "provider_id": "cloudrift",
+              "provider_name": "CloudRift",
+              "type": "datacenter",
+              "price_per_hour": 0.99
             },
             {
               "provider_id": "nebulablock",
@@ -2391,11 +2450,6 @@
               "reason": "Reseller"
             },
             {
-              "provider_id": "cloudrift",
-              "provider_name": "CloudRift",
-              "reason": "No fresh data"
-            },
-            {
               "provider_id": "empiriolabs",
               "provider_name": "EmpirioLabs",
               "reason": "Reseller"
@@ -2431,19 +2485,14 @@
               "reason": "No fresh data"
             },
             {
-              "provider_id": "nova_cloud",
-              "provider_name": "Nova Cloud",
-              "reason": "Sold out"
-            },
-            {
               "provider_id": "novita",
               "provider_name": "Novita AI",
               "reason": "No fresh data"
             },
             {
-              "provider_id": "quickpod",
-              "provider_name": "QuickPod",
-              "reason": "Sold out"
+              "provider_id": "runcrate",
+              "provider_name": "Runcrate",
+              "reason": "Reseller"
             },
             {
               "provider_id": "sesterce",
@@ -2461,6 +2510,11 @@
               "reason": "Sold out"
             },
             {
+              "provider_id": "theta",
+              "provider_name": "Theta EdgeCloud",
+              "reason": "Sold out"
+            },
+            {
               "provider_id": "trooper",
               "provider_name": "Trooper.AI",
               "reason": "Sold out"
@@ -2468,277 +2522,284 @@
           ],
           "daily": [
             {
-              "date": "2026-12-28",
-              "close": 0.6458,
-              "high": 0.684,
-              "low": 0.591,
-              "clouds": 17
-            },
-            {
-              "date": "2026-12-27",
-              "close": 0.6529,
-              "high": 0.66,
-              "low": 0.61,
-              "clouds": 16
-            },
-            {
-              "date": "2026-12-26",
-              "close": 0.65,
-              "high": 0.69,
-              "low": 0.65,
-              "clouds": 17
-            },
-            {
-              "date": "2026-12-25",
+              "date": "2026-12-29",
               "close": 0.672,
-              "high": 0.687,
-              "low": 0.655,
+              "high": 0.69,
+              "low": 0.6279,
               "clouds": 18
             },
             {
-              "date": "2026-12-24",
-              "close": 0.66,
+              "date": "2026-12-28",
+              "close": 0.6458,
+              "high": 0.672,
+              "low": 0.572,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-27",
+              "close": 0.6458,
+              "high": 0.6529,
+              "low": 0.59,
+              "clouds": 15
+            },
+            {
+              "date": "2026-12-26",
+              "close": 0.63,
               "high": 0.69,
-              "low": 0.6,
-              "clouds": 19
+              "low": 0.63,
+              "clouds": 16
+            },
+            {
+              "date": "2026-12-25",
+              "close": 0.66,
+              "high": 0.684,
+              "low": 0.627,
+              "clouds": 17
+            },
+            {
+              "date": "2026-12-24",
+              "close": 0.63,
+              "high": 0.69,
+              "low": 0.586,
+              "clouds": 18
             },
             {
               "date": "2026-12-23",
-              "close": 0.684,
-              "high": 0.684,
+              "close": 0.672,
+              "high": 0.672,
               "low": 0.65,
-              "clouds": 21
+              "clouds": 20
             },
             {
               "date": "2026-12-22",
               "close": 0.65,
-              "high": 0.687,
-              "low": 0.65,
-              "clouds": 18
+              "high": 0.684,
+              "low": 0.628,
+              "clouds": 17
             },
             {
               "date": "2026-12-21",
-              "close": 0.672,
-              "high": 0.69,
-              "low": 0.65,
-              "clouds": 18
+              "close": 0.66,
+              "high": 0.687,
+              "low": 0.632,
+              "clouds": 17
             },
             {
               "date": "2026-12-20",
-              "close": 0.66,
-              "high": 0.69,
-              "low": 0.65,
-              "clouds": 19
+              "close": 0.655,
+              "high": 0.687,
+              "low": 0.615,
+              "clouds": 18
             },
             {
               "date": "2026-12-19",
-              "close": 0.659,
-              "high": 0.684,
-              "low": 0.6175,
-              "clouds": 20
+              "close": 0.6579,
+              "high": 0.672,
+              "low": 0.585,
+              "clouds": 19
             },
             {
               "date": "2026-12-18",
-              "close": 0.654,
-              "high": 0.69,
-              "low": 0.654,
-              "clouds": 20
+              "close": 0.65,
+              "high": 0.687,
+              "low": 0.6215,
+              "clouds": 19
             },
             {
               "date": "2026-12-17",
-              "close": 0.672,
-              "high": 0.687,
-              "low": 0.6579,
-              "clouds": 22
+              "close": 0.66,
+              "high": 0.684,
+              "low": 0.654,
+              "clouds": 21
             },
             {
               "date": "2026-12-16",
-              "close": 0.672,
-              "high": 0.705,
-              "low": 0.65,
-              "clouds": 22
+              "close": 0.66,
+              "high": 0.69,
+              "low": 0.6498,
+              "clouds": 21
             },
             {
               "date": "2026-12-15",
-              "close": 0.659,
-              "high": 0.69,
-              "low": 0.6579,
-              "clouds": 22
+              "close": 0.6579,
+              "high": 0.687,
+              "low": 0.654,
+              "clouds": 21
             },
             {
               "date": "2026-12-14",
-              "close": 0.66,
-              "high": 0.684,
-              "low": 0.6579,
-              "clouds": 19
+              "close": 0.659,
+              "high": 0.672,
+              "low": 0.654,
+              "clouds": 18
             },
             {
               "date": "2026-12-13",
-              "close": 0.659,
-              "high": 0.69,
-              "low": 0.654,
-              "clouds": 20
+              "close": 0.6579,
+              "high": 0.687,
+              "low": 0.65,
+              "clouds": 19
             },
             {
               "date": "2026-12-12",
-              "close": 0.69,
-              "high": 0.69,
-              "low": 0.65,
-              "clouds": 23
+              "close": 0.687,
+              "high": 0.687,
+              "low": 0.6305,
+              "clouds": 22
             },
             {
               "date": "2026-12-11",
-              "close": 0.672,
-              "high": 0.7026,
-              "low": 0.655,
-              "clouds": 22
-            },
-            {
-              "date": "2026-12-10",
-              "close": 0.66,
-              "high": 0.69,
-              "low": 0.66,
-              "clouds": 21
-            },
-            {
-              "date": "2026-12-09",
               "close": 0.66,
               "high": 0.69,
               "low": 0.65,
               "clouds": 21
             },
             {
-              "date": "2026-12-08",
-              "close": 0.6786,
+              "date": "2026-12-10",
+              "close": 0.655,
               "high": 0.687,
-              "low": 0.6416,
-              "clouds": 22
+              "low": 0.655,
+              "clouds": 20
+            },
+            {
+              "date": "2026-12-09",
+              "close": 0.655,
+              "high": 0.69,
+              "low": 0.61,
+              "clouds": 20
+            },
+            {
+              "date": "2026-12-08",
+              "close": 0.6732,
+              "high": 0.684,
+              "low": 0.64,
+              "clouds": 21
             },
             {
               "date": "2026-12-07",
-              "close": 0.65,
-              "high": 0.689,
-              "low": 0.64,
-              "clouds": 19
+              "close": 0.645,
+              "high": 0.6865,
+              "low": 0.632,
+              "clouds": 18
             },
             {
               "date": "2026-12-06",
               "close": 0.65,
-              "high": 0.667,
-              "low": 0.645,
-              "clouds": 24
+              "high": 0.65,
+              "low": 0.64,
+              "clouds": 23
             },
             {
               "date": "2026-12-05",
-              "close": 0.65,
-              "high": 0.663,
-              "low": 0.6255,
-              "clouds": 23
+              "close": 0.645,
+              "high": 0.65,
+              "low": 0.611,
+              "clouds": 22
             },
             {
               "date": "2026-12-04",
               "close": 0.65,
-              "high": 0.705,
-              "low": 0.64,
-              "clouds": 22
-            },
-            {
-              "date": "2026-12-03",
-              "close": 0.67,
               "high": 0.69,
-              "low": 0.64,
-              "clouds": 22
-            },
-            {
-              "date": "2026-12-02",
-              "close": 0.645,
-              "high": 0.69,
-              "low": 0.594,
-              "clouds": 22
-            },
-            {
-              "date": "2026-12-01",
-              "close": 0.665,
-              "high": 0.72,
-              "low": 0.64,
-              "clouds": 22
-            },
-            {
-              "date": "2026-11-30",
-              "close": 0.69,
-              "high": 0.69,
-              "low": 0.5951,
+              "low": 0.6325,
               "clouds": 21
             },
             {
+              "date": "2026-12-03",
+              "close": 0.65,
+              "high": 0.67,
+              "low": 0.6143,
+              "clouds": 21
+            },
+            {
+              "date": "2026-12-02",
+              "close": 0.64,
+              "high": 0.69,
+              "low": 0.5885,
+              "clouds": 21
+            },
+            {
+              "date": "2026-12-01",
+              "close": 0.64,
+              "high": 0.7184,
+              "low": 0.6166,
+              "clouds": 21
+            },
+            {
+              "date": "2026-11-30",
+              "close": 0.665,
+              "high": 0.689,
+              "low": 0.5925,
+              "clouds": 20
+            },
+            {
               "date": "2026-11-29",
-              "close": 0.689,
-              "high": 0.6895,
-              "low": 0.64,
-              "clouds": 23
+              "close": 0.6645,
+              "high": 0.689,
+              "low": 0.6192,
+              "clouds": 22
             },
             {
               "date": "2026-11-28",
-              "close": 0.6594,
-              "high": 0.69,
-              "low": 0.64,
-              "clouds": 20
+              "close": 0.64,
+              "high": 0.6844,
+              "low": 0.6349,
+              "clouds": 19
             },
             {
               "date": "2026-11-27",
               "close": 0.69,
               "high": 0.69,
-              "low": 0.6198,
-              "clouds": 20
+              "low": 0.5995,
+              "clouds": 19
             },
             {
               "date": "2026-11-26",
-              "close": 0.64,
-              "high": 0.6844,
-              "low": 0.59,
-              "clouds": 21
-            },
-            {
-              "date": "2026-11-25",
-              "close": 0.585,
-              "high": 0.69,
+              "close": 0.6198,
+              "high": 0.6788,
               "low": 0.585,
               "clouds": 20
             },
             {
+              "date": "2026-11-25",
+              "close": 0.58,
+              "high": 0.6844,
+              "low": 0.58,
+              "clouds": 19
+            },
+            {
               "date": "2026-11-24",
-              "close": 0.6498,
-              "high": 0.69,
-              "low": 0.5969,
-              "clouds": 20
+              "close": 0.6495,
+              "high": 0.6844,
+              "low": 0.5935,
+              "clouds": 19
             },
             {
               "date": "2026-11-23",
-              "close": 0.6788,
-              "high": 0.695,
-              "low": 0.623,
-              "clouds": 19
+              "close": 0.6594,
+              "high": 0.69,
+              "low": 0.6059,
+              "clouds": 18
             },
             {
               "date": "2026-11-22",
-              "close": 0.6458,
-              "high": 0.6844,
-              "low": 0.623,
-              "clouds": 22
+              "close": 0.6416,
+              "high": 0.6788,
+              "low": 0.6059,
+              "clouds": 21
             },
             {
               "date": "2026-11-21",
-              "close": 0.6408,
+              "close": 0.64,
               "high": 0.65,
-              "low": 0.6179,
-              "clouds": 22
+              "low": 0.5958,
+              "clouds": 21
             },
             {
               "date": "2026-11-20",
-              "close": 0.6416,
-              "high": 0.6447,
+              "close": 0.6408,
+              "high": 0.6408,
               "low": 0.58,
-              "clouds": 19
+              "clouds": 18
             }
           ],
           "url": "https://unitedcompute.ai/gpu-price-index/rtx-5090"
@@ -2925,296 +2986,303 @@
       },
       {
         "date": "2026-12-15",
-        "close": 3.5,
+        "close": 3.745,
         "high": 4.29,
-        "low": 3.49,
-        "clouds": 13
+        "low": 3.495,
+        "clouds": 14
       },
       {
         "date": "2026-12-16",
-        "close": 3.745,
-        "high": 3.745,
-        "low": 3.2905,
-        "clouds": 14
+        "close": 3.99,
+        "high": 3.99,
+        "low": 3.495,
+        "clouds": 15
       },
       {
         "date": "2026-12-17",
-        "close": 3.495,
-        "high": 3.8958,
-        "low": 3.2905,
-        "clouds": 14
+        "close": 3.5,
+        "high": 3.99,
+        "low": 3.495,
+        "clouds": 15
       },
       {
         "date": "2026-12-18",
-        "close": 3.8016,
-        "high": 3.8016,
-        "low": 3.495,
-        "clouds": 15
+        "close": 3.8958,
+        "high": 3.99,
+        "low": 3.5,
+        "clouds": 16
       },
       {
         "date": "2026-12-19",
-        "close": 3.5,
-        "high": 3.8958,
-        "low": 3.495,
-        "clouds": 15
-      },
-      {
-        "date": "2026-12-20",
-        "close": 3.99,
-        "high": 4.14,
-        "low": 3.495,
-        "clouds": 17
-      },
-      {
-        "date": "2026-12-21",
-        "close": 3.99,
-        "high": 4.14,
-        "low": 3.745,
-        "clouds": 15
-      },
-      {
-        "date": "2026-12-22",
-        "close": 3.5,
-        "high": 4.29,
-        "low": 3.43,
-        "clouds": 15
-      },
-      {
-        "date": "2026-12-23",
-        "close": 3.745,
-        "high": 4.14,
-        "low": 3.465,
-        "clouds": 16
-      },
-      {
-        "date": "2026-12-24",
-        "close": 3.49,
-        "high": 4.14,
-        "low": 3.49,
-        "clouds": 13
-      },
-      {
-        "date": "2026-12-25",
-        "close": 4.14,
-        "high": 4.14,
-        "low": 3.465,
-        "clouds": 16
-      },
-      {
-        "date": "2026-12-26",
-        "close": 3.5,
-        "high": 4.34,
-        "low": 3.495,
-        "clouds": 15
-      },
-      {
-        "date": "2026-12-27",
         "close": 3.745,
         "high": 3.99,
         "low": 3.5,
         "clouds": 16
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-20",
+        "close": 4.14,
+        "high": 4.29,
+        "low": 3.5,
+        "clouds": 18
+      },
+      {
+        "date": "2026-12-21",
+        "close": 4.14,
+        "high": 4.29,
+        "low": 3.99,
+        "clouds": 16
+      },
+      {
+        "date": "2026-12-22",
+        "close": 3.745,
+        "high": 4.34,
+        "low": 3.46,
+        "clouds": 16
+      },
+      {
+        "date": "2026-12-23",
+        "close": 3.99,
+        "high": 4.29,
+        "low": 3.5,
+        "clouds": 17
+      },
+      {
+        "date": "2026-12-24",
+        "close": 3.495,
+        "high": 4.29,
+        "low": 3.495,
+        "clouds": 14
+      },
+      {
+        "date": "2026-12-25",
         "close": 4.29,
         "high": 4.29,
-        "low": 3.745,
+        "low": 3.495,
         "clouds": 17
+      },
+      {
+        "date": "2026-12-26",
+        "close": 3.745,
+        "high": 4.39,
+        "low": 3.5,
+        "clouds": 16
+      },
+      {
+        "date": "2026-12-27",
+        "close": 3.99,
+        "high": 4.29,
+        "low": 3.895,
+        "clouds": 17
+      },
+      {
+        "date": "2026-12-28",
+        "close": 4.34,
+        "high": 4.34,
+        "low": 3.99,
+        "clouds": 18
+      },
+      {
+        "date": "2026-12-29",
+        "close": 4.34,
+        "high": 4.445,
+        "low": 4.14,
+        "clouds": 18
       }
     ],
     "h200": [
       {
         "date": "2026-11-20",
-        "close": 5.14,
-        "high": 5.14,
-        "low": 4.54,
-        "clouds": 12
+        "close": 4.99,
+        "high": 4.99,
+        "low": 4.49,
+        "clouds": 11
       },
       {
         "date": "2026-11-21",
-        "close": 4.49,
-        "high": 5.14,
-        "low": 4.49,
-        "clouds": 11
+        "close": 4.2805,
+        "high": 4.99,
+        "low": 4.2805,
+        "clouds": 10
       },
       {
         "date": "2026-11-22",
-        "close": 4.28,
-        "high": 4.99,
-        "low": 4.14,
-        "clouds": 11
+        "close": 4.245,
+        "high": 4.79,
+        "low": 4,
+        "clouds": 10
       },
       {
         "date": "2026-11-23",
-        "close": 4.755,
-        "high": 5.14,
-        "low": 4.28,
-        "clouds": 10
+        "close": 4.92,
+        "high": 4.99,
+        "low": 4.245,
+        "clouds": 9
       },
       {
         "date": "2026-11-24",
-        "close": 5.12,
-        "high": 5.2572,
-        "low": 4.24,
-        "clouds": 12
+        "close": 4.99,
+        "high": 5.2643,
+        "low": 4.2,
+        "clouds": 11
       },
       {
         "date": "2026-11-25",
-        "close": 4.99,
-        "high": 5.2643,
-        "low": 4.435,
-        "clouds": 11
-      },
-      {
-        "date": "2026-11-26",
-        "close": 5.068,
-        "high": 5.159,
-        "low": 4.59,
-        "clouds": 11
-      },
-      {
-        "date": "2026-11-27",
-        "close": 4.59,
+        "close": 5.14,
         "high": 5.29,
-        "low": 4.28,
-        "clouds": 11
-      },
-      {
-        "date": "2026-11-28",
-        "close": 4.99,
-        "high": 5.179,
-        "low": 4.385,
-        "clouds": 11
-      },
-      {
-        "date": "2026-11-29",
-        "close": 4.435,
-        "high": 5.029,
-        "low": 4.435,
+        "low": 4.59,
         "clouds": 10
       },
       {
+        "date": "2026-11-26",
+        "close": 5.029,
+        "high": 5.179,
+        "low": 4.59,
+        "clouds": 10
+      },
+      {
+        "date": "2026-11-27",
+        "close": 4.54,
+        "high": 5.179,
+        "low": 4.14,
+        "clouds": 10
+      },
+      {
+        "date": "2026-11-28",
+        "close": 4.8354,
+        "high": 5.068,
+        "low": 4.49,
+        "clouds": 10
+      },
+      {
+        "date": "2026-11-29",
+        "close": 4.59,
+        "high": 5.115,
+        "low": 4.59,
+        "clouds": 9
+      },
+      {
         "date": "2026-11-30",
-        "close": 4.92,
-        "high": 4.955,
-        "low": 4.28,
-        "clouds": 11
+        "close": 4.755,
+        "high": 4.92,
+        "low": 4.1818,
+        "clouds": 10
       },
       {
         "date": "2026-12-01",
-        "close": 4.54,
-        "high": 4.99,
-        "low": 4.195,
-        "clouds": 12
-      },
-      {
-        "date": "2026-12-02",
-        "close": 4.54,
-        "high": 5.06,
-        "low": 4.54,
-        "clouds": 12
-      },
-      {
-        "date": "2026-12-03",
-        "close": 4.79,
-        "high": 5.06,
-        "low": 4.49,
-        "clouds": 12
-      },
-      {
-        "date": "2026-12-04",
-        "close": 4.59,
-        "high": 5.06,
-        "low": 4.54,
+        "close": 4.49,
+        "high": 4.92,
+        "low": 3.8,
         "clouds": 11
       },
       {
-        "date": "2026-12-05",
-        "close": 4.99,
+        "date": "2026-12-02",
+        "close": 4.49,
+        "high": 4.99,
+        "low": 4.195,
+        "clouds": 11
+      },
+      {
+        "date": "2026-12-03",
+        "close": 4.59,
+        "high": 4.99,
+        "low": 4.4036,
+        "clouds": 11
+      },
+      {
+        "date": "2026-12-04",
+        "close": 4.54,
         "high": 4.99,
         "low": 4.49,
-        "clouds": 13
+        "clouds": 10
+      },
+      {
+        "date": "2026-12-05",
+        "close": 4.79,
+        "high": 4.8048,
+        "low": 4.1566,
+        "clouds": 12
       },
       {
         "date": "2026-12-06",
-        "close": 4.59,
-        "high": 4.99,
-        "low": 4.54,
-        "clouds": 13
+        "close": 4.54,
+        "high": 4.955,
+        "low": 4.49,
+        "clouds": 12
       },
       {
         "date": "2026-12-07",
-        "close": 4.755,
-        "high": 4.99,
-        "low": 3.8231,
-        "clouds": 14
+        "close": 4.59,
+        "high": 4.92,
+        "low": 3.7866,
+        "clouds": 13
       },
       {
         "date": "2026-12-08",
-        "close": 4.8974,
-        "high": 5.14,
-        "low": 4.59,
-        "clouds": 12
+        "close": 4.8048,
+        "high": 4.99,
+        "low": 4.5314,
+        "clouds": 11
       },
       {
         "date": "2026-12-09",
-        "close": 4.7387,
-        "high": 4.99,
-        "low": 4.2327,
-        "clouds": 12
+        "close": 4.6075,
+        "high": 4.9765,
+        "low": 3.8754,
+        "clouds": 11
       },
       {
         "date": "2026-12-10",
         "close": 4.99,
-        "high": 5.025,
-        "low": 4.5988,
-        "clouds": 12
+        "high": 4.99,
+        "low": 4.6075,
+        "clouds": 11
       },
       {
         "date": "2026-12-11",
+        "close": 4.79,
+        "high": 5.14,
+        "low": 4.6075,
+        "clouds": 11
+      },
+      {
+        "date": "2026-12-12",
+        "close": 4.89,
+        "high": 4.8974,
+        "low": 4.7334,
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-13",
         "close": 4.69,
-        "high": 5.01,
+        "high": 4.99,
+        "low": 4.69,
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-14",
+        "close": 4.89,
+        "high": 4.89,
         "low": 4.59,
         "clouds": 12
       },
       {
-        "date": "2026-12-12",
-        "close": 4.99,
-        "high": 4.99,
-        "low": 4.6768,
-        "clouds": 13
-      },
-      {
-        "date": "2026-12-13",
-        "close": 4.79,
-        "high": 5,
-        "low": 4.79,
-        "clouds": 13
-      },
-      {
-        "date": "2026-12-14",
-        "close": 4.87,
-        "high": 4.99,
-        "low": 4.69,
-        "clouds": 13
-      },
-      {
         "date": "2026-12-15",
-        "close": 4.83,
-        "high": 5,
+        "close": 4.89,
+        "high": 4.99,
         "low": 4.79,
         "clouds": 14
       },
       {
         "date": "2026-12-16",
-        "close": 4.92,
+        "close": 4.99,
         "high": 4.99,
-        "low": 4.83,
+        "low": 4.89,
         "clouds": 13
       },
       {
         "date": "2026-12-17",
-        "close": 4.72,
+        "close": 4.79,
         "high": 4.99,
         "low": 4.69,
         "clouds": 12
@@ -3235,173 +3303,180 @@
       },
       {
         "date": "2026-12-20",
-        "close": 4.93,
+        "close": 5.14,
         "high": 5.29,
-        "low": 4.83,
+        "low": 4.89,
         "clouds": 14
       },
       {
         "date": "2026-12-21",
         "close": 4.89,
-        "high": 4.99,
-        "low": 4.79,
+        "high": 5.29,
+        "low": 4.89,
         "clouds": 14
       },
       {
         "date": "2026-12-22",
-        "close": 4.93,
-        "high": 4.99,
-        "low": 4.82,
+        "close": 5.14,
+        "high": 5.14,
+        "low": 4.89,
         "clouds": 12
       },
       {
         "date": "2026-12-23",
         "close": 4.99,
         "high": 5.29,
-        "low": 4.83,
+        "low": 4.89,
         "clouds": 13
       },
       {
         "date": "2026-12-24",
-        "close": 5.135,
-        "high": 5.135,
-        "low": 4.85,
+        "close": 5.14,
+        "high": 5.29,
+        "low": 4.99,
         "clouds": 14
       },
       {
         "date": "2026-12-25",
-        "close": 5.06,
-        "high": 5.13,
-        "low": 4.92,
+        "close": 5.14,
+        "high": 5.29,
+        "low": 4.99,
         "clouds": 14
       },
       {
         "date": "2026-12-26",
-        "close": 4.885,
-        "high": 5.06,
+        "close": 4.955,
+        "high": 5.14,
         "low": 4.69,
         "clouds": 14
       },
       {
         "date": "2026-12-27",
-        "close": 4.955,
-        "high": 4.99,
-        "low": 4.85,
+        "close": 5.14,
+        "high": 5.29,
+        "low": 4.99,
         "clouds": 14
       },
       {
         "date": "2026-12-28",
         "close": 5.14,
         "high": 5.14,
-        "low": 4.85,
+        "low": 4.99,
+        "clouds": 14
+      },
+      {
+        "date": "2026-12-29",
+        "close": 5.14,
+        "high": 5.29,
+        "low": 4.99,
         "clouds": 14
       }
     ],
     "b200": [
       {
         "date": "2026-11-20",
-        "close": 7.5021,
-        "high": 7.99,
-        "low": 7.5021,
-        "clouds": 7
-      },
-      {
-        "date": "2026-11-21",
-        "close": 7.5432,
-        "high": 8.79,
+        "close": 7.4411,
+        "high": 7.685,
         "low": 7.38,
         "clouds": 6
       },
       {
+        "date": "2026-11-21",
+        "close": 7.0964,
+        "high": 7.99,
+        "low": 7.0964,
+        "clouds": 5
+      },
+      {
         "date": "2026-11-22",
-        "close": 8.8179,
-        "high": 8.8179,
-        "low": 7.38,
-        "clouds": 10
+        "close": 8.1278,
+        "high": 8.1278,
+        "low": 7.0964,
+        "clouds": 9
       },
       {
         "date": "2026-11-23",
-        "close": 7.5021,
-        "high": 8.749,
-        "low": 7.38,
-        "clouds": 7
+        "close": 7.4418,
+        "high": 7.99,
+        "low": 7.1511,
+        "clouds": 6
       },
       {
         "date": "2026-11-24",
-        "close": 7.4961,
-        "high": 9.16,
+        "close": 7.49,
+        "high": 8.749,
         "low": 6.9221,
-        "clouds": 8
+        "clouds": 7
       },
       {
         "date": "2026-11-25",
-        "close": 8.24,
-        "high": 8.24,
-        "low": 7.0735,
-        "clouds": 8
+        "close": 7.49,
+        "high": 7.74,
+        "low": 7.062,
+        "clouds": 7
       },
       {
         "date": "2026-11-26",
         "close": 7.49,
-        "high": 8.99,
-        "low": 7.435,
+        "high": 8.24,
+        "low": 7.38,
         "clouds": 7
       },
       {
         "date": "2026-11-27",
-        "close": 9.0653,
-        "high": 9.603,
+        "close": 9.0277,
+        "high": 9.2965,
         "low": 7.435,
-        "clouds": 11
-      },
-      {
-        "date": "2026-11-28",
-        "close": 8.2461,
-        "high": 9.603,
-        "low": 7.4961,
         "clouds": 10
       },
       {
-        "date": "2026-11-29",
+        "date": "2026-11-28",
         "close": 7.5021,
-        "high": 9.075,
-        "low": 7.4961,
-        "clouds": 7
+        "high": 9.603,
+        "low": 7.49,
+        "clouds": 9
+      },
+      {
+        "date": "2026-11-29",
+        "close": 7.4961,
+        "high": 8.99,
+        "low": 7.49,
+        "clouds": 6
       },
       {
         "date": "2026-11-30",
-        "close": 8.11,
-        "high": 9.2965,
-        "low": 7.49,
-        "clouds": 8
+        "close": 7.49,
+        "high": 9.603,
+        "low": 7.1011,
+        "clouds": 7
       },
       {
         "date": "2026-12-01",
         "close": 8.2461,
         "high": 9.6903,
-        "low": 7.49,
+        "low": 7.435,
         "clouds": 6
       },
       {
         "date": "2026-12-02",
-        "close": 8.6336,
+        "close": 8.2771,
         "high": 9.6903,
-        "low": 7.49,
-        "clouds": 10
+        "low": 7.435,
+        "clouds": 9
       },
       {
         "date": "2026-12-03",
-        "close": 8.035,
+        "close": 7.49,
         "high": 9.3402,
-        "low": 8.035,
-        "clouds": 8
+        "low": 7.49,
+        "clouds": 7
       },
       {
         "date": "2026-12-04",
-        "close": 8.99,
+        "close": 8.6336,
         "high": 9.69,
-        "low": 7.5021,
-        "clouds": 11
+        "low": 7.4961,
+        "clouds": 10
       },
       {
         "date": "2026-12-05",
@@ -3419,17 +3494,17 @@
       },
       {
         "date": "2026-12-07",
-        "close": 8.01,
-        "high": 9.6903,
-        "low": 8.01,
-        "clouds": 11
+        "close": 8.2461,
+        "high": 9.715,
+        "low": 7.5021,
+        "clouds": 10
       },
       {
         "date": "2026-12-08",
-        "close": 8.86,
+        "close": 8.99,
         "high": 10.44,
         "low": 7.5021,
-        "clouds": 10
+        "clouds": 9
       },
       {
         "date": "2026-12-09",
@@ -3469,135 +3544,142 @@
       {
         "date": "2026-12-14",
         "close": 8.89,
-        "high": 9.145,
+        "high": 8.99,
         "low": 7.49,
         "clouds": 9
       },
       {
         "date": "2026-12-15",
-        "close": 9.145,
+        "close": 8.99,
         "high": 9.355,
         "low": 7.97,
-        "clouds": 12
+        "clouds": 11
       },
       {
         "date": "2026-12-16",
-        "close": 8.785,
-        "high": 9.73,
+        "close": 8.99,
+        "high": 9.355,
         "low": 8.48,
-        "clouds": 12
+        "clouds": 11
       },
       {
         "date": "2026-12-17",
-        "close": 9.36,
+        "close": 8.99,
         "high": 10.2152,
-        "low": 8.785,
-        "clouds": 12
+        "low": 8.99,
+        "clouds": 11
       },
       {
         "date": "2026-12-18",
-        "close": 8.785,
-        "high": 10.815,
-        "low": 8.785,
-        "clouds": 12
+        "close": 8.99,
+        "high": 10.74,
+        "low": 8.8714,
+        "clouds": 11
       },
       {
         "date": "2026-12-19",
-        "close": 10.815,
-        "high": 10.815,
+        "close": 10.74,
+        "high": 10.74,
+        "low": 7.97,
+        "clouds": 9
+      },
+      {
+        "date": "2026-12-20",
+        "close": 9.81,
+        "high": 10.76,
+        "low": 8.99,
+        "clouds": 10
+      },
+      {
+        "date": "2026-12-21",
+        "close": 10.52,
+        "high": 10.63,
+        "low": 8.99,
+        "clouds": 11
+      },
+      {
+        "date": "2026-12-22",
+        "close": 9.545,
+        "high": 9.755,
         "low": 8.48,
         "clouds": 10
       },
       {
-        "date": "2026-12-20",
-        "close": 8.99,
-        "high": 10.89,
-        "low": 8.785,
-        "clouds": 11
-      },
-      {
-        "date": "2026-12-21",
-        "close": 10.705,
-        "high": 10.76,
-        "low": 8.785,
-        "clouds": 12
-      },
-      {
-        "date": "2026-12-22",
-        "close": 10.1,
-        "high": 10.52,
-        "low": 8.785,
-        "clouds": 11
-      },
-      {
         "date": "2026-12-23",
-        "close": 10.1904,
-        "high": 10.1904,
-        "low": 8.785,
-        "clouds": 10
-      },
-      {
-        "date": "2026-12-24",
-        "close": 9.9944,
-        "high": 10.5838,
-        "low": 9.405,
-        "clouds": 8
-      },
-      {
-        "date": "2026-12-25",
-        "close": 9.405,
-        "high": 10.5838,
+        "close": 9.797,
+        "high": 9.797,
         "low": 8.99,
         "clouds": 9
       },
       {
-        "date": "2026-12-26",
-        "close": 9.9944,
+        "date": "2026-12-24",
+        "close": 9.405,
+        "high": 10.1904,
+        "low": 9.1975,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-25",
+        "close": 9.1975,
         "high": 9.9944,
-        "low": 9.405,
+        "low": 8.48,
         "clouds": 8
       },
       {
-        "date": "2026-12-27",
+        "date": "2026-12-26",
         "close": 9.405,
-        "high": 9.9944,
-        "low": 9.405,
-        "clouds": 9
+        "high": 9.405,
+        "low": 9.1975,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-27",
+        "close": 9.1975,
+        "high": 9.405,
+        "low": 9.1975,
+        "clouds": 8
       },
       {
         "date": "2026-12-28",
+        "close": 9.0095,
+        "high": 9.405,
+        "low": 9.0095,
+        "clouds": 8
+      },
+      {
+        "date": "2026-12-29",
         "close": 9.029,
-        "high": 9.9944,
-        "low": 9.029,
-        "clouds": 9
+        "high": 9.0445,
+        "low": 9.0095,
+        "clouds": 11
       }
     ],
     "b300": [
       {
         "date": "2026-11-21",
-        "close": 9.7203,
-        "high": 12.8233,
+        "close": 8.99,
+        "high": 11.99,
         "low": 8.99,
-        "clouds": 6
+        "clouds": 5
       },
       {
         "date": "2026-11-22",
-        "close": 9.9198,
-        "high": 11.0904,
-        "low": 9.7203,
-        "clouds": 6
+        "close": 9.9,
+        "high": 10.5,
+        "low": 8.99,
+        "clouds": 5
       },
       {
         "date": "2026-11-24",
-        "close": 10.1951,
-        "high": 14.69,
-        "low": 9.9198,
-        "clouds": 6
+        "close": 9.9396,
+        "high": 12.41,
+        "low": 9.9,
+        "clouds": 5
       },
       {
         "date": "2026-11-25",
         "close": 9.9396,
-        "high": 10.5257,
+        "high": 9.9396,
         "low": 9.9,
         "clouds": 5
       },
@@ -3617,92 +3699,92 @@
       },
       {
         "date": "2026-11-28",
-        "close": 9.9396,
-        "high": 9.9396,
-        "low": 8.99,
-        "clouds": 7
-      },
-      {
-        "date": "2026-11-29",
-        "close": 10.195,
-        "high": 10.2148,
-        "low": 9.2198,
+        "close": 9.9198,
+        "high": 9.9198,
+        "low": 9.3398,
         "clouds": 6
       },
       {
+        "date": "2026-11-29",
+        "close": 9.9,
+        "high": 9.9396,
+        "low": 9.6896,
+        "clouds": 5
+      },
+      {
         "date": "2026-11-30",
-        "close": 9.9396,
-        "high": 10.195,
-        "low": 9.9,
-        "clouds": 7
+        "close": 9.9198,
+        "high": 9.9198,
+        "low": 9.4648,
+        "clouds": 6
       },
       {
         "date": "2026-12-01",
-        "close": 9.9514,
-        "high": 10.49,
-        "low": 8.99,
-        "clouds": 7
+        "close": 9.9257,
+        "high": 10.195,
+        "low": 8.8966,
+        "clouds": 6
       },
       {
         "date": "2026-12-02",
-        "close": 10.3271,
+        "close": 10.1136,
         "high": 10.49,
-        "low": 9.9032,
-        "clouds": 7
+        "low": 9.4466,
+        "clouds": 6
       },
       {
         "date": "2026-12-03",
-        "close": 9.14,
+        "close": 8.99,
         "high": 10.49,
-        "low": 9.14,
-        "clouds": 8
+        "low": 8.99,
+        "clouds": 7
       },
       {
         "date": "2026-12-04",
-        "close": 9.595,
-        "high": 9.9,
-        "low": 9.14,
-        "clouds": 8
+        "close": 9.29,
+        "high": 9.595,
+        "low": 8.99,
+        "clouds": 7
       },
       {
         "date": "2026-12-05",
-        "close": 9.14,
-        "high": 9.595,
-        "low": 8.99,
-        "clouds": 8
+        "close": 8.99,
+        "high": 9.29,
+        "low": 8.8966,
+        "clouds": 7
       },
       {
         "date": "2026-12-06",
-        "close": 9.595,
-        "high": 9.595,
-        "low": 9.14,
-        "clouds": 8
+        "close": 9.29,
+        "high": 9.29,
+        "low": 8.99,
+        "clouds": 7
       },
       {
         "date": "2026-12-07",
         "close": 8.99,
-        "high": 9.595,
-        "low": 8.855,
+        "high": 9.29,
+        "low": 8.99,
         "clouds": 5
       },
       {
         "date": "2026-12-08",
-        "close": 10.2032,
-        "high": 10.9729,
+        "close": 9.7466,
+        "high": 10.3271,
         "low": 8.99,
-        "clouds": 7
+        "clouds": 6
       },
       {
         "date": "2026-12-09",
         "close": 9.29,
-        "high": 11.5532,
+        "high": 11.3216,
         "low": 9.14,
         "clouds": 7
       },
       {
         "date": "2026-12-10",
         "close": 9.14,
-        "high": 10.7716,
+        "high": 10.6466,
         "low": 9.14,
         "clouds": 6
       },
@@ -3750,360 +3832,374 @@
       },
       {
         "date": "2026-12-17",
-        "close": 10.4391,
-        "high": 10.9391,
+        "close": 9.3781,
+        "high": 9.3781,
         "low": 8.6214,
-        "clouds": 8
+        "clouds": 7
       },
       {
         "date": "2026-12-18",
-        "close": 9.3854,
-        "high": 11.2392,
-        "low": 9.14,
-        "clouds": 9
-      },
-      {
-        "date": "2026-12-19",
-        "close": 9.29,
-        "high": 9.4377,
-        "low": 9.14,
-        "clouds": 9
-      },
-      {
-        "date": "2026-12-20",
-        "close": 9.29,
-        "high": 11.5,
-        "low": 9.29,
-        "clouds": 9
-      },
-      {
-        "date": "2026-12-21",
-        "close": 8.6669,
-        "high": 9.38,
-        "low": 8.6669,
-        "clouds": 8
-      },
-      {
-        "date": "2026-12-22",
-        "close": 9.3372,
-        "high": 12.49,
+        "close": 9.3377,
+        "high": 9.4427,
         "low": 8.99,
         "clouds": 8
       },
       {
-        "date": "2026-12-23",
-        "close": 9.3854,
-        "high": 11.5205,
-        "low": 9.29,
-        "clouds": 9
-      },
-      {
-        "date": "2026-12-24",
-        "close": 9.29,
-        "high": 9.3854,
-        "low": 9.14,
-        "clouds": 9
-      },
-      {
-        "date": "2026-12-25",
-        "close": 9.64,
-        "high": 9.99,
-        "low": 9.14,
-        "clouds": 8
-      },
-      {
-        "date": "2026-12-26",
+        "date": "2026-12-19",
         "close": 9.14,
-        "high": 9.29,
+        "high": 9.3854,
+        "low": 8.99,
+        "clouds": 8
+      },
+      {
+        "date": "2026-12-20",
+        "close": 9.14,
+        "high": 10.4427,
         "low": 9.14,
         "clouds": 8
       },
       {
-        "date": "2026-12-27",
-        "close": 13.093,
-        "high": 14.24,
-        "low": 9.14,
+        "date": "2026-12-21",
+        "close": 8.3438,
+        "high": 9.3377,
+        "low": 8.3438,
         "clouds": 7
       },
       {
+        "date": "2026-12-22",
+        "close": 9.29,
+        "high": 9.99,
+        "low": 8.6669,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-23",
+        "close": 9.3377,
+        "high": 9.5216,
+        "low": 9.14,
+        "clouds": 8
+      },
+      {
+        "date": "2026-12-24",
+        "close": 9.14,
+        "high": 9.3377,
+        "low": 8.99,
+        "clouds": 8
+      },
+      {
+        "date": "2026-12-25",
+        "close": 9.29,
+        "high": 9.64,
+        "low": 8.99,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-26",
+        "close": 8.99,
+        "high": 9.14,
+        "low": 8.99,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-27",
+        "close": 11.5415,
+        "high": 11.615,
+        "low": 8.99,
+        "clouds": 6
+      },
+      {
         "date": "2026-12-28",
-        "close": 13.093,
-        "high": 14.8221,
-        "low": 11.1915,
+        "close": 11.25,
+        "high": 14.24,
+        "low": 9.29,
+        "clouds": 7
+      },
+      {
+        "date": "2026-12-29",
+        "close": 13.67,
+        "high": 13.7,
+        "low": 9.29,
         "clouds": 7
       }
     ],
     "a100": [
       {
         "date": "2026-11-20",
-        "close": 1.518,
-        "high": 1.575,
-        "low": 1.509,
-        "clouds": 11
+        "close": 1.509,
+        "high": 1.509,
+        "low": 1.5,
+        "clouds": 10
       },
       {
         "date": "2026-11-21",
-        "close": 1.5,
-        "high": 1.575,
-        "low": 1.49,
-        "clouds": 11
+        "close": 1.495,
+        "high": 1.525,
+        "low": 1.44,
+        "clouds": 10
       },
       {
         "date": "2026-11-22",
-        "close": 1.509,
-        "high": 1.534,
-        "low": 1.495,
-        "clouds": 12
+        "close": 1.5,
+        "high": 1.518,
+        "low": 1.445,
+        "clouds": 11
       },
       {
         "date": "2026-11-23",
         "close": 1.5,
-        "high": 1.518,
+        "high": 1.509,
         "low": 1.5,
-        "clouds": 14
-      },
-      {
-        "date": "2026-11-24",
-        "close": 1.525,
-        "high": 1.55,
-        "low": 1.5,
-        "clouds": 14
-      },
-      {
-        "date": "2026-11-25",
-        "close": 1.5,
-        "high": 1.5616,
-        "low": 1.44,
-        "clouds": 15
-      },
-      {
-        "date": "2026-11-26",
-        "close": 1.46,
-        "high": 1.55,
-        "low": 1.455,
-        "clouds": 14
-      },
-      {
-        "date": "2026-11-27",
-        "close": 1.55,
-        "high": 1.55,
-        "low": 1.46,
-        "clouds": 15
-      },
-      {
-        "date": "2026-11-28",
-        "close": 1.49,
-        "high": 1.55,
-        "low": 1.42,
-        "clouds": 17
-      },
-      {
-        "date": "2026-11-29",
-        "close": 1.5616,
-        "high": 1.5616,
-        "low": 1.46,
-        "clouds": 14
-      },
-      {
-        "date": "2026-11-30",
-        "close": 1.5,
-        "high": 1.55,
-        "low": 1.49,
         "clouds": 13
       },
       {
-        "date": "2026-12-01",
-        "close": 1.52,
-        "high": 1.5616,
-        "low": 1.49,
+        "date": "2026-11-24",
+        "close": 1.5,
+        "high": 1.534,
+        "low": 1.5,
+        "clouds": 13
+      },
+      {
+        "date": "2026-11-25",
+        "close": 1.495,
+        "high": 1.55,
+        "low": 1.39,
         "clouds": 14
       },
       {
-        "date": "2026-12-02",
-        "close": 1.52,
-        "high": 1.5731,
-        "low": 1.52,
+        "date": "2026-11-26",
+        "close": 1.42,
+        "high": 1.525,
+        "low": 1.42,
+        "clouds": 13
+      },
+      {
+        "date": "2026-11-27",
+        "close": 1.525,
+        "high": 1.525,
+        "low": 1.42,
         "clouds": 14
+      },
+      {
+        "date": "2026-11-28",
+        "close": 1.495,
+        "high": 1.55,
+        "low": 1.42,
+        "clouds": 16
+      },
+      {
+        "date": "2026-11-29",
+        "close": 1.55,
+        "high": 1.55,
+        "low": 1.46,
+        "clouds": 13
+      },
+      {
+        "date": "2026-11-30",
+        "close": 1.495,
+        "high": 1.55,
+        "low": 1.455,
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-01",
+        "close": 1.49,
+        "high": 1.55,
+        "low": 1.455,
+        "clouds": 13
+      },
+      {
+        "date": "2026-12-02",
+        "close": 1.49,
+        "high": 1.5616,
+        "low": 1.485,
+        "clouds": 13
       },
       {
         "date": "2026-12-03",
         "close": 1.55,
-        "high": 1.5616,
+        "high": 1.55,
         "low": 1.42,
-        "clouds": 13
+        "clouds": 12
       },
       {
         "date": "2026-12-04",
-        "close": 1.55,
-        "high": 1.5731,
-        "low": 1.49,
-        "clouds": 15
+        "close": 1.52,
+        "high": 1.5616,
+        "low": 1.485,
+        "clouds": 14
       },
       {
         "date": "2026-12-05",
         "close": 1.55,
         "high": 1.55,
-        "low": 1.42,
-        "clouds": 14
+        "low": 1.455,
+        "clouds": 13
       },
       {
         "date": "2026-12-06",
         "close": 1.55,
         "high": 1.55,
-        "low": 1.49,
-        "clouds": 14
+        "low": 1.455,
+        "clouds": 13
       },
       {
         "date": "2026-12-07",
         "close": 1.55,
-        "high": 1.5616,
-        "low": 1.42,
-        "clouds": 13
+        "high": 1.55,
+        "low": 1.485,
+        "clouds": 12
       },
       {
         "date": "2026-12-08",
-        "close": 1.55,
+        "close": 1.5616,
         "high": 1.5616,
-        "low": 1.46,
-        "clouds": 15
+        "low": 1.49,
+        "clouds": 14
       },
       {
         "date": "2026-12-09",
-        "close": 1.52,
+        "close": 1.55,
         "high": 1.5731,
-        "low": 1.49,
-        "clouds": 14
+        "low": 1.52,
+        "clouds": 13
       },
       {
         "date": "2026-12-10",
-        "close": 1.5616,
-        "high": 1.5916,
+        "close": 1.55,
+        "high": 1.5731,
         "low": 1.49,
-        "clouds": 12
+        "clouds": 11
       },
       {
         "date": "2026-12-11",
-        "close": 1.5731,
-        "high": 1.5916,
-        "low": 1.49,
-        "clouds": 13
+        "close": 1.5616,
+        "high": 1.5731,
+        "low": 1.52,
+        "clouds": 12
       },
       {
         "date": "2026-12-12",
-        "close": 1.5731,
-        "high": 1.61,
-        "low": 1.52,
-        "clouds": 13
+        "close": 1.5616,
+        "high": 1.58,
+        "low": 1.485,
+        "clouds": 12
       },
       {
         "date": "2026-12-13",
-        "close": 1.5731,
-        "high": 1.5916,
-        "low": 1.52,
-        "clouds": 13
-      },
-      {
-        "date": "2026-12-14",
-        "close": 1.7,
-        "high": 1.7,
+        "close": 1.5616,
+        "high": 1.5731,
         "low": 1.49,
         "clouds": 12
       },
       {
-        "date": "2026-12-15",
-        "close": 1.5916,
+        "date": "2026-12-14",
+        "close": 1.68,
         "high": 1.68,
-        "low": 1.5616,
-        "clouds": 14
+        "low": 1.52,
+        "clouds": 11
+      },
+      {
+        "date": "2026-12-15",
+        "close": 1.5731,
+        "high": 1.6266,
+        "low": 1.55,
+        "clouds": 13
       },
       {
         "date": "2026-12-16",
-        "close": 1.55,
-        "high": 1.69,
-        "low": 1.55,
-        "clouds": 15
+        "close": 1.52,
+        "high": 1.65,
+        "low": 1.52,
+        "clouds": 14
       },
       {
         "date": "2026-12-17",
-        "close": 1.52,
-        "high": 1.5731,
-        "low": 1.405,
-        "clouds": 16
-      },
-      {
-        "date": "2026-12-18",
-        "close": 1.485,
-        "high": 1.5616,
-        "low": 1.39,
-        "clouds": 16
-      },
-      {
-        "date": "2026-12-19",
-        "close": 1.52,
-        "high": 1.5731,
-        "low": 1.39,
-        "clouds": 14
-      },
-      {
-        "date": "2026-12-20",
         "close": 1.49,
         "high": 1.5616,
-        "low": 1.39,
-        "clouds": 17
-      },
-      {
-        "date": "2026-12-21",
-        "close": 1.5731,
-        "high": 1.5916,
         "low": 1.42,
         "clouds": 15
       },
       {
-        "date": "2026-12-22",
-        "close": 1.485,
+        "date": "2026-12-18",
+        "close": 1.42,
         "high": 1.5731,
-        "low": 1.39,
-        "clouds": 14
+        "low": 1.405,
+        "clouds": 15
       },
       {
-        "date": "2026-12-23",
+        "date": "2026-12-19",
+        "close": 1.49,
+        "high": 1.5616,
+        "low": 1.405,
+        "clouds": 13
+      },
+      {
+        "date": "2026-12-20",
         "close": 1.52,
-        "high": 1.5916,
-        "low": 1.42,
+        "high": 1.5616,
+        "low": 1.405,
         "clouds": 16
       },
       {
-        "date": "2026-12-24",
-        "close": 1.47,
+        "date": "2026-12-21",
+        "close": 1.5616,
+        "high": 1.5731,
+        "low": 1.455,
+        "clouds": 14
+      },
+      {
+        "date": "2026-12-22",
+        "close": 1.55,
         "high": 1.5616,
-        "low": 1.445,
+        "low": 1.405,
         "clouds": 13
       },
       {
+        "date": "2026-12-23",
+        "close": 1.55,
+        "high": 1.5731,
+        "low": 1.485,
+        "clouds": 15
+      },
+      {
+        "date": "2026-12-24",
+        "close": 1.51,
+        "high": 1.5616,
+        "low": 1.47,
+        "clouds": 12
+      },
+      {
         "date": "2026-12-25",
+        "close": 1.5,
+        "high": 1.55,
+        "low": 1.485,
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-26",
+        "close": 1.55,
+        "high": 1.55,
+        "low": 1.42,
+        "clouds": 13
+      },
+      {
+        "date": "2026-12-27",
+        "close": 1.485,
+        "high": 1.55,
+        "low": 1.42,
+        "clouds": 12
+      },
+      {
+        "date": "2026-12-28",
         "close": 1.55,
         "high": 1.5616,
         "low": 1.42,
         "clouds": 13
       },
       {
-        "date": "2026-12-26",
-        "close": 1.485,
-        "high": 1.55,
-        "low": 1.405,
-        "clouds": 14
-      },
-      {
-        "date": "2026-12-27",
-        "close": 1.55,
+        "date": "2026-12-29",
+        "close": 1.52,
         "high": 1.5616,
-        "low": 1.405,
-        "clouds": 13
-      },
-      {
-        "date": "2026-12-28",
-        "close": 1.485,
-        "high": 1.55,
         "low": 1.42,
         "clouds": 14
       }
@@ -4111,276 +4207,283 @@
     "rtx-5090": [
       {
         "date": "2026-11-20",
+        "close": 0.6408,
+        "high": 0.6408,
+        "low": 0.58,
+        "clouds": 18
+      },
+      {
+        "date": "2026-11-21",
+        "close": 0.64,
+        "high": 0.65,
+        "low": 0.5958,
+        "clouds": 21
+      },
+      {
+        "date": "2026-11-22",
         "close": 0.6416,
-        "high": 0.6447,
+        "high": 0.6788,
+        "low": 0.6059,
+        "clouds": 21
+      },
+      {
+        "date": "2026-11-23",
+        "close": 0.6594,
+        "high": 0.69,
+        "low": 0.6059,
+        "clouds": 18
+      },
+      {
+        "date": "2026-11-24",
+        "close": 0.6495,
+        "high": 0.6844,
+        "low": 0.5935,
+        "clouds": 19
+      },
+      {
+        "date": "2026-11-25",
+        "close": 0.58,
+        "high": 0.6844,
         "low": 0.58,
         "clouds": 19
       },
       {
-        "date": "2026-11-21",
-        "close": 0.6408,
-        "high": 0.65,
-        "low": 0.6179,
-        "clouds": 22
-      },
-      {
-        "date": "2026-11-22",
-        "close": 0.6458,
-        "high": 0.6844,
-        "low": 0.623,
-        "clouds": 22
-      },
-      {
-        "date": "2026-11-23",
-        "close": 0.6788,
-        "high": 0.695,
-        "low": 0.623,
-        "clouds": 19
-      },
-      {
-        "date": "2026-11-24",
-        "close": 0.6498,
-        "high": 0.69,
-        "low": 0.5969,
-        "clouds": 20
-      },
-      {
-        "date": "2026-11-25",
-        "close": 0.585,
-        "high": 0.69,
+        "date": "2026-11-26",
+        "close": 0.6198,
+        "high": 0.6788,
         "low": 0.585,
         "clouds": 20
-      },
-      {
-        "date": "2026-11-26",
-        "close": 0.64,
-        "high": 0.6844,
-        "low": 0.59,
-        "clouds": 21
       },
       {
         "date": "2026-11-27",
         "close": 0.69,
         "high": 0.69,
-        "low": 0.6198,
-        "clouds": 20
+        "low": 0.5995,
+        "clouds": 19
       },
       {
         "date": "2026-11-28",
-        "close": 0.6594,
-        "high": 0.69,
-        "low": 0.64,
-        "clouds": 20
+        "close": 0.64,
+        "high": 0.6844,
+        "low": 0.6349,
+        "clouds": 19
       },
       {
         "date": "2026-11-29",
-        "close": 0.689,
-        "high": 0.6895,
-        "low": 0.64,
-        "clouds": 23
+        "close": 0.6645,
+        "high": 0.689,
+        "low": 0.6192,
+        "clouds": 22
       },
       {
         "date": "2026-11-30",
-        "close": 0.69,
-        "high": 0.69,
-        "low": 0.5951,
-        "clouds": 21
+        "close": 0.665,
+        "high": 0.689,
+        "low": 0.5925,
+        "clouds": 20
       },
       {
         "date": "2026-12-01",
-        "close": 0.665,
-        "high": 0.72,
-        "low": 0.64,
-        "clouds": 22
+        "close": 0.64,
+        "high": 0.7184,
+        "low": 0.6166,
+        "clouds": 21
       },
       {
         "date": "2026-12-02",
-        "close": 0.645,
+        "close": 0.64,
         "high": 0.69,
-        "low": 0.594,
-        "clouds": 22
+        "low": 0.5885,
+        "clouds": 21
       },
       {
         "date": "2026-12-03",
-        "close": 0.67,
-        "high": 0.69,
-        "low": 0.64,
-        "clouds": 22
+        "close": 0.65,
+        "high": 0.67,
+        "low": 0.6143,
+        "clouds": 21
       },
       {
         "date": "2026-12-04",
         "close": 0.65,
-        "high": 0.705,
-        "low": 0.64,
-        "clouds": 22
+        "high": 0.69,
+        "low": 0.6325,
+        "clouds": 21
       },
       {
         "date": "2026-12-05",
-        "close": 0.65,
-        "high": 0.663,
-        "low": 0.6255,
-        "clouds": 23
+        "close": 0.645,
+        "high": 0.65,
+        "low": 0.611,
+        "clouds": 22
       },
       {
         "date": "2026-12-06",
         "close": 0.65,
-        "high": 0.667,
-        "low": 0.645,
-        "clouds": 24
-      },
-      {
-        "date": "2026-12-07",
-        "close": 0.65,
-        "high": 0.689,
+        "high": 0.65,
         "low": 0.64,
-        "clouds": 19
-      },
-      {
-        "date": "2026-12-08",
-        "close": 0.6786,
-        "high": 0.687,
-        "low": 0.6416,
-        "clouds": 22
-      },
-      {
-        "date": "2026-12-09",
-        "close": 0.66,
-        "high": 0.69,
-        "low": 0.65,
-        "clouds": 21
-      },
-      {
-        "date": "2026-12-10",
-        "close": 0.66,
-        "high": 0.69,
-        "low": 0.66,
-        "clouds": 21
-      },
-      {
-        "date": "2026-12-11",
-        "close": 0.672,
-        "high": 0.7026,
-        "low": 0.655,
-        "clouds": 22
-      },
-      {
-        "date": "2026-12-12",
-        "close": 0.69,
-        "high": 0.69,
-        "low": 0.65,
         "clouds": 23
       },
       {
-        "date": "2026-12-13",
-        "close": 0.659,
+        "date": "2026-12-07",
+        "close": 0.645,
+        "high": 0.6865,
+        "low": 0.632,
+        "clouds": 18
+      },
+      {
+        "date": "2026-12-08",
+        "close": 0.6732,
+        "high": 0.684,
+        "low": 0.64,
+        "clouds": 21
+      },
+      {
+        "date": "2026-12-09",
+        "close": 0.655,
         "high": 0.69,
-        "low": 0.654,
+        "low": 0.61,
         "clouds": 20
+      },
+      {
+        "date": "2026-12-10",
+        "close": 0.655,
+        "high": 0.687,
+        "low": 0.655,
+        "clouds": 20
+      },
+      {
+        "date": "2026-12-11",
+        "close": 0.66,
+        "high": 0.69,
+        "low": 0.65,
+        "clouds": 21
+      },
+      {
+        "date": "2026-12-12",
+        "close": 0.687,
+        "high": 0.687,
+        "low": 0.6305,
+        "clouds": 22
+      },
+      {
+        "date": "2026-12-13",
+        "close": 0.6579,
+        "high": 0.687,
+        "low": 0.65,
+        "clouds": 19
       },
       {
         "date": "2026-12-14",
-        "close": 0.66,
-        "high": 0.684,
-        "low": 0.6579,
-        "clouds": 19
+        "close": 0.659,
+        "high": 0.672,
+        "low": 0.654,
+        "clouds": 18
       },
       {
         "date": "2026-12-15",
-        "close": 0.659,
-        "high": 0.69,
-        "low": 0.6579,
-        "clouds": 22
+        "close": 0.6579,
+        "high": 0.687,
+        "low": 0.654,
+        "clouds": 21
       },
       {
         "date": "2026-12-16",
-        "close": 0.672,
-        "high": 0.705,
-        "low": 0.65,
-        "clouds": 22
+        "close": 0.66,
+        "high": 0.69,
+        "low": 0.6498,
+        "clouds": 21
       },
       {
         "date": "2026-12-17",
-        "close": 0.672,
-        "high": 0.687,
-        "low": 0.6579,
-        "clouds": 22
+        "close": 0.66,
+        "high": 0.684,
+        "low": 0.654,
+        "clouds": 21
       },
       {
         "date": "2026-12-18",
-        "close": 0.654,
-        "high": 0.69,
-        "low": 0.654,
-        "clouds": 20
-      },
-      {
-        "date": "2026-12-19",
-        "close": 0.659,
-        "high": 0.684,
-        "low": 0.6175,
-        "clouds": 20
-      },
-      {
-        "date": "2026-12-20",
-        "close": 0.66,
-        "high": 0.69,
-        "low": 0.65,
+        "close": 0.65,
+        "high": 0.687,
+        "low": 0.6215,
         "clouds": 19
       },
       {
-        "date": "2026-12-21",
-        "close": 0.672,
-        "high": 0.69,
-        "low": 0.65,
+        "date": "2026-12-19",
+        "close": 0.6579,
+        "high": 0.672,
+        "low": 0.585,
+        "clouds": 19
+      },
+      {
+        "date": "2026-12-20",
+        "close": 0.655,
+        "high": 0.687,
+        "low": 0.615,
         "clouds": 18
+      },
+      {
+        "date": "2026-12-21",
+        "close": 0.66,
+        "high": 0.687,
+        "low": 0.632,
+        "clouds": 17
       },
       {
         "date": "2026-12-22",
         "close": 0.65,
-        "high": 0.687,
-        "low": 0.65,
-        "clouds": 18
-      },
-      {
-        "date": "2026-12-23",
-        "close": 0.684,
         "high": 0.684,
-        "low": 0.65,
-        "clouds": 21
-      },
-      {
-        "date": "2026-12-24",
-        "close": 0.66,
-        "high": 0.69,
-        "low": 0.6,
-        "clouds": 19
-      },
-      {
-        "date": "2026-12-25",
-        "close": 0.672,
-        "high": 0.687,
-        "low": 0.655,
-        "clouds": 18
-      },
-      {
-        "date": "2026-12-26",
-        "close": 0.65,
-        "high": 0.69,
-        "low": 0.65,
+        "low": 0.628,
         "clouds": 17
       },
       {
-        "date": "2026-12-27",
-        "close": 0.6529,
-        "high": 0.66,
-        "low": 0.61,
+        "date": "2026-12-23",
+        "close": 0.672,
+        "high": 0.672,
+        "low": 0.65,
+        "clouds": 20
+      },
+      {
+        "date": "2026-12-24",
+        "close": 0.63,
+        "high": 0.69,
+        "low": 0.586,
+        "clouds": 18
+      },
+      {
+        "date": "2026-12-25",
+        "close": 0.66,
+        "high": 0.684,
+        "low": 0.627,
+        "clouds": 17
+      },
+      {
+        "date": "2026-12-26",
+        "close": 0.63,
+        "high": 0.69,
+        "low": 0.63,
         "clouds": 16
+      },
+      {
+        "date": "2026-12-27",
+        "close": 0.6458,
+        "high": 0.6529,
+        "low": 0.59,
+        "clouds": 15
       },
       {
         "date": "2026-12-28",
         "close": 0.6458,
-        "high": 0.684,
-        "low": 0.591,
-        "clouds": 17
+        "high": 0.672,
+        "low": 0.572,
+        "clouds": 15
+      },
+      {
+        "date": "2026-12-29",
+        "close": 0.672,
+        "high": 0.69,
+        "low": 0.6279,
+        "clouds": 18
       }
     ]
   },
@@ -4388,104 +4491,104 @@
     "h100": {
       "ticker": "UC-H100",
       "gpu_name": "H100 SXM",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
-      "price": 4.29,
-      "datacenter_price": 4.39,
-      "marketplace_price": 2.4,
-      "clouds": 17,
-      "change_24h_pct": 14.5527,
-      "change_7d_pct": 7.5188,
-      "daily_close_change_1d_pct": 14.5527,
-      "daily_close_change_7d_pct": 7.5188,
-      "daily_close_change_30d_pct": 30.3951,
-      "history_count": 39,
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
+      "price": 4.34,
+      "datacenter_price": 4.445,
+      "marketplace_price": 2.56,
+      "clouds": 18,
+      "change_24h_pct": 0,
+      "change_7d_pct": 25.2525,
+      "daily_close_change_1d_pct": 0.0,
+      "daily_close_change_7d_pct": 15.8879,
+      "daily_close_change_30d_pct": 40.4531,
+      "history_count": 40,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     },
     "h200": {
       "ticker": "UC-H200",
       "gpu_name": "H200 SXM",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
       "price": 5.14,
-      "datacenter_price": 5.14,
+      "datacenter_price": 5.29,
       "marketplace_price": 3.85,
       "clouds": 14,
-      "change_24h_pct": 3.7336,
+      "change_24h_pct": 0,
       "change_7d_pct": 5.1125,
-      "daily_close_change_1d_pct": 3.7336,
-      "daily_close_change_7d_pct": 5.1125,
-      "daily_close_change_30d_pct": 3.006,
-      "history_count": 39,
+      "daily_close_change_1d_pct": 0.0,
+      "daily_close_change_7d_pct": 0.0,
+      "daily_close_change_30d_pct": 11.9826,
+      "history_count": 40,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     },
     "b200": {
       "ticker": "UC-B200",
       "gpu_name": "B200",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
       "price": 9.029,
       "datacenter_price": 9.029,
       "marketplace_price": null,
-      "clouds": 9,
-      "change_24h_pct": -3.9979,
-      "change_7d_pct": -15.6562,
-      "daily_close_change_1d_pct": -3.9979,
-      "daily_close_change_7d_pct": -15.6562,
-      "daily_close_change_30d_pct": 9.4942,
-      "history_count": 39,
+      "clouds": 11,
+      "change_24h_pct": 0.2164,
+      "change_7d_pct": -5.406,
+      "daily_close_change_1d_pct": 0.2164,
+      "daily_close_change_7d_pct": -5.406,
+      "daily_close_change_30d_pct": 20.4493,
+      "history_count": 40,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     },
     "b300": {
       "ticker": "UC-B300",
       "gpu_name": "B300",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
-      "price": 13.093,
-      "datacenter_price": 13.67,
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
+      "price": 13.67,
+      "datacenter_price": 13.685,
       "marketplace_price": null,
       "clouds": 7,
-      "change_24h_pct": 0,
-      "change_7d_pct": 51.069,
-      "daily_close_change_1d_pct": 0.0,
-      "daily_close_change_7d_pct": 51.069,
-      "daily_close_change_30d_pct": 31.7256,
-      "history_count": 37,
+      "change_24h_pct": 12.3115,
+      "change_7d_pct": 48.7956,
+      "daily_close_change_1d_pct": 21.5111,
+      "daily_close_change_7d_pct": 47.1475,
+      "daily_close_change_30d_pct": 38.0808,
+      "history_count": 38,
       "history_start": "2026-11-21",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     },
     "a100": {
       "ticker": "UC-A100",
       "gpu_name": "A100 SXM 80GB",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
-      "price": 1.485,
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
+      "price": 1.52,
       "datacenter_price": 1.5731,
       "marketplace_price": 1.07,
       "clouds": 14,
-      "change_24h_pct": -4.1935,
-      "change_7d_pct": -5.6004,
-      "daily_close_change_1d_pct": -4.1935,
-      "daily_close_change_7d_pct": -5.6004,
-      "daily_close_change_30d_pct": -0.3356,
-      "history_count": 39,
+      "change_24h_pct": -1.9355,
+      "change_7d_pct": 0,
+      "daily_close_change_1d_pct": -1.9355,
+      "daily_close_change_7d_pct": -1.9355,
+      "daily_close_change_30d_pct": -1.9355,
+      "history_count": 40,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     },
     "rtx-5090": {
       "ticker": "UC-5090",
       "gpu_name": "RTX 5090",
-      "source_updated_at": "2026-12-28T23:04:02.151Z",
-      "price": 0.6458,
-      "datacenter_price": 0.687,
-      "marketplace_price": 0.572,
-      "clouds": 17,
-      "change_24h_pct": -1.0875,
-      "change_7d_pct": -3.8988,
-      "daily_close_change_1d_pct": -1.0875,
-      "daily_close_change_7d_pct": -3.8988,
-      "daily_close_change_30d_pct": -2.0625,
-      "history_count": 39,
+      "source_updated_at": "2026-12-29T22:54:58.620Z",
+      "price": 0.672,
+      "datacenter_price": 0.69,
+      "marketplace_price": 0.5,
+      "clouds": 18,
+      "change_24h_pct": 5.7602,
+      "change_7d_pct": 3.3846,
+      "daily_close_change_1d_pct": 4.057,
+      "daily_close_change_7d_pct": 3.3846,
+      "daily_close_change_30d_pct": 1.1287,
+      "history_count": 40,
       "history_start": "2026-11-20",
-      "history_end": "2026-12-28"
+      "history_end": "2026-12-29"
     }
   },
   "errors": {},

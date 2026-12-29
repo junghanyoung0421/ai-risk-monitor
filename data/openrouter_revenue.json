@@ -1,157 +1,168 @@
 {
-  "updated_at": "2026-12-28T05:34:16.082256+00:00",
+  "updated_at": "2026-12-29T06:05:29.049329+00:00",
   "source": "OpenRouter",
   "source_url": "https://openrouter.ai/rankings",
   "unit": "USD/day",
   "timezone": "UTC",
   "method": "Matched tokens x listed model prices",
   "assumption": "80% input / 20% output",
-  "latest_date": "2026-12-27",
+  "latest_date": "2026-12-28",
   "latest": {
-    "date": "2026-12-27",
-    "price_date": "2026-12-28",
-    "total_tokens": 42294203485124,
-    "matched_tokens": 39554056863075,
-    "free_tokens": 1064389772636,
-    "unmatched_tokens": 2740146622049,
-    "coverage_pct": 93.5212,
+    "date": "2026-12-28",
+    "price_date": "2026-12-29",
+    "total_tokens": 46426342152030,
+    "matched_tokens": 42850140660003,
+    "free_tokens": 1160562523721,
+    "unmatched_tokens": 3576201492027,
+    "coverage_pct": 92.297,
     "estimated_revenue_usd": {
-      "90_10": 13533210.74,
-      "80_20": 17599929.04,
-      "50_50": 29800083.93
+      "90_10": 16675601.66,
+      "80_20": 21717502.76,
+      "50_50": 36843206.07
     },
-    "weighted_price_per_1m": 0.444959,
+    "weighted_price_per_1m": 0.506825,
     "matched_models": 47,
     "unmatched_models": [
-      "typesafe/jev-1.16-20261216",
       "typesafe/jev-1.13-20260917",
+      "typesafe/jev-1.16-20261216",
       "typesafe/jev-1.14-20261014"
     ],
     "models": [
       {
         "model": "deepseek/deepseek-v4.1-flash-20261214",
-        "tokens": 19328079605933,
+        "tokens": 19410614463166,
         "input_price": 0.05,
         "output_price": 0.24,
         "estimated_revenue": {
-          "90_10": 1333637.49,
-          "80_20": 1700871.01,
-          "50_50": 2802571.54
+          "90_10": 1339332.4,
+          "80_20": 1708134.07,
+          "50_50": 2814539.1
         }
       },
       {
         "model": "tencent/hy4.1-flash-20261224",
-        "tokens": 4256298684887,
+        "tokens": 4307684183768,
         "input_price": 0.035,
         "output_price": 0.1405,
         "estimated_revenue": {
-          "90_10": 193874.41,
-          "80_20": 238778.36,
-          "50_50": 373490.21
+          "90_10": 196215.01,
+          "80_20": 241661.08,
+          "50_50": 377999.29
         }
       },
       {
         "model": "deepseek/deepseek-v4.1-flash-20261017",
-        "tokens": 3472658906140,
+        "tokens": 4035219627086,
         "input_price": 0.05,
         "output_price": 0.24,
         "estimated_revenue": {
-          "90_10": 239613.46,
-          "80_20": 305593.98,
-          "50_50": 503535.54
-        }
-      },
-      {
-        "model": "openai/gpt-6-luna-20260922",
-        "tokens": 1148078602382,
-        "input_price": 0.1,
-        "output_price": 0.5,
-        "estimated_revenue": {
-          "90_10": 160731.0,
-          "80_20": 206654.15,
-          "50_50": 344423.58
+          "90_10": 278430.15,
+          "80_20": 355099.33,
+          "50_50": 585106.85
         }
       },
       {
         "model": "deepseek/deepseek-v4.1-flash-20260910",
-        "tokens": 1090705505931,
+        "tokens": 1300761992351,
         "input_price": 0.05,
         "output_price": 0.24,
         "estimated_revenue": {
-          "90_10": 75258.68,
-          "80_20": 95982.08,
-          "50_50": 158152.3
-        }
-      },
-      {
-        "model": "meta/muse-ember-1.1-20261208",
-        "tokens": 882378201001,
-        "input_price": 0.07,
-        "output_price": 0.35,
-        "estimated_revenue": {
-          "90_10": 86473.06,
-          "80_20": 111179.65,
-          "50_50": 185299.42
-        }
-      },
-      {
-        "model": "upstage/solar-mini-4-5-20261125",
-        "tokens": 787171956400,
-        "input_price": 0.03,
-        "output_price": 0.12,
-        "estimated_revenue": {
-          "90_10": 30699.71,
-          "80_20": 37784.25,
-          "50_50": 59037.9
+          "90_10": 89752.58,
+          "80_20": 114467.06,
+          "50_50": 188610.49
         }
       },
       {
         "model": "z-ai/glm-5.3-flash-20260826",
-        "tokens": 779708270767,
+        "tokens": 1068654958875,
         "input_price": 0.075,
         "output_price": 0.25,
         "estimated_revenue": {
-          "90_10": 72123.02,
-          "80_20": 85767.91,
-          "50_50": 126702.59
+          "90_10": 98850.58,
+          "80_20": 117552.05,
+          "50_50": 173656.43
         }
       },
       {
         "model": "moonshotai/kimi-k3.1-pro-20261023",
-        "tokens": 737642411208,
+        "tokens": 1014398246023,
         "input_price": 0.3,
         "output_price": 8.0,
         "estimated_revenue": {
-          "90_10": 789277.38,
-          "80_20": 1357262.04,
-          "50_50": 3061216.01
+          "90_10": 1085406.12,
+          "80_20": 1866492.77,
+          "50_50": 4209752.72
+        }
+      },
+      {
+        "model": "openai/gpt-6-luna-20260922",
+        "tokens": 1006665394409,
+        "input_price": 0.1,
+        "output_price": 0.5,
+        "estimated_revenue": {
+          "90_10": 140933.16,
+          "80_20": 181199.77,
+          "50_50": 301999.62
+        }
+      },
+      {
+        "model": "upstage/solar-mini-4-5-20261125",
+        "tokens": 957567819044,
+        "input_price": 0.03,
+        "output_price": 0.12,
+        "estimated_revenue": {
+          "90_10": 37345.14,
+          "80_20": 45963.26,
+          "50_50": 71817.59
+        }
+      },
+      {
+        "model": "meta/muse-ember-1.1-20261208",
+        "tokens": 740075428927,
+        "input_price": 0.07,
+        "output_price": 0.35,
+        "estimated_revenue": {
+          "90_10": 72527.39,
+          "80_20": 93249.5,
+          "50_50": 155415.84
         }
       },
       {
         "model": "moonshotai/kimi-k3.2-flash-20261221",
-        "tokens": 507273674811,
+        "tokens": 717483596026,
         "input_price": 0.3,
         "output_price": 1.2,
         "estimated_revenue": {
-          "90_10": 197836.73,
-          "80_20": 243491.36,
-          "50_50": 380455.26
+          "90_10": 279818.6,
+          "80_20": 344392.13,
+          "50_50": 538112.7
         }
       },
       {
         "model": "anthropic/claude-opus-5.5-20260921",
-        "tokens": 493980270527,
+        "tokens": 637087910528,
         "input_price": 4.0,
         "output_price": 20.0,
         "estimated_revenue": {
-          "90_10": 2766289.51,
-          "80_20": 3556657.95,
-          "50_50": 5927763.25
+          "90_10": 3567692.3,
+          "80_20": 4587032.96,
+          "50_50": 7645054.93
+        }
+      },
+      {
+        "model": "minimax/minimax-m4-20261203",
+        "tokens": 617943137444,
+        "input_price": 0.8,
+        "output_price": 3.1,
+        "estimated_revenue": {
+          "90_10": 636481.43,
+          "80_20": 778608.35,
+          "50_50": 1204989.12
         }
       },
       {
         "model": "nvidia/nemotron-3.5-super-vl-20261015:free",
-        "tokens": 461284763302,
+        "tokens": 508296089695,
         "input_price": 0.0,
         "output_price": 0.0,
         "estimated_revenue": {
@@ -162,392 +173,381 @@
       },
       {
         "model": "perplexity/pplx-decider-v1.3-20261112:free",
-        "tokens": 358693453792,
+        "tokens": 484204033939,
         "input_price": 0.0,
         "output_price": 0.0,
         "estimated_revenue": {
           "90_10": 0.0,
           "80_20": 0.0,
           "50_50": 0.0
-        }
-      },
-      {
-        "model": "anthropic/claude-haiku-5.5-20261007",
-        "tokens": 335476990421,
-        "input_price": 0.1,
-        "output_price": 0.5,
-        "estimated_revenue": {
-          "90_10": 46966.78,
-          "80_20": 60385.86,
-          "50_50": 100643.1
         }
       },
       {
         "model": "google/gemini-4-neon-20261118",
-        "tokens": 333325088287,
+        "tokens": 474706168697,
         "input_price": 3.0,
         "output_price": 15.0,
         "estimated_revenue": {
-          "90_10": 1399965.37,
-          "80_20": 1799955.48,
-          "50_50": 2999925.79
+          "90_10": 1993765.91,
+          "80_20": 2563413.31,
+          "50_50": 4272355.52
         }
       },
       {
-        "model": "minimax/minimax-m4-20261203",
-        "tokens": 317342307092,
-        "input_price": 0.8,
-        "output_price": 3.1,
+        "model": "anthropic/claude-haiku-5.5-20261007",
+        "tokens": 414000825366,
+        "input_price": 0.1,
+        "output_price": 0.5,
         "estimated_revenue": {
-          "90_10": 326862.58,
-          "80_20": 399851.31,
-          "50_50": 618817.5
+          "90_10": 57960.12,
+          "80_20": 74520.15,
+          "50_50": 124200.25
         }
       },
       {
         "model": "mistralai/mistral-5-flash-20261217",
-        "tokens": 304013814727,
+        "tokens": 384583896196,
         "input_price": 0.105,
         "output_price": 0.3,
         "estimated_revenue": {
-          "90_10": 37849.72,
-          "80_20": 43777.99,
-          "50_50": 61562.8
+          "90_10": 47880.7,
+          "80_20": 55380.08,
+          "50_50": 77878.24
         }
       },
       {
         "model": "minimax/minimax-m3.1-flash-20261019",
-        "tokens": 299466730599,
+        "tokens": 368672766426,
         "input_price": 0.09,
-        "output_price": 0.45,
+        "output_price": 0.38,
         "estimated_revenue": {
-          "90_10": 37732.81,
-          "80_20": 48513.61,
-          "50_50": 80856.02
-        }
-      },
-      {
-        "model": "deepseek/deepseek-v4-flash-20260423",
-        "tokens": 281805403210,
-        "input_price": 0.09,
-        "output_price": 0.18,
-        "estimated_revenue": {
-          "90_10": 27898.73,
-          "80_20": 30434.98,
-          "50_50": 38043.73
+          "90_10": 43872.06,
+          "80_20": 54563.57,
+          "50_50": 86638.1
         }
       },
       {
         "model": "qwen/qwen4-35b-a3b-20261203",
-        "tokens": 258675345684,
+        "tokens": 309330941221,
         "input_price": 0.02,
         "output_price": 0.15,
         "estimated_revenue": {
-          "90_10": 8536.29,
-          "80_20": 11899.07,
-          "50_50": 21987.4
+          "90_10": 10207.92,
+          "80_20": 14229.22,
+          "50_50": 26293.13
         }
       },
       {
-        "model": "z-ai/glm-5.3-20260816",
-        "tokens": 250181385335,
-        "input_price": 0.45,
-        "output_price": 2.0,
-        "estimated_revenue": {
-          "90_10": 151359.74,
-          "80_20": 190137.85,
-          "50_50": 306472.2
-        }
-      },
-      {
-        "model": "xiaomi/mimo-v2.6-flash-20260921",
-        "tokens": 197853373171,
-        "input_price": 0.14,
-        "output_price": 0.28,
-        "estimated_revenue": {
-          "90_10": 30469.42,
-          "80_20": 33239.37,
-          "50_50": 41549.21
-        }
-      },
-      {
-        "model": "anthropic/claude-opus-5.6-20261221",
-        "tokens": 191120780235,
-        "input_price": 4.0,
-        "output_price": 20.0,
-        "estimated_revenue": {
-          "90_10": 1070276.37,
-          "80_20": 1376069.62,
-          "50_50": 2293449.36
-        }
-      },
-      {
-        "model": "deepseek/deepseek-v4-flash-20260731",
-        "tokens": 178465093199,
+        "model": "deepseek/deepseek-v4-flash-20260423",
+        "tokens": 288856483154,
         "input_price": 0.09,
         "output_price": 0.18,
         "estimated_revenue": {
-          "90_10": 17668.04,
-          "80_20": 19274.23,
-          "50_50": 24092.79
-        }
-      },
-      {
-        "model": "google/gemini-3.8-flash-20260902",
-        "tokens": 169142041234,
-        "input_price": 0.75,
-        "output_price": 3.75,
-        "estimated_revenue": {
-          "90_10": 177599.14,
-          "80_20": 228341.76,
-          "50_50": 380569.59
+          "90_10": 28596.79,
+          "80_20": 31196.5,
+          "50_50": 38995.63
         }
       },
       {
         "model": "anthropic/claude-sonnet-5.5-20260928",
-        "tokens": 148850408303,
+        "tokens": 265208298318,
         "input_price": 2.0,
         "output_price": 10.0,
         "estimated_revenue": {
-          "90_10": 416781.14,
-          "80_20": 535861.47,
-          "50_50": 893102.45
+          "90_10": 742583.24,
+          "80_20": 954749.87,
+          "50_50": 1591249.79
         }
       },
       {
-        "model": "openai/gpt-6.3-astra-20261211",
-        "tokens": 148537357080,
-        "input_price": 8.0,
-        "output_price": 40.0,
+        "model": "z-ai/glm-5.3-20260816",
+        "tokens": 235424695453,
+        "input_price": 0.45,
+        "output_price": 2.0,
         "estimated_revenue": {
-          "90_10": 1663618.4,
-          "80_20": 2138937.94,
-          "50_50": 3564896.57
+          "90_10": 142431.94,
+          "80_20": 178922.77,
+          "50_50": 288395.25
+        }
+      },
+      {
+        "model": "xiaomi/mimo-v2.6-flash-20260921",
+        "tokens": 224449097099,
+        "input_price": 0.14,
+        "output_price": 0.28,
+        "estimated_revenue": {
+          "90_10": 34565.16,
+          "80_20": 37707.45,
+          "50_50": 47134.31
+        }
+      },
+      {
+        "model": "anthropic/claude-opus-5.6-20261221",
+        "tokens": 220525782768,
+        "input_price": 4.0,
+        "output_price": 20.0,
+        "estimated_revenue": {
+          "90_10": 1234944.38,
+          "80_20": 1587785.64,
+          "50_50": 2646309.39
+        }
+      },
+      {
+        "model": "deepseek/deepseek-v4-flash-20260731",
+        "tokens": 210615259744,
+        "input_price": 0.09,
+        "output_price": 0.18,
+        "estimated_revenue": {
+          "90_10": 20850.91,
+          "80_20": 22746.45,
+          "50_50": 28433.06
         }
       },
       {
         "model": "openai/gpt-6.2-sol-20261117",
-        "tokens": 144570271446,
+        "tokens": 207749197098,
         "input_price": 2.0,
         "output_price": 10.0,
         "estimated_revenue": {
-          "90_10": 404796.76,
-          "80_20": 520452.98,
-          "50_50": 867421.63
+          "90_10": 581697.75,
+          "80_20": 747897.11,
+          "50_50": 1246495.18
         }
       },
       {
-        "model": "anthropic/claude-sonnet-5.6-20261221",
-        "tokens": 123284420213,
-        "input_price": 2.0,
-        "output_price": 10.0,
+        "model": "google/gemini-3.8-flash-20260902",
+        "tokens": 207379544137,
+        "input_price": 0.75,
+        "output_price": 3.75,
         "estimated_revenue": {
-          "90_10": 345196.38,
-          "80_20": 443823.91,
-          "50_50": 739706.52
+          "90_10": 217748.52,
+          "80_20": 279962.38,
+          "50_50": 466603.97
         }
       },
       {
         "model": "z-ai/glm-5.4-20261202",
-        "tokens": 112097982729,
+        "tokens": 192896099312,
         "input_price": 1.4,
         "output_price": 4.4,
         "estimated_revenue": {
-          "90_10": 190566.57,
-          "80_20": 224195.97,
-          "50_50": 325084.15
+          "90_10": 327923.37,
+          "80_20": 385792.2,
+          "50_50": 559398.69
+        }
+      },
+      {
+        "model": "anthropic/claude-sonnet-5.6-20261221",
+        "tokens": 187910746181,
+        "input_price": 2.0,
+        "output_price": 10.0,
+        "estimated_revenue": {
+          "90_10": 526150.09,
+          "80_20": 676478.69,
+          "50_50": 1127464.48
+        }
+      },
+      {
+        "model": "openai/gpt-6.3-astra-20261211",
+        "tokens": 162123787258,
+        "input_price": 8.0,
+        "output_price": 40.0,
+        "estimated_revenue": {
+          "90_10": 1815786.42,
+          "80_20": 2334582.54,
+          "50_50": 3890970.89
+        }
+      },
+      {
+        "model": "thinkingmachines/inkling-2-small-20261107",
+        "tokens": 140000860463,
+        "input_price": 0.15,
+        "output_price": 0.5,
+        "estimated_revenue": {
+          "90_10": 25900.16,
+          "80_20": 30800.19,
+          "50_50": 45500.28
         }
       },
       {
         "model": "mistralai/mistral-5-nano-20261217",
-        "tokens": 111601334028,
+        "tokens": 116762242019,
         "input_price": 0.0525,
         "output_price": 0.15,
         "estimated_revenue": {
-          "90_10": 6947.18,
-          "80_20": 8035.3,
-          "50_50": 11299.64
-        }
-      },
-      {
-        "model": "tencent/hy4-20261104",
-        "tokens": 108532782124,
-        "input_price": 0.417,
-        "output_price": 1.2505,
-        "estimated_revenue": {
-          "90_10": 54304.38,
-          "80_20": 63350.58,
-          "50_50": 90489.21
-        }
-      },
-      {
-        "model": "google/gemma-4-31b-it-20260402",
-        "tokens": 98494827486,
-        "input_price": 0.07,
-        "output_price": 0.117,
-        "estimated_revenue": {
-          "90_10": 7357.56,
-          "80_20": 7820.49,
-          "50_50": 9209.27
-        }
-      },
-      {
-        "model": "minimax/minimax-m3-20260531",
-        "tokens": 95135558634,
-        "input_price": 0.23,
-        "output_price": 0.96,
-        "estimated_revenue": {
-          "90_10": 28826.07,
-          "80_20": 35770.97,
-          "50_50": 56605.66
-        }
-      },
-      {
-        "model": "xiaomi/mimo-v2.6-pro-20260921",
-        "tokens": 89707178208,
-        "input_price": 0.435,
-        "output_price": 0.87,
-        "estimated_revenue": {
-          "90_10": 42924.88,
-          "80_20": 46827.15,
-          "50_50": 58533.93
-        }
-      },
-      {
-        "model": "google/gemma-4-26b-a4b-it-20260403",
-        "tokens": 88007146290,
-        "input_price": 0.032878,
-        "output_price": 0.120553,
-        "estimated_revenue": {
-          "90_10": 3665.1,
-          "80_20": 4436.7,
-          "50_50": 6751.51
-        }
-      },
-      {
-        "model": "google/gemini-3-flash-preview-20251217",
-        "tokens": 87743162797,
-        "input_price": 0.5,
-        "output_price": 3.0,
-        "estimated_revenue": {
-          "90_10": 65807.37,
-          "80_20": 87743.16,
-          "50_50": 153550.53
+          "90_10": 7268.45,
+          "80_20": 8406.88,
+          "50_50": 11822.18
         }
       },
       {
         "model": "openai/gpt-5.6-luna-20260709",
-        "tokens": 85323932702,
+        "tokens": 114770519523,
         "input_price": 0.2,
         "output_price": 1.2,
         "estimated_revenue": {
-          "90_10": 25597.18,
-          "80_20": 34129.57,
-          "50_50": 59726.75
+          "90_10": 34431.16,
+          "80_20": 45908.21,
+          "50_50": 80339.36
         }
       },
       {
-        "model": "z-ai/glm-5.3-20260816:free",
-        "tokens": 84340721985,
-        "input_price": 0.0,
-        "output_price": 0.0,
+        "model": "google/gemma-4-31b-it-20260402",
+        "tokens": 109450855408,
+        "input_price": 0.08,
+        "output_price": 0.133,
         "estimated_revenue": {
-          "90_10": 0.0,
-          "80_20": 0.0,
-          "50_50": 0.0
-        }
-      },
-      {
-        "model": "openai/gpt-6.1-sol-20260929",
-        "tokens": 81836529540,
-        "input_price": 2.0,
-        "output_price": 10.0,
-        "estimated_revenue": {
-          "90_10": 229142.28,
-          "80_20": 294611.51,
-          "50_50": 491019.18
-        }
-      },
-      {
-        "model": "perplexity/pplx-decider-flash-v1.3-20261112:free",
-        "tokens": 81665702128,
-        "input_price": 0.0,
-        "output_price": 0.0,
-        "estimated_revenue": {
-          "90_10": 0.0,
-          "80_20": 0.0,
-          "50_50": 0.0
-        }
-      },
-      {
-        "model": "google/gemini-4-carbon-20261110",
-        "tokens": 79285051641,
-        "input_price": 4.0,
-        "output_price": 20.0,
-        "estimated_revenue": {
-          "90_10": 443996.29,
-          "80_20": 570852.37,
-          "50_50": 951420.62
-        }
-      },
-      {
-        "model": "nvidia/nemotron-3.5-lightning-20260807:free",
-        "tokens": 78405131429,
-        "input_price": 0.0,
-        "output_price": 0.0,
-        "estimated_revenue": {
-          "90_10": 0.0,
-          "80_20": 0.0,
-          "50_50": 0.0
-        }
-      },
-      {
-        "model": "deepseek/deepseek-v4-pro-20260813",
-        "tokens": 76633035118,
-        "input_price": 0.89,
-        "output_price": 1.5069,
-        "estimated_revenue": {
-          "90_10": 72930.89,
-          "80_20": 77658.39,
-          "50_50": 91840.86
-        }
-      },
-      {
-        "model": "google/gemini-helium-20261218",
-        "tokens": 71232455896,
-        "input_price": 1.5,
-        "output_price": 7.5,
-        "estimated_revenue": {
-          "90_10": 149588.16,
-          "80_20": 192327.63,
-          "50_50": 320546.05
+          "90_10": 9336.16,
+          "80_20": 9916.25,
+          "50_50": 11656.52
         }
       },
       {
         "model": "openai/gpt-6.1-terra-20261026",
-        "tokens": 70789691648,
+        "tokens": 106539511463,
         "input_price": 1.0,
         "output_price": 5.0,
         "estimated_revenue": {
-          "90_10": 99105.57,
-          "80_20": 127421.44,
-          "50_50": 212369.07
+          "90_10": 149155.32,
+          "80_20": 191771.12,
+          "50_50": 319618.53
         }
       },
       {
-        "model": "tencent/hy4-flash-20261116",
-        "tokens": 67159521375,
-        "input_price": 0.035,
-        "output_price": 0.1405,
+        "model": "openai/gpt-6.1-sol-20260929",
+        "tokens": 103324319894,
+        "input_price": 2.0,
+        "output_price": 10.0,
         "estimated_revenue": {
-          "90_10": 3059.12,
-          "80_20": 3767.65,
-          "50_50": 5893.25
+          "90_10": 289308.1,
+          "80_20": 371967.55,
+          "50_50": 619945.92
+        }
+      },
+      {
+        "model": "google/gemini-3-flash-preview-20251217",
+        "tokens": 96906261179,
+        "input_price": 0.5,
+        "output_price": 3.0,
+        "estimated_revenue": {
+          "90_10": 72679.7,
+          "80_20": 96906.26,
+          "50_50": 169585.96
+        }
+      },
+      {
+        "model": "thinkingmachines/inkling-2-mini-20261120",
+        "tokens": 96763434645,
+        "input_price": 0.02475,
+        "output_price": 0.099,
+        "estimated_revenue": {
+          "90_10": 3113.36,
+          "80_20": 3831.83,
+          "50_50": 5987.24
+        }
+      },
+      {
+        "model": "deepseek/deepseek-v4-pro-20260813",
+        "tokens": 96468280272,
+        "input_price": 0.89,
+        "output_price": 1.5069,
+        "estimated_revenue": {
+          "90_10": 91807.9,
+          "80_20": 97759.03,
+          "50_50": 115612.41
+        }
+      },
+      {
+        "model": "xiaomi/mimo-v2.6-pro-20260921",
+        "tokens": 95734817878,
+        "input_price": 0.435,
+        "output_price": 0.87,
+        "estimated_revenue": {
+          "90_10": 45809.11,
+          "80_20": 49973.57,
+          "50_50": 62466.97
+        }
+      },
+      {
+        "model": "meta/muse-ember-20261109",
+        "tokens": 94972858906,
+        "input_price": 0.1,
+        "output_price": 0.5,
+        "estimated_revenue": {
+          "90_10": 13296.2,
+          "80_20": 17095.11,
+          "50_50": 28491.86
+        }
+      },
+      {
+        "model": "google/gemma-4-26b-a4b-it-20260403",
+        "tokens": 90397119091,
+        "input_price": 0.032878,
+        "output_price": 0.120553,
+        "estimated_revenue": {
+          "90_10": 3764.63,
+          "80_20": 4557.19,
+          "50_50": 6934.86
+        }
+      },
+      {
+        "model": "google/gemini-helium-20261218",
+        "tokens": 89634391634,
+        "input_price": 1.5,
+        "output_price": 7.5,
+        "estimated_revenue": {
+          "90_10": 188232.22,
+          "80_20": 242012.86,
+          "50_50": 403354.76
+        }
+      },
+      {
+        "model": "minimax/minimax-m3-20260531",
+        "tokens": 87848693054,
+        "input_price": 0.23,
+        "output_price": 0.96,
+        "estimated_revenue": {
+          "90_10": 26618.15,
+          "80_20": 33031.11,
+          "50_50": 52269.97
+        }
+      },
+      {
+        "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+        "tokens": 85704701024,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "estimated_revenue": {
+          "90_10": 0.0,
+          "80_20": 0.0,
+          "50_50": 0.0
+        }
+      },
+      {
+        "model": "z-ai/glm-5.3-20260816:free",
+        "tokens": 82357699063,
+        "input_price": 0.0,
+        "output_price": 0.0,
+        "estimated_revenue": {
+          "90_10": 0.0,
+          "80_20": 0.0,
+          "50_50": 0.0
+        }
+      },
+      {
+        "model": "z-ai/glm-5.2-20260616",
+        "tokens": 81413624778,
+        "input_price": 0.62,
+        "output_price": 2.42,
+        "estimated_revenue": {
+          "90_10": 65130.9,
+          "80_20": 79785.35,
+          "50_50": 123748.71
         }
       }
     ],
-    "change_1d_pct": 4.18,
-    "change_7d_pct": -14.62,
+    "change_1d_pct": 23.4,
+    "change_7d_pct": -20.87,
     "change_30d_pct": null,
     "change_90d_pct": null
   },
@@ -10181,6 +10181,550 @@
       ],
       "change_1d_pct": 4.18,
       "change_7d_pct": -14.62,
+      "change_30d_pct": null,
+      "change_90d_pct": null
+    },
+    "2026-12-28": {
+      "date": "2026-12-28",
+      "price_date": "2026-12-29",
+      "total_tokens": 46426342152030,
+      "matched_tokens": 42850140660003,
+      "free_tokens": 1160562523721,
+      "unmatched_tokens": 3576201492027,
+      "coverage_pct": 92.297,
+      "estimated_revenue_usd": {
+        "90_10": 16675601.66,
+        "80_20": 21717502.76,
+        "50_50": 36843206.07
+      },
+      "weighted_price_per_1m": 0.506825,
+      "matched_models": 47,
+      "unmatched_models": [
+        "typesafe/jev-1.13-20260917",
+        "typesafe/jev-1.16-20261216",
+        "typesafe/jev-1.14-20261014"
+      ],
+      "models": [
+        {
+          "model": "deepseek/deepseek-v4.1-flash-20261214",
+          "tokens": 19410614463166,
+          "input_price": 0.05,
+          "output_price": 0.24,
+          "estimated_revenue": {
+            "90_10": 1339332.4,
+            "80_20": 1708134.07,
+            "50_50": 2814539.1
+          }
+        },
+        {
+          "model": "tencent/hy4.1-flash-20261224",
+          "tokens": 4307684183768,
+          "input_price": 0.035,
+          "output_price": 0.1405,
+          "estimated_revenue": {
+            "90_10": 196215.01,
+            "80_20": 241661.08,
+            "50_50": 377999.29
+          }
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-20261017",
+          "tokens": 4035219627086,
+          "input_price": 0.05,
+          "output_price": 0.24,
+          "estimated_revenue": {
+            "90_10": 278430.15,
+            "80_20": 355099.33,
+            "50_50": 585106.85
+          }
+        },
+        {
+          "model": "deepseek/deepseek-v4.1-flash-20260910",
+          "tokens": 1300761992351,
+          "input_price": 0.05,
+          "output_price": 0.24,
+          "estimated_revenue": {
+            "90_10": 89752.58,
+            "80_20": 114467.06,
+            "50_50": 188610.49
+          }
+        },
+        {
+          "model": "z-ai/glm-5.3-flash-20260826",
+          "tokens": 1068654958875,
+          "input_price": 0.075,
+          "output_price": 0.25,
+          "estimated_revenue": {
+            "90_10": 98850.58,
+            "80_20": 117552.05,
+            "50_50": 173656.43
+          }
+        },
+        {
+          "model": "moonshotai/kimi-k3.1-pro-20261023",
+          "tokens": 1014398246023,
+          "input_price": 0.3,
+          "output_price": 8.0,
+          "estimated_revenue": {
+            "90_10": 1085406.12,
+            "80_20": 1866492.77,
+            "50_50": 4209752.72
+          }
+        },
+        {
+          "model": "openai/gpt-6-luna-20260922",
+          "tokens": 1006665394409,
+          "input_price": 0.1,
+          "output_price": 0.5,
+          "estimated_revenue": {
+            "90_10": 140933.16,
+            "80_20": 181199.77,
+            "50_50": 301999.62
+          }
+        },
+        {
+          "model": "upstage/solar-mini-4-5-20261125",
+          "tokens": 957567819044,
+          "input_price": 0.03,
+          "output_price": 0.12,
+          "estimated_revenue": {
+            "90_10": 37345.14,
+            "80_20": 45963.26,
+            "50_50": 71817.59
+          }
+        },
+        {
+          "model": "meta/muse-ember-1.1-20261208",
+          "tokens": 740075428927,
+          "input_price": 0.07,
+          "output_price": 0.35,
+          "estimated_revenue": {
+            "90_10": 72527.39,
+            "80_20": 93249.5,
+            "50_50": 155415.84
+          }
+        },
+        {
+          "model": "moonshotai/kimi-k3.2-flash-20261221",
+          "tokens": 717483596026,
+          "input_price": 0.3,
+          "output_price": 1.2,
+          "estimated_revenue": {
+            "90_10": 279818.6,
+            "80_20": 344392.13,
+            "50_50": 538112.7
+          }
+        },
+        {
+          "model": "anthropic/claude-opus-5.5-20260921",
+          "tokens": 637087910528,
+          "input_price": 4.0,
+          "output_price": 20.0,
+          "estimated_revenue": {
+            "90_10": 3567692.3,
+            "80_20": 4587032.96,
+            "50_50": 7645054.93
+          }
+        },
+        {
+          "model": "minimax/minimax-m4-20261203",
+          "tokens": 617943137444,
+          "input_price": 0.8,
+          "output_price": 3.1,
+          "estimated_revenue": {
+            "90_10": 636481.43,
+            "80_20": 778608.35,
+            "50_50": 1204989.12
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3.5-super-vl-20261015:free",
+          "tokens": 508296089695,
+          "input_price": 0.0,
+          "output_price": 0.0,
+          "estimated_revenue": {
+            "90_10": 0.0,
+            "80_20": 0.0,
+            "50_50": 0.0
+          }
+        },
+        {
+          "model": "perplexity/pplx-decider-v1.3-20261112:free",
+          "tokens": 484204033939,
+          "input_price": 0.0,
+          "output_price": 0.0,
+          "estimated_revenue": {
+            "90_10": 0.0,
+            "80_20": 0.0,
+            "50_50": 0.0
+          }
+        },
+        {
+          "model": "google/gemini-4-neon-20261118",
+          "tokens": 474706168697,
+          "input_price": 3.0,
+          "output_price": 15.0,
+          "estimated_revenue": {
+            "90_10": 1993765.91,
+            "80_20": 2563413.31,
+            "50_50": 4272355.52
+          }
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5-20261007",
+          "tokens": 414000825366,
+          "input_price": 0.1,
+          "output_price": 0.5,
+          "estimated_revenue": {
+            "90_10": 57960.12,
+            "80_20": 74520.15,
+            "50_50": 124200.25
+          }
+        },
+        {
+          "model": "mistralai/mistral-5-flash-20261217",
+          "tokens": 384583896196,
+          "input_price": 0.105,
+          "output_price": 0.3,
+          "estimated_revenue": {
+            "90_10": 47880.7,
+            "80_20": 55380.08,
+            "50_50": 77878.24
+          }
+        },
+        {
+          "model": "minimax/minimax-m3.1-flash-20261019",
+          "tokens": 368672766426,
+          "input_price": 0.09,
+          "output_price": 0.38,
+          "estimated_revenue": {
+            "90_10": 43872.06,
+            "80_20": 54563.57,
+            "50_50": 86638.1
+          }
+        },
+        {
+          "model": "qwen/qwen4-35b-a3b-20261203",
+          "tokens": 309330941221,
+          "input_price": 0.02,
+          "output_price": 0.15,
+          "estimated_revenue": {
+            "90_10": 10207.92,
+            "80_20": 14229.22,
+            "50_50": 26293.13
+          }
+        },
+        {
+          "model": "deepseek/deepseek-v4-flash-20260423",
+          "tokens": 288856483154,
+          "input_price": 0.09,
+          "output_price": 0.18,
+          "estimated_revenue": {
+            "90_10": 28596.79,
+            "80_20": 31196.5,
+            "50_50": 38995.63
+          }
+        },
+        {
+          "model": "anthropic/claude-sonnet-5.5-20260928",
+          "tokens": 265208298318,
+          "input_price": 2.0,
+          "output_price": 10.0,
+          "estimated_revenue": {
+            "90_10": 742583.24,
+            "80_20": 954749.87,
+            "50_50": 1591249.79
+          }
+        },
+        {
+          "model": "z-ai/glm-5.3-20260816",
+          "tokens": 235424695453,
+          "input_price": 0.45,
+          "output_price": 2.0,
+          "estimated_revenue": {
+            "90_10": 142431.94,
+            "80_20": 178922.77,
+            "50_50": 288395.25
+          }
+        },
+        {
+          "model": "xiaomi/mimo-v2.6-flash-20260921",
+          "tokens": 224449097099,
+          "input_price": 0.14,
+          "output_price": 0.28,
+          "estimated_revenue": {
+            "90_10": 34565.16,
+            "80_20": 37707.45,
+            "50_50": 47134.31
+          }
+        },
+        {
+          "model": "anthropic/claude-opus-5.6-20261221",
+          "tokens": 220525782768,
+          "input_price": 4.0,
+          "output_price": 20.0,
+          "estimated_revenue": {
+            "90_10": 1234944.38,
+            "80_20": 1587785.64,
+            "50_50": 2646309.39
+          }
+        },
+        {
+          "model": "deepseek/deepseek-v4-flash-20260731",
+          "tokens": 210615259744,
+          "input_price": 0.09,
+          "output_price": 0.18,
+          "estimated_revenue": {
+            "90_10": 20850.91,
+            "80_20": 22746.45,
+            "50_50": 28433.06
+          }
+        },
+        {
+          "model": "openai/gpt-6.2-sol-20261117",
+          "tokens": 207749197098,
+          "input_price": 2.0,
+          "output_price": 10.0,
+          "estimated_revenue": {
+            "90_10": 581697.75,
+            "80_20": 747897.11,
+            "50_50": 1246495.18
+          }
+        },
+        {
+          "model": "google/gemini-3.8-flash-20260902",
+          "tokens": 207379544137,
+          "input_price": 0.75,
+          "output_price": 3.75,
+          "estimated_revenue": {
+            "90_10": 217748.52,
+            "80_20": 279962.38,
+            "50_50": 466603.97
+          }
+        },
+        {
+          "model": "z-ai/glm-5.4-20261202",
+          "tokens": 192896099312,
+          "input_price": 1.4,
+          "output_price": 4.4,
+          "estimated_revenue": {
+            "90_10": 327923.37,
+            "80_20": 385792.2,
+            "50_50": 559398.69
+          }
+        },
+        {
+          "model": "anthropic/claude-sonnet-5.6-20261221",
+          "tokens": 187910746181,
+          "input_price": 2.0,
+          "output_price": 10.0,
+          "estimated_revenue": {
+            "90_10": 526150.09,
+            "80_20": 676478.69,
+            "50_50": 1127464.48
+          }
+        },
+        {
+          "model": "openai/gpt-6.3-astra-20261211",
+          "tokens": 162123787258,
+          "input_price": 8.0,
+          "output_price": 40.0,
+          "estimated_revenue": {
+            "90_10": 1815786.42,
+            "80_20": 2334582.54,
+            "50_50": 3890970.89
+          }
+        },
+        {
+          "model": "thinkingmachines/inkling-2-small-20261107",
+          "tokens": 140000860463,
+          "input_price": 0.15,
+          "output_price": 0.5,
+          "estimated_revenue": {
+            "90_10": 25900.16,
+            "80_20": 30800.19,
+            "50_50": 45500.28
+          }
+        },
+        {
+          "model": "mistralai/mistral-5-nano-20261217",
+          "tokens": 116762242019,
+          "input_price": 0.0525,
+          "output_price": 0.15,
+          "estimated_revenue": {
+            "90_10": 7268.45,
+            "80_20": 8406.88,
+            "50_50": 11822.18
+          }
+        },
+        {
+          "model": "openai/gpt-5.6-luna-20260709",
+          "tokens": 114770519523,
+          "input_price": 0.2,
+          "output_price": 1.2,
+          "estimated_revenue": {
+            "90_10": 34431.16,
+            "80_20": 45908.21,
+            "50_50": 80339.36
+          }
+        },
+        {
+          "model": "google/gemma-4-31b-it-20260402",
+          "tokens": 109450855408,
+          "input_price": 0.08,
+          "output_price": 0.133,
+          "estimated_revenue": {
+            "90_10": 9336.16,
+            "80_20": 9916.25,
+            "50_50": 11656.52
+          }
+        },
+        {
+          "model": "openai/gpt-6.1-terra-20261026",
+          "tokens": 106539511463,
+          "input_price": 1.0,
+          "output_price": 5.0,
+          "estimated_revenue": {
+            "90_10": 149155.32,
+            "80_20": 191771.12,
+            "50_50": 319618.53
+          }
+        },
+        {
+          "model": "openai/gpt-6.1-sol-20260929",
+          "tokens": 103324319894,
+          "input_price": 2.0,
+          "output_price": 10.0,
+          "estimated_revenue": {
+            "90_10": 289308.1,
+            "80_20": 371967.55,
+            "50_50": 619945.92
+          }
+        },
+        {
+          "model": "google/gemini-3-flash-preview-20251217",
+          "tokens": 96906261179,
+          "input_price": 0.5,
+          "output_price": 3.0,
+          "estimated_revenue": {
+            "90_10": 72679.7,
+            "80_20": 96906.26,
+            "50_50": 169585.96
+          }
+        },
+        {
+          "model": "thinkingmachines/inkling-2-mini-20261120",
+          "tokens": 96763434645,
+          "input_price": 0.02475,
+          "output_price": 0.099,
+          "estimated_revenue": {
+            "90_10": 3113.36,
+            "80_20": 3831.83,
+            "50_50": 5987.24
+          }
+        },
+        {
+          "model": "deepseek/deepseek-v4-pro-20260813",
+          "tokens": 96468280272,
+          "input_price": 0.89,
+          "output_price": 1.5069,
+          "estimated_revenue": {
+            "90_10": 91807.9,
+            "80_20": 97759.03,
+            "50_50": 115612.41
+          }
+        },
+        {
+          "model": "xiaomi/mimo-v2.6-pro-20260921",
+          "tokens": 95734817878,
+          "input_price": 0.435,
+          "output_price": 0.87,
+          "estimated_revenue": {
+            "90_10": 45809.11,
+            "80_20": 49973.57,
+            "50_50": 62466.97
+          }
+        },
+        {
+          "model": "meta/muse-ember-20261109",
+          "tokens": 94972858906,
+          "input_price": 0.1,
+          "output_price": 0.5,
+          "estimated_revenue": {
+            "90_10": 13296.2,
+            "80_20": 17095.11,
+            "50_50": 28491.86
+          }
+        },
+        {
+          "model": "google/gemma-4-26b-a4b-it-20260403",
+          "tokens": 90397119091,
+          "input_price": 0.032878,
+          "output_price": 0.120553,
+          "estimated_revenue": {
+            "90_10": 3764.63,
+            "80_20": 4557.19,
+            "50_50": 6934.86
+          }
+        },
+        {
+          "model": "google/gemini-helium-20261218",
+          "tokens": 89634391634,
+          "input_price": 1.5,
+          "output_price": 7.5,
+          "estimated_revenue": {
+            "90_10": 188232.22,
+            "80_20": 242012.86,
+            "50_50": 403354.76
+          }
+        },
+        {
+          "model": "minimax/minimax-m3-20260531",
+          "tokens": 87848693054,
+          "input_price": 0.23,
+          "output_price": 0.96,
+          "estimated_revenue": {
+            "90_10": 26618.15,
+            "80_20": 33031.11,
+            "50_50": 52269.97
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3.5-lightning-20260807:free",
+          "tokens": 85704701024,
+          "input_price": 0.0,
+          "output_price": 0.0,
+          "estimated_revenue": {
+            "90_10": 0.0,
+            "80_20": 0.0,
+            "50_50": 0.0
+          }
+        },
+        {
+          "model": "z-ai/glm-5.3-20260816:free",
+          "tokens": 82357699063,
+          "input_price": 0.0,
+          "output_price": 0.0,
+          "estimated_revenue": {
+            "90_10": 0.0,
+            "80_20": 0.0,
+            "50_50": 0.0
+          }
+        },
+        {
+          "model": "z-ai/glm-5.2-20260616",
+          "tokens": 81413624778,
+          "input_price": 0.62,
+          "output_price": 2.42,
+          "estimated_revenue": {
+            "90_10": 65130.9,
+            "80_20": 79785.35,
+            "50_50": 123748.71
+          }
+        }
+      ],
+      "change_1d_pct": 23.4,
+      "change_7d_pct": -20.87,
       "change_30d_pct": null,
       "change_90d_pct": null
     }

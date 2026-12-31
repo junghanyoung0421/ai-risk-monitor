@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T04:26:51.801145+00:00",
+  "updated_at": "2026-12-31T04:26:38.728097+00:00",
   "source": "OpenRouter",
   "source_url": "https://openrouter.ai/apps",
-  "attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-30T04:26:51.043Z",
+  "attribution": "Source: OpenRouter (openrouter.ai/apps), as of 2026-12-31T04:26:38.462Z",
   "timezone": "UTC",
-  "latest_date": "2026-12-29",
+  "latest_date": "2026-12-30",
   "method": "Public app rankings, CLI agent subset",
   "limitations": [
     "Private and hidden apps are excluded",
@@ -14,105 +14,105 @@
     "Requests are not unique users or tasks"
   ],
   "latest": {
-    "date": "2026-12-29",
-    "total_tokens": 43720848493915,
-    "public_app_tokens": 12112679873860,
-    "public_app_requests": 187327624,
+    "date": "2026-12-30",
+    "total_tokens": 48124927177034,
+    "public_app_tokens": 12634684456137,
+    "public_app_requests": 210861521,
     "public_app_count": 200,
     "app_sample_limited": true,
     "agent_category": "cli-agent",
-    "agent_tokens": 9522066708949,
-    "agent_requests": 85183651,
+    "agent_tokens": 9603138410360,
+    "agent_requests": 87146811,
     "agent_count": 200,
     "agent_sample_limited": true,
-    "agent_share_pct": 21.7792,
-    "tokens_per_request": 64660.4041,
-    "agent_tokens_per_request": 111782.7963,
+    "agent_share_pct": 19.9546,
+    "tokens_per_request": 59919.3461,
+    "agent_tokens_per_request": 110194.9492,
     "top_agents": [
       {
         "app_id": "3067167",
         "name": "Hermes Agent",
-        "tokens": 2379938112531,
-        "requests": 20655818,
-        "share_pct": 24.9939,
-        "tokens_per_request": 115218.7782
+        "tokens": 2345831635879,
+        "requests": 21032597,
+        "share_pct": 24.4278,
+        "tokens_per_request": 111533.1424
       },
       {
         "app_id": "2627404",
         "name": "Claude Code",
-        "tokens": 1788966863041,
-        "requests": 11747562,
-        "share_pct": 18.7876,
-        "tokens_per_request": 152284.0963
+        "tokens": 1861935772826,
+        "requests": 13183423,
+        "share_pct": 19.3888,
+        "tokens_per_request": 141233.1056
       },
       {
         "app_id": "2853275",
         "name": "pi",
-        "tokens": 1733823529267,
-        "requests": 16212337,
-        "share_pct": 18.2085,
-        "tokens_per_request": 106944.7008
+        "tokens": 1743347107932,
+        "requests": 17189578,
+        "share_pct": 18.1539,
+        "tokens_per_request": 101418.8427
       },
       {
         "app_id": "2262242",
         "name": "Kilo Code",
-        "tokens": 830655774590,
-        "requests": 8834637,
-        "share_pct": 8.7235,
-        "tokens_per_request": 94022.6265
-      },
-      {
-        "app_id": "2668297",
-        "name": "Codex",
-        "tokens": 614696575760,
-        "requests": 8721546,
-        "share_pct": 6.4555,
-        "tokens_per_request": 70480.2309
+        "tokens": 767216888102,
+        "requests": 8682841,
+        "share_pct": 7.9892,
+        "tokens_per_request": 88360.1218
       },
       {
         "app_id": "3003505",
         "name": "Strix",
-        "tokens": 554392543352,
-        "requests": 4610774,
-        "share_pct": 5.8222,
-        "tokens_per_request": 120238.4986
+        "tokens": 636966677753,
+        "requests": 5101968,
+        "share_pct": 6.6329,
+        "tokens_per_request": 124847.2507
+      },
+      {
+        "app_id": "2668297",
+        "name": "Codex",
+        "tokens": 607050529912,
+        "requests": 7962782,
+        "share_pct": 6.3214,
+        "tokens_per_request": 76235.9851
       },
       {
         "app_id": "4706207",
         "name": "DeepSeek Harness",
-        "tokens": 437425998978,
-        "requests": 2051420,
-        "share_pct": 4.5938,
-        "tokens_per_request": 213230.8347
+        "tokens": 473855812492,
+        "requests": 2133152,
+        "share_pct": 4.9344,
+        "tokens_per_request": 222138.7939
       },
       {
         "app_id": "3682314",
         "name": "omp",
-        "tokens": 386909736575,
-        "requests": 4245078,
-        "share_pct": 4.0633,
-        "tokens_per_request": 91143.1396
+        "tokens": 452634921260,
+        "requests": 3890215,
+        "share_pct": 4.7134,
+        "tokens_per_request": 116352.1608
       },
       {
         "app_id": "2725608",
         "name": "OpenClaw",
-        "tokens": 334614634902,
-        "requests": 3392903,
-        "share_pct": 3.5141,
-        "tokens_per_request": 98621.9279
+        "tokens": 271991095721,
+        "requests": 3210777,
+        "share_pct": 2.8323,
+        "tokens_per_request": 84711.9235
       },
       {
         "app_id": "189563",
         "name": "OpenHands",
-        "tokens": 131288997905,
-        "requests": 1057635,
-        "share_pct": 1.3788,
-        "tokens_per_request": 124134.5057
+        "tokens": 132843176121,
+        "requests": 1189153,
+        "share_pct": 1.3833,
+        "tokens_per_request": 111712.4341
       }
     ],
-    "app_as_of": "2026-12-30T04:26:49.559Z",
-    "agent_as_of": "2026-12-30T04:26:51.043Z",
-    "ranking_as_of": "2026-12-30T04:26:51.734Z"
+    "app_as_of": "2026-12-31T04:26:36.974Z",
+    "agent_as_of": "2026-12-31T04:26:38.462Z",
+    "ranking_as_of": "2026-12-31T04:26:38.679Z"
   },
   "history": {
     "2026-12-10": {
@@ -2134,6 +2134,107 @@
       "app_as_of": "2026-12-30T04:26:49.559Z",
       "agent_as_of": "2026-12-30T04:26:51.043Z",
       "ranking_as_of": "2026-12-30T04:26:51.734Z"
+    },
+    "2026-12-30": {
+      "date": "2026-12-30",
+      "total_tokens": 48124927177034,
+      "public_app_tokens": 12634684456137,
+      "public_app_requests": 210861521,
+      "public_app_count": 200,
+      "app_sample_limited": true,
+      "agent_category": "cli-agent",
+      "agent_tokens": 9603138410360,
+      "agent_requests": 87146811,
+      "agent_count": 200,
+      "agent_sample_limited": true,
+      "agent_share_pct": 19.9546,
+      "tokens_per_request": 59919.3461,
+      "agent_tokens_per_request": 110194.9492,
+      "top_agents": [
+        {
+          "app_id": "3067167",
+          "name": "Hermes Agent",
+          "tokens": 2345831635879,
+          "requests": 21032597,
+          "share_pct": 24.4278,
+          "tokens_per_request": 111533.1424
+        },
+        {
+          "app_id": "2627404",
+          "name": "Claude Code",
+          "tokens": 1861935772826,
+          "requests": 13183423,
+          "share_pct": 19.3888,
+          "tokens_per_request": 141233.1056
+        },
+        {
+          "app_id": "2853275",
+          "name": "pi",
+          "tokens": 1743347107932,
+          "requests": 17189578,
+          "share_pct": 18.1539,
+          "tokens_per_request": 101418.8427
+        },
+        {
+          "app_id": "2262242",
+          "name": "Kilo Code",
+          "tokens": 767216888102,
+          "requests": 8682841,
+          "share_pct": 7.9892,
+          "tokens_per_request": 88360.1218
+        },
+        {
+          "app_id": "3003505",
+          "name": "Strix",
+          "tokens": 636966677753,
+          "requests": 5101968,
+          "share_pct": 6.6329,
+          "tokens_per_request": 124847.2507
+        },
+        {
+          "app_id": "2668297",
+          "name": "Codex",
+          "tokens": 607050529912,
+          "requests": 7962782,
+          "share_pct": 6.3214,
+          "tokens_per_request": 76235.9851
+        },
+        {
+          "app_id": "4706207",
+          "name": "DeepSeek Harness",
+          "tokens": 473855812492,
+          "requests": 2133152,
+          "share_pct": 4.9344,
+          "tokens_per_request": 222138.7939
+        },
+        {
+          "app_id": "3682314",
+          "name": "omp",
+          "tokens": 452634921260,
+          "requests": 3890215,
+          "share_pct": 4.7134,
+          "tokens_per_request": 116352.1608
+        },
+        {
+          "app_id": "2725608",
+          "name": "OpenClaw",
+          "tokens": 271991095721,
+          "requests": 3210777,
+          "share_pct": 2.8323,
+          "tokens_per_request": 84711.9235
+        },
+        {
+          "app_id": "189563",
+          "name": "OpenHands",
+          "tokens": 132843176121,
+          "requests": 1189153,
+          "share_pct": 1.3833,
+          "tokens_per_request": 111712.4341
+        }
+      ],
+      "app_as_of": "2026-12-31T04:26:36.974Z",
+      "agent_as_of": "2026-12-31T04:26:38.462Z",
+      "ranking_as_of": "2026-12-31T04:26:38.679Z"
     }
   }
 }
